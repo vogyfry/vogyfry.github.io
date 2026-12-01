@@ -1,0 +1,6 @@
+<!-- Capsule Studio — the tower seen from the front, its Wi-Fi on its face; the core is its status light, low at the right, where the real one sits: the box is alive and answering -->
+<g transform="translate(0.00 0.00)" data-centre="1"><g fill="none" stroke="__INK__" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
+  <rect x="82" y="52" width="92" height="152" rx="22"/>
+</g><g fill="none" stroke="__INK__" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M116.69 110.69 A16 16 0 0 1 139.31 110.69"/><path d="M103.25 97.25 A35 35 0 0 1 152.75 97.25"/>
+</g><circle cx="140" cy="170" r="15" fill="__CORE__"/></g>

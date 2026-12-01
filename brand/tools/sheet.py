@@ -37,8 +37,9 @@ INTENT = {
     "swiftmind": "The chip, core inside it, because the model never leaves your silicon.",
     "printrelay": "The printer and its page, found over the air; core on the page where the document arrives.",
     "screenshare": "The screen you're reaching, you in front of it; core on your head, the person at the other end.",
+    "capsulestudio": "The tower from the front, its Wi-Fi on its face; core as the status light, where the real one sits.",
 }
-ORDER = {"app": ["tradesocial", "boatnavi", "waypoint", "pravida", "mavee", "timekeeper", "echobridge", "printrelay", "screenshare"],
+ORDER = {"app": ["tradesocial", "boatnavi", "waypoint", "pravida", "mavee", "timekeeper", "echobridge", "printrelay", "screenshare", "capsulestudio"],
          "tool": ["toolport", "swiftmind"]}
 assert set(ORDER["app"] + ORDER["tool"] + ["prava"]) == set(T["products"]), "tokens.json has products the sheet doesn't list"
 
