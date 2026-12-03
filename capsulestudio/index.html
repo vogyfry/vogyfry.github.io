@@ -4,19 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prava Capsule Studio — Your AirPort Time Capsule, Back in Service</title>
-    <meta name="description" content="A Mac app for AirPort Time Capsule, Extreme and Express: every setting, safe changes with snapshots and rollback, and Revive, modern SMB3 file sharing so current Macs back up to a Time Capsule again.">
+    <meta name="description" content="A Mac app for AirPort Time Capsule, Extreme and Express: every setting, safe changes with snapshots and rollback, and Revive, Prava Labs' custom Samba build for SMB3, so Macs on macOS 27 back up to a Time Capsule again.">
     <meta name="keywords" content="AirPort Time Capsule, AirPort Extreme, AirPort Express, AirPort Utility alternative, Time Machine, SMB3, Time Capsule macOS, Time Capsule Time Machine, base station, guest network, bridge mode, Mac app">
     <meta property="og:title" content="Prava Capsule Studio — Your AirPort Time Capsule, Back in Service">
-    <meta property="og:description" content="Set up and look after your AirPort base stations from a Mac, with every change snapshotted and reversible. Revive gives a Time Capsule modern file sharing, so current Macs back up to it again.">
-    <meta property="og:image" content="https://pravalabs.app/capsulestudio/images/icon.png?v=20261203">
+    <meta property="og:description" content="Set up and look after your AirPort base stations from a Mac, with every change snapshotted and reversible. Revive installs Prava Labs' custom build of Samba on a Time Capsule, so Macs on macOS 27 back up to it again.">
+    <meta property="og:image" content="https://pravalabs.app/capsulestudio/images/icon.png?v=20261203b">
     <meta property="og:url" content="https://pravalabs.app/capsulestudio/">
     <meta property="og:site_name" content="Prava Labs">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Prava Capsule Studio — Your AirPort Time Capsule, Back in Service">
-    <meta name="twitter:description" content="Every setting of your AirPort base station, safe changes with rollback, and Time Machine on a Time Capsule again through modern SMB3 file sharing.">
+    <meta name="twitter:description" content="Every setting of your AirPort base station, safe changes with rollback, and Time Machine on a Time Capsule again through Prava Labs' custom Samba (SMB3) build.">
     <link rel="canonical" href="https://pravalabs.app/capsulestudio/">
-    <link rel="icon" type="image/png" sizes="256x256" href="images/favicon.png?v=20261203">
-    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=20261203">
+    <link rel="icon" type="image/png" sizes="256x256" href="images/favicon.png?v=20261203b">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=20261203b">
     <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -27,7 +27,7 @@
       "url": "https://pravalabs.app/capsulestudio/",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "macOS 26+ (Mac only)",
-      "description": "A Mac app that sets up and looks after AirPort Time Capsule, AirPort Extreme and AirPort Express base stations, with snapshots and rollback for every change, and Revive, modern SMB3 file sharing that lets current Macs use a Time Capsule for Time Machine again.",
+      "description": "A Mac app that sets up and looks after AirPort Time Capsule, AirPort Extreme and AirPort Express base stations, with snapshots and rollback for every change, and Revive, Prava Labs' custom build of Samba (SMB3) that runs on a Time Capsule, so Macs on macOS 27, which drops AFP, use it for Time Machine again.",
       "publisher": {
         "@type": "Organization",
         "name": "Prava Labs, LLC",
@@ -125,7 +125,7 @@
     <link rel="sitemap" type="application/xml" href="https://pravalabs.app/sitemap.xml">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="en_US">
-    <meta name="twitter:image" content="https://pravalabs.app/capsulestudio/images/icon.png?v=20261203">
+    <meta name="twitter:image" content="https://pravalabs.app/capsulestudio/images/icon.png?v=20261203b">
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "@id": "https://pravalabs.app/capsulestudio/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Prava Labs", "item": "https://pravalabs.app/"}, {"@type": "ListItem", "position": 2, "name": "Prava Capsule Studio", "item": "https://pravalabs.app/capsulestudio/"}]}]}</script>
 </head>
 <body>
@@ -134,13 +134,14 @@
     <nav class="nav">
         <div class="nav-inner">
             <a href="index.html" class="nav-brand">
-                <img src="images/favicon.png?v=20261203" alt="Capsule Studio">
+                <img src="images/favicon.png?v=20261203b" alt="Capsule Studio">
                 <span>Capsule Studio</span>
             </a>
             <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu">
             <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span><span></span><span></span></label>
             <ul class="nav-links">
                 <li><a href="#revive">Time Machine</a></li>
+                <li><a href="#samba">Custom Samba</a></li>
                 <li><a href="#features">Features</a></li>
                 <li><a href="#safety">Safe Changes</a></li>
                 <li><a href="#requirements">What You Need</a></li>
@@ -156,12 +157,12 @@
         <div class="hero-inner">
             <div>
                 <div class="app-icon-container">
-                    <img src="images/icon.png?v=20261203" alt="Prava Capsule Studio app icon" class="app-icon">
+                    <img src="images/icon.png?v=20261203b" alt="Prava Capsule Studio app icon" class="app-icon">
                 </div>
                 <div class="hero-badge">🗄️ AirPort Time Capsule · Extreme · Express · On your Mac</div>
                 <h1>Your Time Capsule,<br><span class="highlight">back in service.</span></h1>
                 <p class="subtitle">
-                    Prava Capsule Studio sets up and looks after your AirPort base stations from a Mac: every setting, with a snapshot before each change and a rollback for every one. Revive gives a Time Capsule modern file sharing (SMB3), so current Macs can use it for Time Machine backups again.
+                    Prava Capsule Studio sets up and looks after your AirPort base stations from a Mac: every setting, with a snapshot before each change and a rollback for every one. Revive installs Prava Labs' custom build of Samba, a current SMB3 file server, on the Time Capsule itself, so Macs keep backing up to it with Time Machine on macOS 27, which drops AFP.
                 </p>
                 <p class="status-line"><span class="dot"></span>In TestFlight</p>
                 <div class="platform-tags">
@@ -169,6 +170,7 @@
                     <span class="platform-tag">macOS 26+</span>
                     <span class="platform-tag">AirPort Time Capsule</span>
                     <span class="platform-tag">AirPort Extreme · Express</span>
+                    <span class="platform-tag">Prava Labs Custom Samba</span>
                     <span class="platform-tag">Time Machine over SMB3</span>
                     <span class="platform-tag">Snapshots &amp; Rollback</span>
                 </div>
@@ -221,7 +223,7 @@
         <div class="features-inner">
             <p class="kicker">Revive</p>
             <h2>Time Machine on Your Time Capsule Again</h2>
-            <p class="section-subtitle">Current versions of macOS no longer connect over AFP, and Time Machine needs SMB2 or SMB3. A stock Time Capsule speaks only AFP and the original SMB. Revive puts a modern SMB3 file server on the base station itself, set up from Capsule Studio in a few clicks.</p>
+            <p class="section-subtitle">macOS 27 removes AFP, and Time Machine needs SMB2 or SMB3. A stock Time Capsule speaks only AFP and the original SMB. Revive puts Prava Labs' custom build of Samba, a current SMB3 file server, on the base station itself, set up from Capsule Studio in a few clicks. Made for macOS 27 and later, and it works with macOS 26 too.</p>
             <div class="feature-grid four">
                 <div class="feature-card">
                     <div class="feature-icon">🕰️</div>
@@ -243,6 +245,40 @@
                     <h3>Doctor, Restart, Remove</h3>
                     <p>Run Doctor to check every part of Revive, restart it, or remove it. Removing it keeps your users' folders on the disk.</p>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Samba build -->
+    <section class="features" id="samba">
+        <div class="features-inner">
+            <p class="kicker">Built by Us</p>
+            <h2>Prava Labs Custom Samba, Made for the Time Capsule</h2>
+            <p class="section-subtitle">A Time Capsule runs an old NetBSD-based system on a 1&nbsp;GHz ARM processor, with no support for threads. No ready-made SMB3 server runs there, so we build one: Samba 4.25.2, the current stable release, cross-built for the base station and carried inside Capsule Studio. You install it with a click; there is nothing to download or compile.</p>
+            <div class="feature-grid four">
+                <div class="feature-card">
+                    <div class="feature-icon">🛠️</div>
+                    <h3>From Samba's Own Source</h3>
+                    <p>Samba and its libraries come straight from their publishers, checked against pinned checksums and Samba's signature, then built by us for the base station's processor and kernel. Nothing is taken from another project.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Signing, Ten Times Faster</h3>
+                    <p>macOS signs every SMB 3.1.1 message. On the Time Capsule's processor the stock signing code managed 5.5&nbsp;MB/s; our change to it runs at 52&nbsp;MB/s, so signing no longer holds your backups back.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🍎</div>
+                    <h3>Made for Macs</h3>
+                    <p>Built with Samba's Apple modules for Finder metadata and Time Machine, and announced so Finder shows a Time Capsule. SMB1, Active Directory and printing are left out, so it stays small.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📦</div>
+                    <h3>Installed From the App</h3>
+                    <p>Capsule Studio uploads the server over SSH, 27&nbsp;MB, in about a minute on our test Time Capsule. It runs from the base station's memory, keeps its settings on the disk and is checked every 30 seconds.</p>
+                </div>
+            </div>
+            <div class="highlight-box example">
+                <p><strong>What it took.</strong> Seven small changes to Samba and one to its signing library, a compatibility layer for the base station's older kernel, and a written answer, with its reason, to each of the forty or so questions Samba's build normally settles by running test programs on the target. The result is tested on a real AirPort Time Capsule (A1470).</p>
             </div>
         </div>
     </section>
@@ -376,7 +412,7 @@
                 <span class="tech-tag">Bonjour</span>
                 <span class="tech-tag">SRP Encrypted Sessions</span>
                 <span class="tech-tag">SSH</span>
-                <span class="tech-tag">Samba (SMB3)</span>
+                <span class="tech-tag">Prava Labs Custom Samba 4.25.2</span>
                 <span class="tech-tag">Ed25519-Signed Modules</span>
                 <span class="tech-tag">Keychain</span>
                 <span class="tech-tag">macOS Sandbox</span>
@@ -390,7 +426,7 @@
             <div class="footer-grid">
                 <div>
                     <div class="footer-brand">
-                        <img src="images/favicon.png?v=20261203" alt="">
+                        <img src="images/favicon.png?v=20261203b" alt="">
                         <span>Prava Capsule Studio</span>
                     </div>
                     <p class="footer-description">Set up and look after your AirPort base stations from a Mac, with every change snapshotted and reversible, and Time Machine on your Time Capsule again through modern file sharing. By Prava Labs.</p>
