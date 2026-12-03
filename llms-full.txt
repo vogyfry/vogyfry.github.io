@@ -235,3 +235,29 @@ Support questions:
 
 Privacy: ScreenShare Privacy Policy. ScreenShare connects your iPad or iPhone directly to the Macs you add; nothing you see, type or copy is sent to Prava Labs. Connections stay on the device and passwords in its Keychain, on that device only.
 Terms: ScreenShare Terms of Use: the licence for the app, the yearly auto-renewable subscription with its 14-day free trial, and the one-time lifetime purchase through the App Store.
+
+## Prava Capsule Studio — in TestFlight
+URL: https://pravalabs.app/capsulestudio/
+
+Prava Capsule Studio is a Mac app (macOS 14 or later) that sets up and looks after Apple AirPort base stations: AirPort Time Capsule, AirPort Extreme and AirPort Express. It replaces AirPort Utility, with its settings named and ordered like AirPort Utility's tabs (Base Station, Internet, Wireless, Network, Disks), and adds safe change management and software that runs on the base station.
+
+What it does:
+- Finds base stations on the local network with Bonjour, or by address; signs in with an encrypted session (SRP) when the base station supports one, and a plain sign-in only after a warning. Passwords are kept in the Mac's keychain.
+- Get Started checklist on the Overview: encrypted sign-in, SSH, a firmware backup, then Revive and the guest network as optional steps. Overview tiles: uptime, clients, CPU temperature, fan, Wi-Fi and disk.
+- Safe changes: edits are a draft until applied; Review Changes lists them in plain language with restart markers; applying takes a snapshot of every readable setting, writes the changes in one transaction, restarts the base station and reads them back; any snapshot can be rolled back, and the rollback is snapshotted too. Activity keeps an audit entry for every change.
+- Wireless: per-band on/off, name, channel, power, hidden network, security and password, Wi-Fi off; changes are made on the base station over SSH so its Wi-Fi password is kept. Guest network settings.
+- Guest Network module (bridge mode): Apple's guest network sends guests to the main router on VLAN 1003, which most routers ignore; the module gives guests their own addresses (172.16.42.x) from the base station and internet access, kept off the main network; optional Guest network only.
+- Revive: a Samba (SMB2/SMB3) file server installed on the base station, because current macOS no longer connects over AFP and Time Machine needs SMB2 or SMB3, while a stock Time Capsule speaks only AFP and SMBv1. Users, each with a Time Machine share on the internal disk or a USB disk; a shared Files folder; a USB disk shared as files; starts at boot and announces itself on the network; Doctor, Restart and Remove. Currently for the AirPort Time Capsule 802.11ac (A1470); about 10 MB/s on that model.
+- Disks: volumes, drive health and temperature, Apple's file sharing on or off, erase of the internal disk or a USB disk with typed confirmation (Capsule Studio formats USB disks itself).
+- Internet and Network: connection, DNS, IPv6, router or bridge mode, DHCP and reservations, port mapping, Network Options.
+- All Properties: every property the base station reports, searchable; Expert Mode for editing; settings whose meaning is not yet confirmed are locked unless Expert Mode is on.
+- Logs (live, filter, export), Snapshots, firmware backup, signed modules (Ed25519), and Return to Stock (removes everything installed and turns SSH off).
+
+Support questions:
+- Q: How do I back up to a Time Capsule with Time Machine? A: Turn on SSH (Base Station > Enable SSH…), set up Revive in Disks with a user for your Mac, then in System Settings > General > Time Machine add that user's Time Machine share as a backup disk.
+- Q: Guests on my guest network get no address. A: In bridge mode, install the Guest Network module from Wireless.
+- Q: How do I undo a change? A: Snapshots > select the snapshot taken before it > Roll Back.
+- Q: The base station stopped answering. A: Quit AirPort Utility; if needed, unplug the base station for 10 seconds.
+
+Privacy: Prava Capsule Studio Privacy Policy. The app talks only to the base stations on your local network; passwords and Wi-Fi keys stay in the Mac's keychain and are never written to snapshots, logs, exports or support bundles; location permission is used only to list nearby Wi-Fi networks; nothing is sent to Prava Labs.
+AirPort, Time Capsule and Time Machine are trademarks of Apple Inc.; Prava Capsule Studio is not affiliated with Apple.

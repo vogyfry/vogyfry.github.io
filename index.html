@@ -6,7 +6,7 @@
     <title>Prava Labs — Local-First Apps &amp; On-Device AI Tools</title>
     <meta name="description" content="Prava Labs builds local-first, private-by-design apps for iPhone, iPad and Mac: ScreenShare, PrintRelay, Toolport, TradeSocial, Pravida, EchoBridge and more.">
     <meta property="og:title" content="Prava Labs — Local-First Apps &amp; On-Device AI Tools">
-    <meta property="og:description" content="Independent software studio. Your data, your device, your tools: Toolport for AI agents, TradeSocial for group investing, Pravida for private messaging, EchoBridge for conversations in another language and practicing them, Mavee for your day, PrintRelay for printing from your iPhone, ScreenShare for your Mac on your iPad, iPhone Duo or iPhone.">
+    <meta property="og:description" content="Independent software studio. Your data, your device, your tools: Toolport for AI agents, TradeSocial for group investing, Pravida for private messaging, EchoBridge for conversations in another language and practicing them, Mavee for your day, PrintRelay for printing from your iPhone, ScreenShare for your Mac on your iPad, iPhone Duo or iPhone, Capsule Studio for your AirPort Time Capsule.">
     <meta property="og:url" content="https://pravalabs.app/">
     <meta property="og:site_name" content="Prava Labs">
     <meta property="og:image" content="https://pravalabs.app/prava-icon.png">
@@ -49,7 +49,8 @@
             { "@type": "ListItem", "position": 5, "url": "https://pravalabs.app/pravida/", "name": "Pravida" },
             { "@type": "ListItem", "position": 6, "url": "https://pravalabs.app/echobridge/", "name": "EchoBridge" },
             { "@type": "ListItem", "position": 7, "url": "https://pravalabs.app/mavee/", "name": "Mavee" },
-            { "@type": "ListItem", "position": 8, "url": "https://pravalabs.app/printrelay/", "name": "PrintRelay: Printer Sharing" }
+            { "@type": "ListItem", "position": 8, "url": "https://pravalabs.app/printrelay/", "name": "PrintRelay: Printer Sharing" },
+            { "@type": "ListItem", "position": 9, "url": "https://pravalabs.app/capsulestudio/", "name": "Prava Capsule Studio" }
           ]
         },
         {
@@ -109,6 +110,17 @@
         },
         {
           "@type": "SoftwareApplication",
+          "@id": "https://pravalabs.app/capsulestudio/#app",
+          "name": "Prava Capsule Studio",
+          "alternateName": "Capsule Studio",
+          "operatingSystem": "macOS 14",
+          "applicationCategory": "UtilitiesApplication",
+          "url": "https://pravalabs.app/capsulestudio/",
+          "description": "A Mac app that sets up and looks after AirPort Time Capsule, AirPort Extreme and AirPort Express base stations, with snapshots and rollback for every change, and Revive, modern SMB3 file sharing that lets current Macs use a Time Capsule for Time Machine again.",
+          "publisher": { "@id": "https://pravalabs.app/#org" }
+        },
+        {
+          "@type": "SoftwareApplication",
           "@id": "https://pravalabs.app/screenshare/#app",
           "name": "ScreenShare",
           "operatingSystem": "iPadOS 18, iOS 18",
@@ -157,6 +169,7 @@
             --accent-toolport: #00b8ff;
             --accent-printrelay: #00d4aa;
             --accent-screenshare: #00d4aa;
+            --accent-capsulestudio: #00d4aa;
             --accent-boatnavi: #00d4aa;
             --accent-echobridge: #00d4aa;
         }
@@ -235,6 +248,7 @@
         .app-card.toolport:hover { border-color: var(--accent-toolport); }
         .app-card.printrelay:hover { border-color: var(--accent-printrelay); }
         .app-card.screenshare:hover { border-color: var(--accent-screenshare); }
+        .app-card.capsulestudio:hover { border-color: var(--accent-capsulestudio); }
         .app-card.boatnavi:hover { border-color: var(--accent-boatnavi); }
         .app-card.echobridge:hover { border-color: var(--accent-echobridge); }
 
@@ -278,6 +292,7 @@
         .app-card.toolport .tag { border-color: rgba(0,184,255,0.3); color: var(--accent-toolport); }
         .app-card.printrelay .tag { border-color: rgba(0,212,170,0.3); color: var(--accent-printrelay); }
         .app-card.screenshare .tag { border-color: rgba(0,212,170,0.3); color: var(--accent-screenshare); }
+        .app-card.capsulestudio .tag { border-color: rgba(0,212,170,0.3); color: var(--accent-capsulestudio); }
         .app-card.boatnavi .tag { border-color: rgba(0,212,170,0.3); color: var(--accent-boatnavi); }
         .app-card.echobridge .tag { border-color: rgba(0,212,170,0.3); color: var(--accent-echobridge); }
 
@@ -296,6 +311,7 @@
         .app-card.toolport .app-cta { color: var(--accent-toolport); }
         .app-card.printrelay .app-cta { color: var(--accent-printrelay); }
         .app-card.screenshare .app-cta { color: var(--accent-screenshare); }
+        .app-card.capsulestudio .app-cta { color: var(--accent-capsulestudio); }
         .app-card.boatnavi .app-cta { color: var(--accent-boatnavi); }
         .app-card.echobridge .app-cta { color: var(--accent-echobridge); }
 
@@ -431,7 +447,7 @@
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Prava Labs — Local-First Apps &amp; On-Device AI Tools">
-    <meta name="twitter:description" content="Prava Labs builds local-first, private-by-design software: Toolport (the semantic MCP tool registry), TradeSocial (group paper trading), BoatNavi (water under the keel, offline), Pravida (the private, encrypted, offline messenger), EchoBridge (private, on-device AI translation and speaking practice), PrintRelay (AirPrint for every printer on your Mac), and ScreenShare (your Mac on your iPad, iPhone Duo or iPhone through the Screen Sharing built into macOS).">
+    <meta name="twitter:description" content="Prava Labs builds local-first, private-by-design software: Toolport (the semantic MCP tool registry), TradeSocial (group paper trading), BoatNavi (water under the keel, offline), Pravida (the private, encrypted, offline messenger), EchoBridge (private, on-device AI translation and speaking practice), PrintRelay (AirPrint for every printer on your Mac), ScreenShare (your Mac on your iPad, iPhone Duo or iPhone through the Screen Sharing built into macOS), and Capsule Studio (your AirPort Time Capsule back in service, with Time Machine over SMB3).">
     <meta name="twitter:image" content="https://pravalabs.app/prava-icon.png">
 </head>
 <body>
@@ -690,6 +706,33 @@
                 </svg>
             </span>
         </a>
+        <a data-runs="mac" class="app-card capsulestudio" href="/capsulestudio/">
+            <div class="app-header">
+                <img class="app-icon" src="capsulestudio-icon.png?v=20261203" alt="Prava Capsule Studio icon">
+                <div>
+                    <div class="app-name">Capsule Studio <span class="live-now beta">In TestFlight</span></div>
+                    <div class="app-platform">Mac · macOS 14+ · AirPort base stations</div>
+                </div>
+            </div>
+            <p class="app-desc">
+                Your AirPort Time Capsule, back in service. Set up and look after AirPort Time Capsule, Extreme and Express from your Mac: every setting, reviewed in plain words, snapshotted before each change and reversible. Revive gives a Time Capsule modern file sharing (SMB3), so current Macs can back up to it with Time Machine again. A guest network that works in bridge mode, too.
+            </p>
+            <div class="app-tags">
+                <span class="tag">Time Machine Again</span>
+                <span class="tag">SMB3 File Sharing</span>
+                <span class="tag">Every Setting</span>
+                <span class="tag">Snapshots &amp; Rollback</span>
+                <span class="tag">Guest Network in Bridge Mode</span>
+                <span class="tag">Encrypted Sign-In</span>
+                <span class="tag">Sandboxed · Local Network Only</span>
+            </div>
+            <span class="app-cta">
+                Learn More
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 8h10M9 4l4 4-4 4"/>
+                </svg>
+            </span>
+        </a>
         </div>
     </section>
 
@@ -727,11 +770,12 @@
             &nbsp;&middot;&nbsp; <a href="/mavee/">Mavee</a>
             &nbsp;&middot;&nbsp; <a href="/printrelay/">PrintRelay</a>
             &nbsp;&middot;&nbsp; <a href="/screenshare/">ScreenShare</a>
+            &nbsp;&middot;&nbsp; <a href="/capsulestudio/">Capsule Studio</a>
             &nbsp;&middot;&nbsp; <a href="mailto:support@pravalabs.app">support@pravalabs.app</a>
         </p>
         <p class="footer-legal-note" style="margin-top:6px; font-size:0.8em; opacity:0.7">
             Privacy, terms, and support for each product live on its own pages:
-            <a href="/tradesocial/privacy.html">TradeSocial</a> &middot; <a href="/toolport/privacy.html">Toolport</a> &middot; <a href="/boatnavi/privacy.html">BoatNavi</a> &middot; <a href="/pravida/privacy.html">Pravida</a> &middot; <a href="/echobridge/privacy.html">EchoBridge</a> &middot; <a href="/mavee/privacy.html">Mavee</a> &middot; <a href="/printrelay/privacy.html">PrintRelay</a> &middot; <a href="/screenshare/privacy.html">ScreenShare</a>
+            <a href="/tradesocial/privacy.html">TradeSocial</a> &middot; <a href="/toolport/privacy.html">Toolport</a> &middot; <a href="/boatnavi/privacy.html">BoatNavi</a> &middot; <a href="/pravida/privacy.html">Pravida</a> &middot; <a href="/echobridge/privacy.html">EchoBridge</a> &middot; <a href="/mavee/privacy.html">Mavee</a> &middot; <a href="/printrelay/privacy.html">PrintRelay</a> &middot; <a href="/screenshare/privacy.html">ScreenShare</a> &middot; <a href="/capsulestudio/privacy.html">Capsule Studio</a>
         </p>
     </footer>
 

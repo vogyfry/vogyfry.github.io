@@ -170,7 +170,7 @@ Add a new task entry in `.vscode/tasks.json` for the new site.
 ## Product Page Footer Standard
 
 Every product folder on pravalabs.app (`tradesocial/`, `toolport/`, `boatnavi/`, `pravida/`,
-`echobridge/`, `mavee/`, `printrelay/`) follows these rules. The footer CSS is identical in
+`echobridge/`, `mavee/`, `printrelay/`, `screenshare/`, `capsulestudio/`) follows these rules. The footer CSS is identical in
 every product's `styles.css`; keep it that way.
 
 1. **One footer per product, identical on every page in its folder:** index, privacy,
@@ -185,10 +185,10 @@ every product's `styles.css`; keep it that way.
    - **Help** (`<h4>Help</h4>`): Support, Privacy Policy, the terms page, support@pravalabs.app.
      The terms label matches that page's own title: "Terms of Service", except PrintRelay's
      "Terms of Use" (the app and App Store link to it as "Terms of Use (EULA)", guideline 3.1.2).
-     Leave the terms link out only when the product has no terms page (BoatNavi, for now).
+     Leave the terms link out only when the product has no terms page (BoatNavi and Capsule Studio, for now).
    - **Prava Labs** (`<h4>Prava Labs</h4>`): All Products (`/`), then every other public
      product in home-page order (TradeSocial, Toolport, BoatNavi, Pravida, EchoBridge, Mavee,
-     PrintRelay), short names, leaving out the current product. Adding or removing a product
+     PrintRelay, ScreenShare, Capsule Studio), short names, leaving out the current product. Adding or removing a product
      means updating this column on every product's pages.
 3. **Links are `<ul class="footer-links"><li><a>`** — bare `<a>` tags run together on one line.
 4. **Bottom line:** `&copy; 2026 Prava Labs, LLC &nbsp;&middot;&nbsp; Made in California`.

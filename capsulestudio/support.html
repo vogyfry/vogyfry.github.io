@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support — Prava Capsule Studio</title>
+    <meta name="description" content="Prava Capsule Studio support: connecting to a base station, encrypted sign-in, SSH, Time Machine with Revive, the guest network in bridge mode, erasing disks, undoing a change.">
+    <link rel="icon" type="image/png" sizes="256x256" href="images/favicon.png?v=20261203">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=20261203">
+    <link rel="canonical" href="https://pravalabs.app/capsulestudio/support.html">
+    <link rel="stylesheet" href="styles.css?v=20261203">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#000000">
+    <meta name="author" content="Prava Labs, LLC">
+    <link rel="sitemap" type="application/xml" href="https://pravalabs.app/sitemap.xml">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Prava Capsule Studio">
+    <meta property="og:title" content="Support — Prava Capsule Studio">
+    <meta property="og:description" content="Prava Capsule Studio support: connecting to a base station, encrypted sign-in, SSH, Time Machine with Revive, the guest network in bridge mode, erasing disks, undoing a change.">
+    <meta property="og:url" content="https://pravalabs.app/capsulestudio/support.html">
+    <meta property="og:image" content="https://pravalabs.app/capsulestudio/images/icon.png?v=20261203">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Support — Prava Capsule Studio">
+    <meta name="twitter:description" content="Prava Capsule Studio support: connecting to a base station, encrypted sign-in, SSH, Time Machine with Revive, the guest network in bridge mode, erasing disks, undoing a change.">
+    <meta name="twitter:image" content="https://pravalabs.app/capsulestudio/images/icon.png?v=20261203">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "@id": "https://pravalabs.app/capsulestudio/support.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Prava Labs", "item": "https://pravalabs.app/"}, {"@type": "ListItem", "position": 2, "name": "Prava Capsule Studio", "item": "https://pravalabs.app/capsulestudio/"}, {"@type": "ListItem", "position": 3, "name": "Support", "item": "https://pravalabs.app/capsulestudio/support.html"}]}, {"@type": "WebPage", "@id": "https://pravalabs.app/capsulestudio/support.html", "url": "https://pravalabs.app/capsulestudio/support.html", "name": "Support — Prava Capsule Studio", "description": "Prava Capsule Studio support: connecting to a base station, encrypted sign-in, SSH, Time Machine with Revive, the guest network in bridge mode, erasing disks, undoing a change.", "isPartOf": {"@type": "WebSite", "name": "Prava Labs", "url": "https://pravalabs.app/"}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "@id": "https://pravalabs.app/capsulestudio/support.html#faq", "isPartOf": {"@id": "https://pravalabs.app/capsulestudio/support.html"}, "mainEntity": [{"@type": "Question", "name": "What does Capsule Studio do?", "acceptedAnswer": {"@type": "Answer", "text": "It sets up and looks after AirPort Time Capsule, AirPort Extreme and AirPort Express base stations from your Mac, in place of AirPort Utility. Every change is reviewed in plain words, snapshotted first and can be rolled back. Its Revive module gives a Time Capsule modern file sharing (SMB3), so current Macs can use it for Time Machine again."}}, {"@type": "Question", "name": "How do I connect to my base station?", "acceptedAnswer": {"@type": "Answer", "text": "Base stations on your network appear in the sidebar by themselves. To add one by address, choose File > Add Device… (⌘N). Select it and enter the base station password (the one AirPort Utility calls Base Station Password). Tick Remember to keep it in your keychain. Follow the Get Started list on the Overview: encrypted sign-in, turning on SSH, and a firmware backup. To try the app without a base station, choose File > Add Demo Device (password capsule-demo)."}}, {"@type": "Question", "name": "The app says my base station can't use an encrypted session.", "acceptedAnswer": {"@type": "Answer", "text": "You can choose Connect Without Encryption. The password is then sent in an easily recovered form, so only do this on a network you trust. The choice is remembered for that base station, and the badge at the top shows Legacy (not encrypted) instead of Encrypted (SRP)."}}, {"@type": "Question", "name": "Why does it need SSH?", "acceptedAnswer": {"@type": "Answer", "text": "Wi-Fi changes, modules, Revive and erasing disks are done on the base station itself, over SSH. Base Station > Enable SSH… turns it on, restarts the base station once and installs Capsule Studio's own key, so later connections use the key. Modules > Disable SSH and Remove All Modules… turns it off again and removes everything the app installed."}}, {"@type": "Question", "name": "How do I back up my Mac to the Time Capsule with Time Machine?", "acceptedAnswer": {"@type": "Answer", "text": "Turn on SSH (Base Station > Enable SSH…). In Disks, click Set Up… under Revive, and add a user for your Mac with its backups on the internal disk or a USB disk. On your Mac, open System Settings > General > Time Machine, click Add Backup Disk, pick the user's Time Machine share and sign in with that user's name and password. Revive is available for the AirPort Time Capsule 802.11ac (model A1470) for now. The first backup takes a long time: on that model, copying runs at about 10 MB/s, so let it run overnight."}}, {"@type": "Question", "name": "Guests on my guest network get no address.", "acceptedAnswer": {"@type": "Answer", "text": "In bridge mode, Apple's guest network sends guests to your main router on a separate network (VLAN 1003), which most routers ignore. In Wireless, click Install Guest Network Module…: the base station then gives guests their own addresses and passes their traffic to the internet, and they cannot reach your network. With the module installed you can also choose Guest network only, which takes the main network off the air."}}, {"@type": "Question", "name": "How do I undo a change?", "acceptedAnswer": {"@type": "Answer", "text": "Open Snapshots. Capsule Studio takes one automatically before every change. Select a snapshot to see what rolling back would change, then click Roll Back. The rollback is itself snapshotted, so it can be undone too."}}, {"@type": "Question", "name": "Some settings are marked Unconfirmed and locked.", "acceptedAnswer": {"@type": "Answer", "text": "Capsule Studio isn't yet sure how the base station stores those settings, so it shows them but won't change them. All Properties > Expert Mode unlocks them, at your own risk. A snapshot is still taken before any change."}}, {"@type": "Question", "name": "How do I erase a disk?", "acceptedAnswer": {"@type": "Answer", "text": "In Disks, select the disk and click Erase… (needs SSH). You see the drive, its size, the space in use and who is connected, and type the disk's name to confirm. Everything on it is deleted and cannot be recovered. If Revive serves the internal disk, Erase stops it, formats the disk and sets Revive up again with the same users."}}, {"@type": "Question", "name": "My USB disk doesn't show up.", "acceptedAnswer": {"@type": "Answer", "text": "Some large portable disks need more power than the base station's USB port gives. Connect the disk through a powered USB hub. A disk in a format the base station can't use is listed under Other Disks, where it can be erased as Mac OS Extended (Journaled)."}}, {"@type": "Question", "name": "The base station stopped answering.", "acceptedAnswer": {"@type": "Answer", "text": "Quit AirPort Utility. While it is open, a base station can stop answering Capsule Studio. If it still doesn't answer, unplug the base station's power for 10 seconds and plug it back in. It takes about a minute to start. Your settings and the disk's contents are kept."}}, {"@type": "Question", "name": "Does Capsule Studio send anything to Prava Labs?", "acceptedAnswer": {"@type": "Answer", "text": "No. It talks only to the base stations on your network. Passwords stay in your Mac's keychain and are never written to snapshots, logs, exports or support bundles. See the Privacy Policy."}}, {"@type": "Question", "name": "The app is misbehaving. What should I do?", "acceptedAnswer": {"@type": "Answer", "text": "Make sure you are running the latest build from TestFlight. Quit AirPort Utility if it is open, then quit and relaunch Capsule Studio. If issues persist, email support@pravalabs.app with your macOS version, the base station's model and firmware version (on its Overview), and what you were doing when it went wrong."}}]}</script>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-brand">
+                <img src="images/favicon.png?v=20261203" alt="Capsule Studio">
+                <span>Capsule Studio</span>
+            </a>
+            <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu">
+            <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span><span></span><span></span></label>
+            <ul class="nav-links">
+                <li><a href="privacy.html">Privacy Policy</a></li>
+                <li><a href="support.html">Support</a></li>
+                <li><a href="/">Prava Labs</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="legal-page">
+        <h1>Support</h1>
+        <p class="last-updated">Need help? We're here for you.</p>
+
+        <h2>Contact Us</h2>
+        <p>If you have questions, feedback, or need help with Capsule Studio, reach out:</p>
+        <ul>
+            <li>Email: <a href="mailto:support@pravalabs.app">support@pravalabs.app</a></li>
+        </ul>
+        <p>We aim to respond within 48 hours.</p>
+
+        <h2>Frequently Asked Questions</h2>
+
+        <h3>What does Capsule Studio do?</h3>
+        <p>It sets up and looks after AirPort Time Capsule, AirPort Extreme and AirPort Express base stations from your Mac, in place of AirPort Utility. Every change is reviewed in plain words, snapshotted first and can be rolled back. Its Revive module gives a Time Capsule modern file sharing (SMB3), so current Macs can use it for Time Machine again.</p>
+
+        <h3>How do I connect to my base station?</h3>
+        <ol>
+            <li>Base stations on your network appear in the sidebar by themselves. To add one by address, choose File &gt; Add Device&hellip; (&#8984;N).</li>
+            <li>Select it and enter the base station password (the one AirPort Utility calls Base Station Password). Tick Remember to keep it in your keychain.</li>
+            <li>Follow the Get Started list on the Overview: encrypted sign-in, turning on SSH, and a firmware backup.</li>
+        </ol>
+        <p>To try the app without a base station, choose File &gt; Add Demo Device (password <code>capsule-demo</code>).</p>
+
+        <h3>The app says my base station can't use an encrypted session.</h3>
+        <p>You can choose Connect Without Encryption. The password is then sent in an easily recovered form, so only do this on a network you trust. The choice is remembered for that base station, and the badge at the top shows Legacy (not encrypted) instead of Encrypted (SRP).</p>
+
+        <h3>Why does it need SSH?</h3>
+        <p>Wi-Fi changes, modules, Revive and erasing disks are done on the base station itself, over SSH. Base Station &gt; Enable SSH&hellip; turns it on, restarts the base station once and installs Capsule Studio's own key, so later connections use the key. Modules &gt; Disable SSH and Remove All Modules&hellip; turns it off again and removes everything the app installed.</p>
+
+        <h3>How do I back up my Mac to the Time Capsule with Time Machine?</h3>
+        <ol>
+            <li>Turn on SSH (Base Station &gt; Enable SSH&hellip;).</li>
+            <li>In Disks, click Set Up&hellip; under Revive, and add a user for your Mac with its backups on the internal disk or a USB disk.</li>
+            <li>On your Mac, open System Settings &gt; General &gt; Time Machine, click Add Backup Disk, pick the user's Time Machine share and sign in with that user's name and password.</li>
+        </ol>
+        <p>Revive is available for the AirPort Time Capsule 802.11ac (model A1470) for now. The first backup takes a long time: on that model, copying runs at about 10 MB/s, so let it run overnight.</p>
+
+        <h3>Guests on my guest network get no address.</h3>
+        <p>In bridge mode, Apple's guest network sends guests to your main router on a separate network (VLAN 1003), which most routers ignore. In Wireless, click Install Guest Network Module&hellip;: the base station then gives guests their own addresses and passes their traffic to the internet, and they cannot reach your network. With the module installed you can also choose Guest network only, which takes the main network off the air.</p>
+
+        <h3>How do I undo a change?</h3>
+        <p>Open Snapshots. Capsule Studio takes one automatically before every change. Select a snapshot to see what rolling back would change, then click Roll Back. The rollback is itself snapshotted, so it can be undone too.</p>
+
+        <h3>Some settings are marked Unconfirmed and locked.</h3>
+        <p>Capsule Studio isn't yet sure how the base station stores those settings, so it shows them but won't change them. All Properties &gt; Expert Mode unlocks them, at your own risk. A snapshot is still taken before any change.</p>
+
+        <h3>How do I erase a disk?</h3>
+        <p>In Disks, select the disk and click Erase&hellip; (needs SSH). You see the drive, its size, the space in use and who is connected, and type the disk's name to confirm. Everything on it is deleted and cannot be recovered. If Revive serves the internal disk, Erase stops it, formats the disk and sets Revive up again with the same users.</p>
+
+        <h3>My USB disk doesn't show up.</h3>
+        <p>Some large portable disks need more power than the base station's USB port gives. Connect the disk through a powered USB hub. A disk in a format the base station can't use is listed under Other Disks, where it can be erased as Mac OS Extended (Journaled).</p>
+
+        <h3>The base station stopped answering.</h3>
+        <ul>
+            <li>Quit AirPort Utility. While it is open, a base station can stop answering Capsule Studio.</li>
+            <li>If it still doesn't answer, unplug the base station's power for 10 seconds and plug it back in. It takes about a minute to start. Your settings and the disk's contents are kept.</li>
+        </ul>
+
+        <h3>Does Capsule Studio send anything to Prava Labs?</h3>
+        <p>No. It talks only to the base stations on your network. Passwords stay in your Mac's keychain and are never written to snapshots, logs, exports or support bundles. See the <a href="privacy.html">Privacy Policy</a>.</p>
+
+        <h3>The app is misbehaving. What should I do?</h3>
+        <ul>
+            <li>Make sure you are running the latest build from TestFlight.</li>
+            <li>Quit AirPort Utility if it is open, then quit and relaunch Capsule Studio.</li>
+            <li>If issues persist, email <a href="mailto:support@pravalabs.app">support@pravalabs.app</a> with your macOS version, the base station's model and firmware version (on its Overview), and what you were doing when it went wrong.</li>
+        </ul>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">
+                        <img src="images/favicon.png?v=20261203" alt="">
+                        <span>Prava Capsule Studio</span>
+                    </div>
+                    <p class="footer-description">Set up and look after your AirPort base stations from a Mac, with every change snapshotted and reversible, and Time Machine on your Time Capsule again through modern file sharing. By Prava Labs.</p>
+                </div>
+                <div>
+                    <h4>Help</h4>
+                    <ul class="footer-links">
+                        <li><a href="support.html">Support</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="mailto:support@pravalabs.app">support@pravalabs.app</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Prava Labs</h4>
+                    <ul class="footer-links">
+                        <li><a href="/">All Products</a></li>
+                        <li><a href="/tradesocial/">TradeSocial</a></li>
+                        <li><a href="/toolport/">Toolport</a></li>
+                        <li><a href="/boatnavi/">BoatNavi</a></li>
+                        <li><a href="/pravida/">Pravida</a></li>
+                        <li><a href="/echobridge/">EchoBridge</a></li>
+                        <li><a href="/mavee/">Mavee</a></li>
+                        <li><a href="/printrelay/">PrintRelay</a></li>
+                        <li><a href="/screenshare/">ScreenShare</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Prava Labs, LLC &nbsp;&middot;&nbsp; Made in California
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,6 +1,6 @@
 # Prava Labs
 
-> Prava Labs, LLC is an independent software studio building local-first, private-by-design apps and on-device AI tools. Products are grouped by device: iPhone, iPad, Mac and Apple Watch (TradeSocial, BoatNavi, Pravida, EchoBridge, Mavee, ScreenShare), and Mac and PC (Toolport, PrintRelay).
+> Prava Labs, LLC is an independent software studio building local-first, private-by-design apps and on-device AI tools. Products are grouped by device: iPhone, iPad, Mac and Apple Watch (TradeSocial, BoatNavi, Pravida, EchoBridge, Mavee, ScreenShare), and Mac and PC (Toolport, PrintRelay, Capsule Studio).
 
 ## Products
 
@@ -20,6 +20,9 @@
   - [Support](https://pravalabs.app/mavee/support.html) · [Privacy Policy](https://pravalabs.app/mavee/privacy.html) · [Terms of Service](https://pravalabs.app/mavee/terms.html)
 - [PrintRelay: Printer Sharing](https://pravalabs.app/printrelay/) — in TestFlight: A Mac menu bar app that shares the printers set up on your Mac as AirPrint printers, so iPhone, iPhone Duo and iPad print to USB, older network and driver-based printers from the normal Print sheet, with nothing to install on the phone. Up to eight PDF printers save what you print into their own folders on the Mac, then open each file in any app that opens PDF or hand it to a Shortcut. Android, Chromebook and Windows print too through IPP Everywhere; optional password per printer over TLS. Sandboxed; print jobs stay on your network. 14-day free trial, then $19.99 a year. macOS 26 and later.
   - [Support](https://pravalabs.app/printrelay/support.html) · [Privacy Policy](https://pravalabs.app/printrelay/privacy.html) · [Terms of Use](https://pravalabs.app/printrelay/terms.html)
+
+- [Prava Capsule Studio](https://pravalabs.app/capsulestudio/) — in TestFlight: A Mac app (macOS 14 or later) that sets up and looks after AirPort Time Capsule, AirPort Extreme and AirPort Express base stations in place of AirPort Utility: every setting, reviewed in plain words, snapshotted before each change and reversible. Revive gives a Time Capsule modern SMB3 file sharing, so current Macs can use it for Time Machine again; the Guest Network module makes the guest network work in bridge mode. Sandboxed; talks only to base stations on your local network; passwords in the keychain; no account, no telemetry.
+  - [Support](https://pravalabs.app/capsulestudio/support.html) · [Privacy Policy](https://pravalabs.app/capsulestudio/privacy.html)
 
 ## Company
 
