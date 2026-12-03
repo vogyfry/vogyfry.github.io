@@ -239,7 +239,7 @@ Terms: ScreenShare Terms of Use: the licence for the app, the yearly auto-renewa
 ## Prava Capsule Studio — in TestFlight
 URL: https://pravalabs.app/capsulestudio/
 
-Prava Capsule Studio is a Mac app (macOS 14 or later) that sets up and looks after Apple AirPort base stations: AirPort Time Capsule, AirPort Extreme and AirPort Express. It replaces AirPort Utility, with its settings named and ordered like AirPort Utility's tabs (Base Station, Internet, Wireless, Network, Disks), and adds safe change management and software that runs on the base station.
+Prava Capsule Studio is a Mac app (macOS 14 or later) that sets up and looks after Apple AirPort base stations: AirPort Time Capsule, AirPort Extreme and AirPort Express. It runs only on the Mac; there is no iPhone, iPad, Windows or PC version. It replaces AirPort Utility, with its settings named and ordered like AirPort Utility's tabs (Base Station, Internet, Wireless, Network, Disks), and adds safe change management and software that runs on the base station.
 
 What it does:
 - Finds base stations on the local network with Bonjour, or by address; signs in with an encrypted session (SRP) when the base station supports one, and a plain sign-in only after a warning. Passwords are kept in the Mac's keychain.
@@ -258,6 +258,7 @@ Support questions:
 - Q: Guests on my guest network get no address. A: In bridge mode, install the Guest Network module from Wireless.
 - Q: How do I undo a change? A: Snapshots > select the snapshot taken before it > Roll Back.
 - Q: The base station stopped answering. A: Quit AirPort Utility; if needed, unplug the base station for 10 seconds.
+- Q: Is there a version for iPhone, iPad or Windows? A: No. Capsule Studio runs only on the Mac (macOS 14 or later).
 
 Privacy: Prava Capsule Studio Privacy Policy. The app talks only to the base stations on your local network; passwords and Wi-Fi keys stay in the Mac's keychain and are never written to snapshots, logs, exports or support bundles; location permission is used only to list nearby Wi-Fi networks; nothing is sent to Prava Labs.
 AirPort, Time Capsule and Time Machine are trademarks of Apple Inc.; Prava Capsule Studio is not affiliated with Apple.
