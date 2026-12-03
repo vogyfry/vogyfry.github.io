@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open-Source Code — Prava Capsule Studio</title>
+    <meta name="description" content="The complete source of the Samba file server Prava Capsule Studio installs on a Time Capsule: Samba 4.25.2, its libraries, Prava Labs' patches and build scripts, under the GNU GPL.">
+    <link rel="icon" type="image/png" sizes="256x256" href="../images/favicon.png?v=20261203b">
+    <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png?v=20261203b">
+    <link rel="canonical" href="https://pravalabs.app/capsulestudio/source/">
+    <link rel="stylesheet" href="../styles.css?v=20261203">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#000000">
+    <meta name="author" content="Prava Labs, LLC">
+    <link rel="sitemap" type="application/xml" href="https://pravalabs.app/sitemap.xml">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Prava Capsule Studio">
+    <meta property="og:title" content="Open-Source Code — Prava Capsule Studio">
+    <meta property="og:description" content="The complete source of the Samba file server Prava Capsule Studio installs on a Time Capsule, with Prava Labs' patches and build scripts.">
+    <meta property="og:url" content="https://pravalabs.app/capsulestudio/source/">
+    <meta property="og:image" content="https://pravalabs.app/capsulestudio/images/icon.png?v=20261203b">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Open-Source Code — Prava Capsule Studio">
+    <meta name="twitter:description" content="The complete source of the Samba file server Prava Capsule Studio installs on a Time Capsule, with Prava Labs' patches and build scripts.">
+    <meta name="twitter:image" content="https://pravalabs.app/capsulestudio/images/icon.png?v=20261203b">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "@id": "https://pravalabs.app/capsulestudio/source/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Prava Labs", "item": "https://pravalabs.app/"}, {"@type": "ListItem", "position": 2, "name": "Prava Capsule Studio", "item": "https://pravalabs.app/capsulestudio/"}, {"@type": "ListItem", "position": 3, "name": "Open-Source Code", "item": "https://pravalabs.app/capsulestudio/source/"}]}, {"@type": "WebPage", "@id": "https://pravalabs.app/capsulestudio/source/", "url": "https://pravalabs.app/capsulestudio/source/", "name": "Open-Source Code — Prava Capsule Studio", "description": "The complete source of the Samba file server Prava Capsule Studio installs on a Time Capsule: Samba 4.25.2, its libraries, Prava Labs' patches and build scripts, under the GNU GPL.", "isPartOf": {"@type": "WebSite", "name": "Prava Labs", "url": "https://pravalabs.app/"}}]}</script>
+    <style>
+        .legal-page .src-tbl { border: 1px solid var(--border-color); border-radius: var(--radius); overflow-x: auto; margin: 16px 0 24px; }
+        .legal-page .src-tbl table { width: 100%; border-collapse: collapse; }
+        .legal-page .src-tbl th, .legal-page .src-tbl td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border-color); vertical-align: top; font-size: 0.92rem; color: var(--text-secondary); }
+        .legal-page .src-tbl th { color: var(--text-primary); font-weight: 600; background: var(--bg-secondary); }
+        .legal-page .src-tbl tr:last-child td { border-bottom: 0; }
+        .legal-page code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.84em; word-break: break-all; }
+        .legal-page pre { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 14px 16px; overflow-x: auto; margin: 12px 0 20px; }
+        .legal-page pre code { word-break: normal; white-space: pre; color: var(--text-secondary); }
+        .legal-page .dl { font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="../index.html" class="nav-brand">
+                <img src="../images/favicon.png?v=20261203b" alt="Capsule Studio">
+                <span>Capsule Studio</span>
+            </a>
+            <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu">
+            <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span><span></span><span></span></label>
+            <ul class="nav-links">
+                <li><a href="../privacy.html">Privacy Policy</a></li>
+                <li><a href="../support.html">Support</a></li>
+                <li><a href="/">Prava Labs</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="legal-page">
+        <h1>Open-Source Code</h1>
+        <p class="last-updated">Last updated: December 3, 2026</p>
+
+        <div class="highlight-box">
+            <p>Revive, the file server Capsule Studio can install on an AirPort Time Capsule, is <strong>Prava Labs' custom build of Samba</strong>. Samba is free software under the GNU General Public License. Here is its complete source, with every change we made and the scripts we build it with, so you can read it, rebuild it and check that it matches what the app installs.</p>
+        </div>
+
+        <h2>1. What This Covers</h2>
+        <p>Capsule Studio itself runs on your Mac and is not open source. When you set up Revive, the app copies these programs to the Time Capsule:</p>
+        <div class="src-tbl">
+            <table>
+                <thead><tr><th scope="col">Program</th><th scope="col">Built From</th><th scope="col">SHA-256</th></tr></thead>
+                <tbody>
+                    <tr><td><code>smbd</code></td><td>Samba 4.25.2 with GnuTLS, Nettle, GMP and libtasn1</td><td><code>137e3d1dfe6942f006ac402d5f309e3f0e2f78b04359e762d76ab389151204b2</code></td></tr>
+                    <tr><td><code>samba-dcerpcd</code></td><td>Samba 4.25.2</td><td><code>bfcbc03b6eaf360b11b9ac1417c1db3f95797994afc203a6cd009ccb5664f9dc</code></td></tr>
+                    <tr><td><code>rpcd_classic</code></td><td>Samba 4.25.2</td><td><code>db574de4081e3bbd03d8571b352ca9f43ed040650a51e20f6525ff3eff9321fc</code></td></tr>
+                    <tr><td><code>dns-sd</code></td><td>Apple's mDNSResponder, from NetBSD 7.0's source</td><td><code>f5945260aa216cdccb49f4970acab5e28c0456827bf7e4abbdadc300e433d53a</code></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>These are the programs in Revive 0.2.1, which every build of Capsule Studio installs so far. When a new version of Revive ships, its source is added here; earlier versions stay available.</p>
+
+        <h2>2. Download</h2>
+        <p>All files are attached to one release: <a href="https://github.com/vogyfry/vogyfry.github.io/releases/tag/capsulestudio-revive-0.2.1" target="_blank" rel="noopener">Revive 0.2.1 source on GitHub</a>.</p>
+        <div class="src-tbl">
+            <table>
+                <thead><tr><th scope="col">File</th><th scope="col">What It Is</th><th scope="col">License</th></tr></thead>
+                <tbody>
+                    <tr><td><a class="dl" href="https://github.com/vogyfry/vogyfry.github.io/releases/download/capsulestudio-revive-0.2.1/capsulestudio-revive-0.2.1-source.tar.gz">capsulestudio-revive-0.2.1-source.tar.gz</a></td><td>Prava Labs' build scripts, our seven patches to Samba and one to Nettle, the compatibility layer for the Time Capsule's kernel, and how to build</td><td>GPL-3.0-or-later</td></tr>
+                    <tr><td><a class="dl" href="https://github.com/vogyfry/vogyfry.github.io/releases/download/capsulestudio-revive-0.2.1/samba-4.25.2.tar.gz">samba-4.25.2.tar.gz</a> (<a href="https://github.com/vogyfry/vogyfry.github.io/releases/download/capsulestudio-revive-0.2.1/samba-4.25.2.tar.asc">signature</a>)</td><td>Samba as released by the Samba Team</td><td>GPL-3.0-or-later</td></tr>
+                    <tr><td><a class="dl" href="https://github.com/vogyfry/vogyfry.github.io/releases/download/capsulestudio-revive-0.2.1/gnutls-3.8.14.tar.xz">gnutls-3.8.14.tar.xz</a></td><td>GnuTLS, Samba's cryptography</td><td>LGPL-2.1-or-later</td></tr>
+                    <tr><td><a class="dl" href="https://github.com/vogyfry/vogyfry.github.io/releases/download/capsulestudio-revive-0.2.1/nettle-3.10.2.tar.gz">nettle-3.10.2.tar.gz</a></td><td>Nettle, used by GnuTLS</td><td>LGPL-3.0-or-later or GPL-2.0-or-later</td></tr>
+                    <tr><td><a class="dl" href="https://github.com/vogyfry/vogyfry.github.io/releases/download/capsulestudio-revive-0.2.1/gmp-6.3.0.tar.xz">gmp-6.3.0.tar.xz</a></td><td>GMP, used by GnuTLS and Nettle</td><td>LGPL-3.0-or-later or GPL-2.0-or-later</td></tr>
+                    <tr><td><a class="dl" href="https://github.com/vogyfry/vogyfry.github.io/releases/download/capsulestudio-revive-0.2.1/libtasn1-4.21.0.tar.gz">libtasn1-4.21.0.tar.gz</a></td><td>libtasn1, used by GnuTLS</td><td>LGPL-2.1-or-later</td></tr>
+                    <tr><td><a class="dl" href="https://github.com/vogyfry/vogyfry.github.io/releases/download/capsulestudio-revive-0.2.1/SHA256SUMS">SHA256SUMS</a></td><td>The SHA-256 of every file above</td><td></td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>The upstream files are unchanged copies of each project's own release, kept here so they stay available; our changes are in the first archive as patches. The C library, <code>dns-sd</code> and the cross compiler are built from NetBSD 7.0's own source sets at <a href="https://archive.netbsd.org/pub/NetBSD-archive/NetBSD-7.0/source/sets/" target="_blank" rel="noopener">archive.netbsd.org</a>, which the build scripts download and check against NetBSD's published SHA512 list.</p>
+
+        <h2>3. Building It Yourself</h2>
+        <p>The build runs on Linux (Ubuntu 24.04, Intel or ARM). Unpack our archive and run, from its folder:</p>
+<pre><code>B="$PWD/build" D="$PWD/dl" O="$PWD/out"
+sh revive/toolchain/fetch-sources.sh nb70-earmv4 "$B"
+sh revive/toolchain/build-toolchain.sh nb70-earmv4 "$B"
+sh revive/samba/fetch-sources.sh "$D"
+sh revive/samba/build-deps.sh "$B" "$D"
+for stage in hosttools configure build package; do
+  sh revive/samba/build-samba.sh "$stage" "$B" "$D" "$O"
+done</code></pre>
+        <p>The programs are written to <code>out/bin</code>. The archive's <code>README.md</code> lists what each file does, and <code>.github/workflows/revive-samba.yml</code> is the build exactly as we run it. Builds of the same source are byte-identical, so you can compare yours with the SHA-256 values above.</p>
+
+        <h2>4. Your Rights</h2>
+        <ul>
+            <li>Samba is Copyright &copy; Andrew Tridgell and the Samba Team, licensed under the <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener">GNU General Public License, version 3</a> or later. The programs Revive installs are distributed under that license.</li>
+            <li>Prava Labs' own files in the source archive (build scripts, patches and the compatibility layer) are Copyright &copy; 2026 Prava Labs, LLC, and licensed under the GNU General Public License, version 3 or later.</li>
+            <li>GnuTLS, Nettle, GMP and libtasn1 are under the licenses in the table above. NetBSD's C library is under BSD licenses, and <code>dns-sd</code> under the Apache License 2.0.</li>
+            <li>You may use, study, change and share this code under those licenses. They come with no warranty.</li>
+        </ul>
+        <p>Capsule Studio lists all of this in Settings &gt; About, with the full license texts.</p>
+
+        <h2>5. How Long It Stays Here</h2>
+        <p>We keep the source of each Revive version available here for at least three years after we last distribute a version of Capsule Studio that installs it.</p>
+
+        <h2>6. Contact</h2>
+        <p>If a file is missing or you have a question about this code, email <a href="mailto:support@pravalabs.app">support@pravalabs.app</a>.</p>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">
+                        <img src="../images/favicon.png?v=20261203b" alt="">
+                        <span>Prava Capsule Studio</span>
+                    </div>
+                    <p class="footer-description">Set up and look after your AirPort base stations from a Mac, with every change snapshotted and reversible, and Time Machine on your Time Capsule again through modern file sharing. By Prava Labs.</p>
+                </div>
+                <div>
+                    <h4>Help</h4>
+                    <ul class="footer-links">
+                        <li><a href="../support.html">Support</a></li>
+                        <li><a href="../privacy.html">Privacy Policy</a></li>
+                        <li><a href="./">Open-Source Code</a></li>
+                        <li><a href="mailto:support@pravalabs.app">support@pravalabs.app</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Prava Labs</h4>
+                    <ul class="footer-links">
+                        <li><a href="/">All Products</a></li>
+                        <li><a href="/tradesocial/">TradeSocial</a></li>
+                        <li><a href="/toolport/">Toolport</a></li>
+                        <li><a href="/boatnavi/">BoatNavi</a></li>
+                        <li><a href="/pravida/">Pravida</a></li>
+                        <li><a href="/echobridge/">EchoBridge</a></li>
+                        <li><a href="/mavee/">Mavee</a></li>
+                        <li><a href="/printrelay/">PrintRelay</a></li>
+                        <li><a href="/screenshare/">ScreenShare</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Prava Labs, LLC &nbsp;&middot;&nbsp; Made in California
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

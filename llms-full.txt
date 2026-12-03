@@ -263,4 +263,5 @@ Support questions:
 - Q: Is there a version for iPhone, iPad or Windows? A: No. Capsule Studio runs only on the Mac (macOS 26 or later).
 
 Privacy: Prava Capsule Studio Privacy Policy. The app talks only to the base stations on your local network; passwords and Wi-Fi keys stay in the Mac's keychain and are never written to snapshots, logs, exports or support bundles; location permission is used only to list nearby Wi-Fi networks; nothing is sent to Prava Labs.
+Open-source code: https://pravalabs.app/capsulestudio/source/ has the complete source of the programs Revive installs on the Time Capsule (Samba 4.25.2, GnuTLS, Nettle, GMP, libtasn1, and Prava Labs' patches and build scripts under GPL-3.0-or-later), with SHA-256 sums to check them against.
 AirPort, Time Capsule and Time Machine are trademarks of Apple Inc.; Prava Capsule Studio is not affiliated with Apple.
