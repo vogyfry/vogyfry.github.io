@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prava Capsule Studio — Your AirPort Time Capsule, Back in Service</title>
+    <meta name="description" content="A Mac app for AirPort Time Capsule, Extreme and Express: every setting, safe changes with snapshots and rollback, and Revive, modern SMB3 file sharing so current Macs back up to a Time Capsule again.">
+    <meta name="keywords" content="AirPort Time Capsule, AirPort Extreme, AirPort Express, AirPort Utility alternative, Time Machine, SMB3, Time Capsule macOS, Time Capsule Time Machine, base station, guest network, bridge mode, Mac app">
+    <meta property="og:title" content="Prava Capsule Studio — Your AirPort Time Capsule, Back in Service">
+    <meta property="og:description" content="Set up and look after your AirPort base stations from a Mac, with every change snapshotted and reversible. Revive gives a Time Capsule modern file sharing, so current Macs back up to it again.">
+    <meta property="og:image" content="https://pravalabs.app/capsulestudio/images/icon.png?v=20261203">
+    <meta property="og:url" content="https://pravalabs.app/capsulestudio/">
+    <meta property="og:site_name" content="Prava Labs">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Prava Capsule Studio — Your AirPort Time Capsule, Back in Service">
+    <meta name="twitter:description" content="Every setting of your AirPort base station, safe changes with rollback, and Time Machine on a Time Capsule again through modern SMB3 file sharing.">
+    <link rel="canonical" href="https://pravalabs.app/capsulestudio/">
+    <link rel="icon" type="image/png" sizes="256x256" href="images/favicon.png?v=20261203">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=20261203">
+    <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Prava Capsule Studio",
+      "alternateName": "Capsule Studio",
+      "url": "https://pravalabs.app/capsulestudio/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "macOS 14+",
+      "description": "A Mac app that sets up and looks after AirPort Time Capsule, AirPort Extreme and AirPort Express base stations, with snapshots and rollback for every change, and Revive, modern SMB3 file sharing that lets current Macs use a Time Capsule for Time Machine again.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Prava Labs, LLC",
+        "url": "https://pravalabs.app"
+      },
+      "@id": "https://pravalabs.app/capsulestudio/#app"
+    },
+    {
+      "@type": "Organization",
+      "name": "Prava Labs, LLC",
+      "url": "https://pravalabs.app",
+      "logo": "https://pravalabs.app/capsulestudio/images/icon.png"
+    }
+  ]
+}</script>
+    <link rel="stylesheet" href="styles.css?v=20261203">
+    <style>
+        /* Hero: the claim on the left, the Mac window on the right, as on the PrintRelay page. */
+        .hero.split { text-align: left; padding-top: 140px; }
+        .split .hero-inner > div { min-width: 0; }
+        .split .hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+        .split .app-icon-container { margin-bottom: 24px; }
+        .split .app-icon { width: 88px; height: 88px; border-radius: 20px; }
+        .split h1 { font-size: clamp(38px, 5.4vw, 60px); text-wrap: balance; }
+        .split .subtitle { margin: 0; max-width: 34em; }
+        .split .platform-tags { justify-content: flex-start; }
+        /* TestFlight status as a pill, styled here so a cached stylesheet cannot leave it bare. */
+        .status-line { display: inline-flex; align-items: center; gap: 8px; margin: 22px 0 0; padding: 7px 14px; border-radius: 99px; border: 1px solid rgba(244, 184, 96, 0.35); background: rgba(244, 184, 96, 0.10); color: #f4d29a; font-size: 0.9rem; font-weight: 500; line-height: 1.2; }
+        .status-line .dot { width: 8px; height: 8px; border-radius: 50%; background: #f4b860; flex: none; margin: 0; }
+        .hero.split .status-line + .platform-tags { margin-top: 18px; }
+
+        /* The Mac window: a sketch of the Overview screen, built in markup so it stays sharp. */
+        .mac-window {
+            width: 100%; max-width: 560px; margin: 0 auto; border-radius: 14px; overflow: hidden; text-align: left;
+            background: #1e1e20; border: 1px solid rgba(255, 255, 255, 0.10);
+            box-shadow: 0 40px 90px rgba(0, 212, 170, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.4);
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; font-size: 12px; color: #e6e6e8;
+            display: grid; grid-template-columns: 150px minmax(0, 1fr);
+        }
+        .mw-side { background: #262628; border-right: 1px solid #333336; padding: 12px 8px 14px; }
+        .mw-lights { display: flex; gap: 7px; padding: 0 6px 14px; }
+        .mw-lights i { width: 11px; height: 11px; border-radius: 50%; background: #ff5f57; }
+        .mw-lights i:nth-child(2) { background: #febc2e; }
+        .mw-lights i:nth-child(3) { background: #28c840; }
+        .mw-sec { font-size: 10.5px; font-weight: 600; color: #8e8e93; padding: 8px 8px 4px; }
+        .mw-item { display: flex; align-items: center; gap: 7px; padding: 4px 8px; border-radius: 6px; color: #d8d8dc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .mw-item.dev { font-weight: 600; color: #fff; }
+        .mw-item.sel { background: rgba(0, 212, 170, 0.28); color: #fff; }
+        .mw-item.sub { padding-left: 22px; }
+        .mw-item b { width: 7px; height: 7px; border-radius: 50%; background: #00d4aa; flex: none; }
+        .mw-main { padding: 14px 16px 16px; min-width: 0; }
+        .mw-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+        .mw-title { font-size: 15px; font-weight: 700; color: #fff; }
+        .mw-badge { font-size: 10px; font-weight: 600; color: #00d4aa; border: 1px solid rgba(0, 212, 170, 0.4); background: rgba(0, 212, 170, 0.10); border-radius: 99px; padding: 2px 8px; white-space: nowrap; }
+        .mw-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+        .mw-tile { background: #2a2a2d; border: 1px solid #36363a; border-radius: 9px; padding: 9px 10px; min-width: 0; }
+        .mw-tile span { display: block; font-size: 10px; color: #98989d; line-height: 1.25; }
+        .mw-tile strong { display: block; font-size: 14px; color: #fff; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .mw-tile em { display: block; font-style: normal; font-size: 10px; color: #00d4aa; margin-top: 2px; line-height: 1.25; }
+        .mw-list { margin-top: 12px; background: #2a2a2d; border: 1px solid #36363a; border-radius: 9px; padding: 4px 12px; }
+        .mw-row { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-bottom: 1px solid #36363a; }
+        .mw-row:last-child { border-bottom: 0; }
+        .mw-row span:first-child { color: #d8d8dc; }
+        .mw-row span:last-child { color: #98989d; white-space: nowrap; }
+        .mw-row .ok { color: #00d4aa; }
+        .window-note { text-align: center; color: var(--text-tertiary); font-size: 0.85rem; margin-top: 14px; }
+
+        /* Tables (What You Need), as on ScreenShare and EchoBridge. */
+        .tbl { max-width: 760px; margin: 0 auto; border: 1px solid var(--border-color); border-radius: var(--radius); overflow: hidden; text-align: left; }
+        .tbl table { width: 100%; border-collapse: collapse; }
+        .tbl th, .tbl td { text-align: left; padding: 13px 18px; border-bottom: 1px solid var(--border-color); vertical-align: top; font-size: 0.95rem; }
+        .tbl tr:last-child td { border-bottom: 0; }
+        .tbl th { color: var(--text-tertiary); font-weight: 600; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; background: var(--bg-surface); }
+        .tbl td:first-child { color: var(--text-primary); font-weight: 500; width: 34%; }
+        .tbl td:last-child { color: var(--text-secondary); }
+        .tbl-note { max-width: 760px; margin: 16px auto 0; color: var(--text-tertiary); font-size: 0.9rem; line-height: 1.6; text-align: center; }
+
+        @media (max-width: 900px) {
+            .split .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+            .hero.split { text-align: center; padding-top: 120px; }
+            .split .subtitle { margin: 0 auto; }
+            .split .platform-tags { justify-content: center; }
+        }
+        @media (max-width: 560px) {
+            .mac-window { grid-template-columns: minmax(0, 1fr); }
+            .mw-side { display: none; }
+            .mw-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .tbl th, .tbl td { padding: 11px 12px; }
+        }
+    </style>
+    <!-- shared SEO block: canonical, robots, social cards, structured data -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#000000">
+    <meta name="author" content="Prava Labs, LLC">
+    <link rel="sitemap" type="application/xml" href="https://pravalabs.app/sitemap.xml">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:image" content="https://pravalabs.app/capsulestudio/images/icon.png?v=20261203">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "@id": "https://pravalabs.app/capsulestudio/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Prava Labs", "item": "https://pravalabs.app/"}, {"@type": "ListItem", "position": 2, "name": "Prava Capsule Studio", "item": "https://pravalabs.app/capsulestudio/"}]}]}</script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-brand">
+                <img src="images/favicon.png?v=20261203" alt="Capsule Studio">
+                <span>Capsule Studio</span>
+            </a>
+            <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu">
+            <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span><span></span><span></span></label>
+            <ul class="nav-links">
+                <li><a href="#revive">Time Machine</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#safety">Safe Changes</a></li>
+                <li><a href="#requirements">What You Need</a></li>
+                <li><a href="privacy.html">Privacy Policy</a></li>
+                <li><a href="support.html">Support</a></li>
+                <li><a href="/">Prava Labs</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero split">
+        <div class="hero-inner">
+            <div>
+                <div class="app-icon-container">
+                    <img src="images/icon.png?v=20261203" alt="Prava Capsule Studio app icon" class="app-icon">
+                </div>
+                <div class="hero-badge">🗄️ AirPort Time Capsule · Extreme · Express · On your Mac</div>
+                <h1>Your Time Capsule,<br><span class="highlight">back in service.</span></h1>
+                <p class="subtitle">
+                    Prava Capsule Studio sets up and looks after your AirPort base stations from a Mac: every setting, with a snapshot before each change and a rollback for every one. Revive gives a Time Capsule modern file sharing (SMB3), so current Macs can use it for Time Machine backups again.
+                </p>
+                <p class="status-line"><span class="dot"></span>In TestFlight</p>
+                <div class="platform-tags">
+                    <span class="platform-tag">Mac App</span>
+                    <span class="platform-tag">macOS 14+</span>
+                    <span class="platform-tag">AirPort Time Capsule</span>
+                    <span class="platform-tag">AirPort Extreme · Express</span>
+                    <span class="platform-tag">Time Machine over SMB3</span>
+                    <span class="platform-tag">Snapshots &amp; Rollback</span>
+                </div>
+            </div>
+
+            <div>
+                <div class="mac-window" role="img" aria-label="Capsule Studio's Overview screen for a Time Capsule: the sidebar lists Overview, Base Station, Internet, Wireless, Network, Disks, Snapshots and Activity; the main pane shows an encrypted connection, tiles for uptime, clients, CPU temperature, fan, Wi-Fi and the internal disk, and Revive serving Time Machine">
+                    <div class="mw-side">
+                        <div class="mw-lights"><i></i><i></i><i></i></div>
+                        <div class="mw-sec">Devices</div>
+                        <div class="mw-item dev"><b></b>Time Capsule</div>
+                        <div class="mw-item sub sel">Overview</div>
+                        <div class="mw-item sub">Base Station</div>
+                        <div class="mw-item sub">Internet</div>
+                        <div class="mw-item sub">Wireless</div>
+                        <div class="mw-item sub">Network</div>
+                        <div class="mw-item sub">Disks</div>
+                        <div class="mw-item sub">Snapshots</div>
+                        <div class="mw-sec">Library</div>
+                        <div class="mw-item">Fleet</div>
+                        <div class="mw-item">Activity</div>
+                    </div>
+                    <div class="mw-main">
+                        <div class="mw-head">
+                            <span class="mw-title">Time Capsule</span>
+                            <span class="mw-badge">Encrypted (SRP)</span>
+                        </div>
+                        <div class="mw-tiles">
+                            <div class="mw-tile"><span>Uptime</span><strong>12 days</strong></div>
+                            <div class="mw-tile"><span>Clients</span><strong>7</strong></div>
+                            <div class="mw-tile"><span>CPU Temperature</span><strong>54 °C</strong></div>
+                            <div class="mw-tile"><span>Fan</span><strong>1,150 rpm</strong></div>
+                            <div class="mw-tile"><span>Wi-Fi</span><strong>On</strong><em>2.4 &amp; 5 GHz · WPA2</em></div>
+                            <div class="mw-tile"><span>Internal Disk</span><strong>1.6 TB free</strong></div>
+                        </div>
+                        <div class="mw-list">
+                            <div class="mw-row"><span>Revive</span><span class="ok">Serving</span></div>
+                            <div class="mw-row"><span>TimeMachine-macbook</span><span>Time Machine · 412 GB</span></div>
+                            <div class="mw-row"><span>Files</span><span>Shared by everyone</span></div>
+                        </div>
+                    </div>
+                </div>
+                <p class="window-note">A sketch of the Overview screen, with Revive set up on the internal disk.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Revive -->
+    <section class="features requested" id="revive">
+        <div class="features-inner">
+            <p class="kicker">Revive</p>
+            <h2>Time Machine on Your Time Capsule Again</h2>
+            <p class="section-subtitle">Current versions of macOS no longer connect over AFP, and Time Machine needs SMB2 or SMB3. A stock Time Capsule speaks only AFP and the original SMB. Revive puts a modern SMB3 file server on the base station itself, set up from Capsule Studio in a few clicks.</p>
+            <div class="feature-grid four">
+                <div class="feature-card">
+                    <div class="feature-icon">🕰️</div>
+                    <h3>A Time Machine Share for Each Mac</h3>
+                    <p>Add a user for each Mac and choose where its backups go: the internal disk or a USB disk. Time Machine sees the share like any other network backup disk.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📂</div>
+                    <h3>Shared Files for Everyone</h3>
+                    <p>A shared Files folder on the internal disk, and a USB disk plugged into the Time Capsule shared as files too, for every Mac on your network.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔁</div>
+                    <h3>Starts by Itself</h3>
+                    <p>Revive starts again when the base station restarts and announces itself on your network, so Finder and Time Machine find it without you doing anything.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🩺</div>
+                    <h3>Doctor, Restart, Remove</h3>
+                    <p>Run Doctor to check every part of Revive, restart it, or remove it. Removing it keeps your users' folders on the disk.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <div class="features-inner">
+            <h2>Everything AirPort Utility Did, and More</h2>
+            <p class="section-subtitle">The settings are named and ordered like AirPort Utility's tabs, so they are where you expect them. Then Capsule Studio goes further.</p>
+            <div class="feature-grid four">
+                <div class="feature-card">
+                    <div class="feature-icon">✅</div>
+                    <h3>Get Started</h3>
+                    <p>A short checklist on the Overview: encrypted sign-in, SSH and a firmware backup, then Revive and the guest network if you want them. Each step has a button that takes you there.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📶</div>
+                    <h3>Wi-Fi, Band by Band</h3>
+                    <p>Turn each band on or off on its own, set names, channels, power and security, or take Wi-Fi off the air. Changes are made on the base station itself, so its Wi-Fi password is kept.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧑‍🤝‍🧑</div>
+                    <h3>A Guest Network That Works in Bridge Mode</h3>
+                    <p>In bridge mode, Apple's guest network expects the main router to handle guests, and most routers don't. The Guest Network module gives guests their own addresses and internet, kept off your network.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💽</div>
+                    <h3>Disks, Erased Safely</h3>
+                    <p>Drive health and temperature, volumes and space used. Erase the internal disk or a USB disk: you see the drive, its size and who is connected, and type its name to confirm.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Internet and Network</h3>
+                    <p>Router or bridge mode, DHCP, reservations and port mapping, manual DNS, IPv6 and Network Options, with each value read from the base station itself.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Every Property</h3>
+                    <p>All Properties lists every setting the base station reports, searchable. Expert Mode lets you edit them, for when you know exactly what you want.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📜</div>
+                    <h3>Logs and Activity</h3>
+                    <p>Follow the base station's own log live, filter it and export it. Activity keeps an audit entry for every change Capsule Studio has made.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛟</div>
+                    <h3>Firmware Backup, Return to Stock</h3>
+                    <p>Keep a copy of the base station's firmware on your Mac before anything is installed. One action removes everything Capsule Studio installed and turns SSH off again.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Safety -->
+    <section class="how-it-works" id="safety">
+        <div class="how-it-works-inner">
+            <h2>Every Change Can Be Undone</h2>
+            <p class="section-subtitle">Nothing goes to the base station until you have seen it in plain words, and there is always a way back.</p>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Change It</h3>
+                    <p>Edit on any screen. Nothing is sent yet: the sidebar marks the screen and the bottom bar counts unsaved changes.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Review It</h3>
+                    <p>Review Changes lists each one in plain language, with what needs a restart. Undo any single change with its arrow.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Apply It</h3>
+                    <p>Capsule Studio snapshots every readable setting, writes your changes in one go, restarts the base station and reads them back to check.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Roll It Back</h3>
+                    <p>Snapshots shows what rolling back would change, before you do it. The rollback is snapshotted too.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- What you need -->
+    <section class="features" id="requirements">
+        <div class="features-inner">
+            <h2>What You Need</h2>
+            <p class="section-subtitle">A Mac and an AirPort base station on the same network.</p>
+            <div class="tbl">
+                <table>
+                    <thead><tr><th scope="col">Item</th><th scope="col">Requirement</th></tr></thead>
+                    <tbody>
+                        <tr><td>Mac</td><td>macOS 14 Sonoma or later</td></tr>
+                        <tr><td>Base station</td><td>AirPort Time Capsule, AirPort Extreme or AirPort Express, and its base station password</td></tr>
+                        <tr><td>Revive and the Guest Network module</td><td>AirPort Time Capsule 802.11ac (model A1470) for now; other models later</td></tr>
+                        <tr><td>SSH</td><td>Turned on from Capsule Studio in one step. Needed for Wi-Fi changes, modules, Revive and erasing disks</td></tr>
+                        <tr><td>Network</td><td>The Mac and the base station on the same local network</td></tr>
+                        <tr><td>USB disk (optional)</td><td>A large portable disk may need a powered USB hub</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="tbl-note">AirPort, AirPort Extreme, AirPort Express, AirPort Time Capsule, Time Machine and Mac are trademarks of Apple Inc. Prava Capsule Studio is made by Prava Labs and is not affiliated with Apple.</p>
+        </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="privacy-section" id="privacy">
+        <div class="privacy-inner">
+            <h2>Your Network Stays Yours.</h2>
+            <p class="section-subtitle">Capsule Studio talks only to the base stations on your network — nothing else.</p>
+            <div class="privacy-badges">
+                <span class="privacy-badge"><span class="check">✓</span> App Sandbox</span>
+                <span class="privacy-badge"><span class="check">✓</span> Encrypted Sign-In (SRP)</span>
+                <span class="privacy-badge"><span class="check">✓</span> Passwords in Your Keychain</span>
+                <span class="privacy-badge"><span class="check">✓</span> Never in Snapshots or Logs</span>
+                <span class="privacy-badge"><span class="check">✓</span> Signed Modules</span>
+                <span class="privacy-badge"><span class="check">✓</span> No Account</span>
+                <span class="privacy-badge"><span class="check">✓</span> No Telemetry</span>
+                <span class="privacy-badge"><span class="check">✓</span> No Tracking</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tech Stack -->
+    <section class="tech-section">
+        <div class="tech-inner">
+            <h2>Built With</h2>
+            <div class="tech-grid">
+                <span class="tech-tag">SwiftUI</span>
+                <span class="tech-tag">Bonjour</span>
+                <span class="tech-tag">SRP Encrypted Sessions</span>
+                <span class="tech-tag">SSH</span>
+                <span class="tech-tag">Samba (SMB3)</span>
+                <span class="tech-tag">Ed25519-Signed Modules</span>
+                <span class="tech-tag">Keychain</span>
+                <span class="tech-tag">macOS Sandbox</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">
+                        <img src="images/favicon.png?v=20261203" alt="">
+                        <span>Prava Capsule Studio</span>
+                    </div>
+                    <p class="footer-description">Set up and look after your AirPort base stations from a Mac, with every change snapshotted and reversible, and Time Machine on your Time Capsule again through modern file sharing. By Prava Labs.</p>
+                </div>
+                <div>
+                    <h4>Help</h4>
+                    <ul class="footer-links">
+                        <li><a href="support.html">Support</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="mailto:support@pravalabs.app">support@pravalabs.app</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Prava Labs</h4>
+                    <ul class="footer-links">
+                        <li><a href="/">All Products</a></li>
+                        <li><a href="/tradesocial/">TradeSocial</a></li>
+                        <li><a href="/toolport/">Toolport</a></li>
+                        <li><a href="/boatnavi/">BoatNavi</a></li>
+                        <li><a href="/pravida/">Pravida</a></li>
+                        <li><a href="/echobridge/">EchoBridge</a></li>
+                        <li><a href="/mavee/">Mavee</a></li>
+                        <li><a href="/printrelay/">PrintRelay</a></li>
+                        <li><a href="/screenshare/">ScreenShare</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Prava Labs, LLC &nbsp;&middot;&nbsp; Made in California
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
