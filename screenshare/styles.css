@@ -1211,3 +1211,24 @@ span.btn-cta { cursor: default; }
 .app-store-badge { display: inline-block; margin-top: 22px; transition: opacity 0.2s; }
 .app-store-badge:hover { opacity: 0.85; }
 .app-store-badge img { height: 54px; width: auto; display: block; }
+
+/* iPhone Duo section: a glimpse (one or two App Store shots), then the poses. Same block on every product page. */
+.duo-flag { display: inline-block; margin-bottom: 14px; padding: 6px 14px; border-radius: 99px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.02em; color: var(--brand); background: rgba(0, 212, 170, 0.12); border: 1px solid rgba(0, 212, 170, 0.35); }
+.duo-shots { display: flex; gap: 24px; justify-content: center; align-items: flex-end; max-width: 1080px; margin: 0 auto 40px; }
+.duo-shots figure { margin: 0; flex: var(--r, 1) 1 0; min-width: 0; }
+.duo-shots.single figure { flex: 0 1 840px; }
+.duo-shots img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
+.duo-shots figcaption { margin-top: 12px; font-size: 0.88rem; color: var(--text-tertiary); text-align: center; }
+.duo-poses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 1080px; margin: 0 auto; text-align: left; }
+.duo-poses.four { grid-template-columns: repeat(4, 1fr); }
+.duo-pose { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 24px; }
+.duo-pose .k { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand); font-weight: 600; margin-bottom: 8px; }
+.duo-pose h3 { font-size: 1.15rem; letter-spacing: -0.02em; margin: 0 0 8px; }
+.duo-pose p { color: var(--text-secondary); font-size: 0.93rem; line-height: 1.6; margin: 0; }
+@media (max-width: 960px) { .duo-poses, .duo-poses.four { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) {
+    .duo-shots { flex-direction: column; align-items: center; gap: 28px; }
+    .duo-shots figure, .duo-shots.single figure { flex: none; width: 100%; }
+    .duo-shots figure.tall { width: 62%; }
+    .duo-poses, .duo-poses.four { grid-template-columns: 1fr; }
+}
