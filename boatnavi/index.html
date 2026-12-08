@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BoatNavi — Offline Depth and Tide Chart for SF Bay &amp; Delta</title>
     <meta name="description" content="The water under your keel for the next 48 hours: charted depth plus tide, offline, across San Francisco Bay and the Delta. With instruments and an anchor watch.">
-    <meta name="keywords" content="chart, depth, tide, clearance, under-keel clearance, boating, sailing, San Francisco Bay, SF Bay, Sacramento Delta, Sacramento–San Joaquin Delta, California Delta, San Pablo Bay, Suisun Bay, Carquinez Strait, Sacramento River, Delta boating, anchor alarm, anchor watch, Signal K, NMEA 0183, SeaTalk, SeaTalk1, Raymarine, autopilot, offline charts, boat systems, iPhone, iPad">
+    <meta name="keywords" content="chart, depth, tide, clearance, under-keel clearance, boating, sailing, San Francisco Bay, SF Bay, Sacramento Delta, Sacramento–San Joaquin Delta, California Delta, San Pablo Bay, Suisun Bay, Carquinez Strait, Sacramento River, Delta boating, anchor alarm, anchor watch, Signal K, NMEA 0183, SeaTalk, SeaTalk1, Raymarine, autopilot, offline charts, boat systems, iPhone, iPhone Duo, iPad">
     <link rel="canonical" href="https://pravalabs.app/boatnavi/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="BoatNavi">
@@ -20,7 +20,7 @@
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pravalabs.app/#org","name":"Prava Labs","url":"https://pravalabs.app/","logo":"https://pravalabs.app/prava-icon.png","email":"support@pravalabs.app"},{"@type":"SoftwareApplication","@id":"https://pravalabs.app/boatnavi/#app","name":"BoatNavi","applicationCategory":"NavigationApplication","operatingSystem":"iOS, iPadOS","url":"https://pravalabs.app/boatnavi/","description":"Water under the keel, offline: charted depth plus the tide, minus your draft and margin, coloured on the chart for the next 48 hours across San Francisco Bay and the Sacramento–San Joaquin Delta. Connects to the boat's instruments over Signal K or NMEA 0183, shows batteries, tanks, engine and autopilot, and keeps an anchor watch that sounds through the silent switch.","publisher":{"@id":"https://pravalabs.app/#org"}},{"@type":"WebPage","@id":"https://pravalabs.app/boatnavi/","url":"https://pravalabs.app/boatnavi/","name":"BoatNavi — Water Under the Keel, Offline · San Francisco Bay & the Delta","isPartOf":{"@id":"https://pravalabs.app/boatnavi/#app"}}]}</script>
     <link rel="icon" type="image/png" sizes="256x256" href="images/favicon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261208">
     <style>
         /* The formula is the product. Set it like an instrument reading, not a code sample. */
         .formula {
@@ -95,6 +95,7 @@
                 <li><a href="#underway">Underway</a></li>
                 <li><a href="#anchor">At Anchor</a></li>
                 <li><a href="#boat">Your Boat</a></li>
+                <li><a href="#duo">iPhone Duo</a></li>
                 <li><a href="#coverage">Coverage</a></li>
                 <li><a href="#offline">Offline</a></li>
                 <li><a href="#safety">Safety</a></li>
@@ -110,7 +111,7 @@
             <div class="app-icon-container">
                 <img src="images/icon.png" alt="BoatNavi app icon" class="app-icon">
             </div>
-            <div class="hero-badge">⚓ Navi and Boat, one chart · San Francisco Bay &amp; the Delta · iPhone and iPad · Works with no signal</div>
+            <div class="hero-badge">⚓ Navi and Boat, one chart · San Francisco Bay &amp; the Delta · iPhone, iPhone Duo &amp; iPad · Works with no signal</div>
             <h1>Water under the keel, offline.<br><span class="highlight">Then everything else the boat knows.</span></h1>
             <p class="subtitle">
                 <strong>Navi</strong> answers one question at every point of the chart: how much water is under your keel, now and for the next 48 hours. <strong>Boat</strong> puts your instruments, your batteries and tanks, the autopilot and an anchor watch that actually wakes you on the same chart, one switch away — and none of it needs a signal.
@@ -121,6 +122,7 @@
             <p class="status-line"><span class="dot"></span>In TestFlight, App Store to follow</p>
             <div class="platform-tags">
                 <span class="platform-tag">iPhone</span>
+                <span class="platform-tag">iPhone Duo</span>
                 <span class="platform-tag">iPad</span>
                 <span class="platform-tag">Offline Charts</span>
                 <span class="platform-tag">Signal K</span>
@@ -280,6 +282,37 @@
         </div>
     </section>
 
+    <!-- iPhone Duo -->
+    <section class="how-it-works duo" id="duo">
+        <div class="how-it-works-inner">
+            <h2>Ready for iPhone Duo</h2>
+            <p class="section-subtitle">Open iPhone Duo and the chart takes the inner screen. Unfolding shows more water around you rather than zooming in, and the readouts and the tide scrubber follow the new size.</p>
+            <div class="duo-shots single">
+                <figure>
+                    <img src="images/duo-chart.jpg?v=20261208" width="1800" height="1266" loading="lazy" alt="BoatNavi on an open iPhone Duo: a Delta channel chart with 8.8 feet under the keel at the top left, a depth callout at the crosshair, and the tide scrubber along the bottom with Route, Plan and Menu.">
+                    <figcaption>Open: depth under the keel, the chart and the tide on the inner screen</figcaption>
+                </figure>
+            </div>
+            <div class="duo-poses">
+                <div class="duo-pose">
+                    <div class="k">Closed</div>
+                    <h3>The Phone Chart</h3>
+                    <p>On the outer display BoatNavi is the iPhone layout, with its buttons kept clear of the bar iOS puts along the edge.</p>
+                </div>
+                <div class="duo-pose">
+                    <div class="k">Open</div>
+                    <h3>More Water, Same Scale</h3>
+                    <p>Unfold mid-passage and the chart keeps its centre and scale, so you see more around the boat. The clearance readout and the tide scrubber resize with it.</p>
+                </div>
+                <div class="duo-pose">
+                    <div class="k">Half Open</div>
+                    <h3>Propped Up, Same Chart</h3>
+                    <p>Half open, BoatNavi keeps the open layout, with the chart standing up on the inner screen.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Coverage -->
     <section class="privacy-section" id="coverage">
         <div class="privacy-inner">
@@ -324,7 +357,7 @@
                 <div><b>0.030 ft</b><span>RMS error of the tide engine against NOAA's own predictions across 10 Bay–Delta stations, over the full 18.6-year nodal cycle</span></div>
                 <div><b>31,253</b><span>Charted soundings across the seven regions, every region past its survey gate at 0.030–0.095 ft median error</span></div>
                 <div><b>17</b><span>Tide zones from the Golden Gate to Sacramento, each anchored to the CO-OPS station that governs it</span></div>
-                <div><b>330+</b><span>Tests on the clearance, tide, hazard and anchor logic — no simulator, seconds to run — and dozens more driven through the UI on iPhone and iPad</span></div>
+                <div><b>330+</b><span>Tests on the clearance, tide, hazard and anchor logic — no simulator, seconds to run — and dozens more driven through the UI on iPhone, iPhone Duo and iPad</span></div>
             </div>
         </div>
     </section>

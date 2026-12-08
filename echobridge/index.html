@@ -24,7 +24,7 @@
     <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "@id": "https://pravalabs.app/echobridge/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Prava Labs", "item": "https://pravalabs.app/"}, {"@type": "ListItem", "position": 2, "name": "EchoBridge", "item": "https://pravalabs.app/echobridge/"}]}, {"@type": "SoftwareApplication", "@id": "https://pravalabs.app/echobridge/#app", "name": "EchoBridge", "operatingSystem": "iOS 26, iPadOS 26", "applicationCategory": "UtilitiesApplication", "url": "https://pravalabs.app/echobridge/", "image": "https://pravalabs.app/echobridge/images/icon.png", "description": "A private AI conversation translator and speaking practice partner for iPhone and iPad: hear what is said in your language as it is spoken, answer with a suggested reply, and rehearse conversations out loud with a partner that answers back. It runs on Apple Intelligence and Apple's on-device speech and translation models; nothing said leaves the device.", "publisher": {"@id": "https://pravalabs.app/#org"}}, {"@type": "WebPage", "@id": "https://pravalabs.app/echobridge/", "url": "https://pravalabs.app/echobridge/", "name": "EchoBridge — Live Translator and Speaking Practice", "isPartOf": {"@id": "https://pravalabs.app/#website"}, "about": {"@id": "https://pravalabs.app/echobridge/#app"}, "dateModified": "2026-11-15", "inLanguage": "en", "publisher": {"@id": "https://pravalabs.app/#org"}}]}</script>
     <link rel="icon" type="image/png" sizes="256x256" href="images/favicon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=20261208">
     <style>
 
         /* Hero: the claim on the left, the app answering on the right. One idea: the reply is the product. */
@@ -217,7 +217,7 @@
             <ul class="nav-links">
                 <li><a href="#replies">Translate</a></li>
                 <li><a href="#practice">Practice</a></li>
-                <li><a href="#devices">iPhone Duo &amp; iPad</a></li>
+                <li><a href="#duo">iPhone Duo</a></li>
                 <li><a href="#ai">Private AI</a></li>
                 <li><a href="#private">On Device</a></li>
                 <li><a href="#needs">What You Need</a></li>
@@ -531,31 +531,41 @@
         </div>
     </section>
 
-    <!-- iPad and iPhone Duo -->
-    <section class="how-it-works" id="devices">
+    <!-- iPhone Duo -->
+    <section class="how-it-works duo" id="duo">
         <div class="how-it-works-inner">
-            <h2>iPhone, iPad and iPhone Duo</h2>
-            <p class="section-subtitle">Ready for iPhone Duo in every pose, and for iPad. Where there is room, the conversation and your replies sit side by side; every orientation works.</p>
-            <div class="halves four">
-                <div class="half">
-                    <div class="k">iPad</div>
-                    <h3>Room for Both</h3>
-                    <p>The transcript fills the page and your replies, Start and Hold to Talk sit in a column beside it. Practice scenes get the same room.</p>
-                </div>
-                <div class="half">
-                    <div class="k">iPhone Duo · Closed</div>
+            <h2>Ready for iPhone Duo</h2>
+            <p class="section-subtitle">Open it flat and the conversation takes one side of the fold while your replies take the other. Closed, half open or stood up like a tent, EchoBridge fits the pose you are in.</p>
+            <div class="duo-shots">
+                <figure>
+                    <img src="images/duo-two-way.jpg?v=20261208" width="1400" height="985" loading="lazy" alt="EchoBridge on an open iPhone Duo: the translated conversation fills the left half, and suggested replies with Stop and Hold to Talk fill the right half.">
+                    <figcaption>Open: the transcript beside your replies</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/duo-face-to-face.jpg?v=20261208" width="1400" height="985" loading="lazy" alt="EchoBridge on an open iPhone Duo held upright between two people: the top half shows the conversation in Spanish, upside down for the person opposite, and the bottom half shows it in English.">
+                    <figcaption>Face to face: each of you reads your own language</figcaption>
+                </figure>
+            </div>
+            <div class="duo-poses four">
+                <div class="duo-pose">
+                    <div class="k">Closed</div>
                     <h3>A Phone, Edge to Edge</h3>
                     <p>On the outer display EchoBridge is the phone layout: the conversation above, suggested replies and the buttons at your thumb.</p>
                 </div>
-                <div class="half">
-                    <div class="k">iPhone Duo · Open</div>
+                <div class="duo-pose">
+                    <div class="k">Open</div>
                     <h3>Transcript Beside Replies</h3>
                     <p>Open it flat and what they said takes one half while your replies, Start and Hold to Talk take the other, with nothing sitting on the fold.</p>
                 </div>
-                <div class="half">
-                    <div class="k">iPhone Duo · Laptop &amp; Tent</div>
+                <div class="duo-pose">
+                    <div class="k">Laptop &amp; Tent</div>
                     <h3>Half Open on the Table</h3>
                     <p>Half open like a laptop, the transcript takes the upright half and your replies rest on the flat half nearest you. Stood up like a tent, the conversation faces you while it keeps listening.</p>
+                </div>
+                <div class="duo-pose">
+                    <div class="k">Also on iPad</div>
+                    <h3>Room for Both</h3>
+                    <p>The transcript fills the page and your replies, Start and Hold to Talk sit in a column beside it. Practice scenes get the same room.</p>
                 </div>
             </div>
         </div>
