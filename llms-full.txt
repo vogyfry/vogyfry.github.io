@@ -63,7 +63,9 @@ Download: Get Prava Toolport for Mac today — Windows coming soon. Free 3-day t
 ## BoatNavi — in TestFlight
 URL: https://pravalabs.app/boatnavi/
 
-Navi and Boat, one chart. Navi: charted depth plus the tide, minus your draft and margin, coloured on the chart for the next 48 hours across San Francisco Bay and the Sacramento–San Joaquin Delta, South Bay to West Sacramento — offline. Boat: your instruments over Signal K, NMEA 0183 or Raymarine SeaTalk1, batteries, tanks, the autopilot, and an anchor watch that wakes you.
+Navi and Boat, one chart, on iPhone, iPhone Duo and iPad. Navi: charted depth plus the tide, minus your draft and margin, coloured on the chart for the next 48 hours across San Francisco Bay and the Sacramento–San Joaquin Delta, South Bay to West Sacramento — offline. Boat: your instruments over Signal K, NMEA 0183 or Raymarine SeaTalk1, batteries, tanks, the autopilot, and an anchor watch that wakes you.
+
+On iPhone Duo: closed, the iPhone layout with its buttons clear of the edge bar; open, the chart takes the inner screen and unfolding shows more water at the same centre and scale, with the readouts and tide scrubber resizing; half open keeps the open layout.
 
 Support questions:
 - Q: What is the number under the keel? A: Charted depth + water level − your draft − your safety margin, for the point under the crosshair or under your boat, at the time on the scrubber. The chart's colours are the same number everywhere: green is clear, amber is marginal, red is aground. The margin is taken out of every number you see; the default is 2 ft and the app will not encourage less.
