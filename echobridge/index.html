@@ -21,7 +21,7 @@
     <meta name="twitter:title" content="EchoBridge — Translate Live. Practice Out Loud.">
     <meta name="twitter:description" content="Private AI translation with suggested replies, a spoken practice partner, and menus and signs read in your language. Apple Intelligence, all on device.">
     <meta name="twitter:image" content="https://pravalabs.app/echobridge/images/icon.png">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "@id": "https://pravalabs.app/echobridge/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Prava Labs", "item": "https://pravalabs.app/"}, {"@type": "ListItem", "position": 2, "name": "EchoBridge", "item": "https://pravalabs.app/echobridge/"}]}, {"@type": "SoftwareApplication", "@id": "https://pravalabs.app/echobridge/#app", "name": "EchoBridge", "operatingSystem": "iOS 26 or later, iPadOS 26 or later", "applicationCategory": "ProductivityApplication", "url": "https://pravalabs.app/echobridge/", "image": "https://pravalabs.app/echobridge/images/icon.png", "description": "A private AI conversation translator, speaking practice partner and reader for menus and signs, for iPhone, iPad and iPhone Duo: hear what is said in your language as it is spoken, answer with a suggested reply, rehearse conversations out loud with a partner that answers back, and point the camera at a menu or a sign to read it in your language. It runs on Apple Intelligence and Apple's on-device speech, text recognition and translation models; nothing said leaves the device and photos are never saved. Free to download, with an optional Pro tier.", "publisher": {"@id": "https://pravalabs.app/#org"}, "featureList": ["Translate: Two-Way, Listen Only and Hold to Talk, with suggested replies", "Face to Face, for two people across a table, made for iPhone Duo", "Practice: spoken scenes with an on-device partner, at three levels", "Camera: read a menu, a sign or a letter in your language, with Order This and What Is It?", "Ready for iPhone Duo", "Runs on device, with no account"]}, {"@type": "WebPage", "@id": "https://pravalabs.app/echobridge/", "url": "https://pravalabs.app/echobridge/", "name": "EchoBridge — Live Translator and Speaking Practice", "isPartOf": {"@id": "https://pravalabs.app/#website"}, "about": {"@id": "https://pravalabs.app/echobridge/#app"}, "dateModified": "2026-12-11", "inLanguage": "en", "publisher": {"@id": "https://pravalabs.app/#org"}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "@id": "https://pravalabs.app/echobridge/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Prava Labs", "item": "https://pravalabs.app/"}, {"@type": "ListItem", "position": 2, "name": "EchoBridge", "item": "https://pravalabs.app/echobridge/"}]}, {"@type": "SoftwareApplication", "@id": "https://pravalabs.app/echobridge/#app", "name": "EchoBridge", "operatingSystem": "iOS 26 or later, iPadOS 26 or later", "applicationCategory": "ProductivityApplication", "url": "https://pravalabs.app/echobridge/", "image": "https://pravalabs.app/echobridge/images/icon.png", "description": "A private AI conversation translator, speaking practice partner and reader for menus and signs, for iPhone, iPad and iPhone Duo: hear what is said in your language as it is spoken, answer with a suggested reply, rehearse conversations out loud with a partner that answers back, and point the camera at a menu or a sign to read it in your language. It runs on Apple Intelligence and Apple's on-device speech, text recognition and translation models; nothing said leaves the device and photos are never saved. Free to download, with an optional Pro tier.", "publisher": {"@id": "https://pravalabs.app/#org"}, "featureList": ["Translate: Two-Way, Listen Only and Hold to Talk, with suggested replies", "Face to Face, for two people across a table, made for iPhone Duo", "Practice: spoken scenes with an on-device partner, at three levels", "Camera: read a menu, a sign or a letter in your language; a menu opens as a card with its dishes and prices, with Order This and What Is It?", "Prices in your currency on a menu, with EchoBridge Pro", "Ready for iPhone Duo", "Runs on device, with no account"]}, {"@type": "WebPage", "@id": "https://pravalabs.app/echobridge/", "url": "https://pravalabs.app/echobridge/", "name": "EchoBridge — Live Translator and Speaking Practice", "isPartOf": {"@id": "https://pravalabs.app/#website"}, "about": {"@id": "https://pravalabs.app/echobridge/#app"}, "dateModified": "2026-12-11", "inLanguage": "en", "publisher": {"@id": "https://pravalabs.app/#org"}}]}</script>
     <link rel="icon" type="image/png" sizes="256x256" href="images/favicon.png">
     <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
     <link rel="stylesheet" href="styles.css?v=20261208">
@@ -217,6 +217,20 @@
         .mrow i { display: block; font-style: normal; font-size: 10.5px; color: #8e8e93; margin-top: 1px; }
         .mrow .pr { font-size: 12px; color: #e5e5ea; font-variant-numeric: tabular-nums; }
         .mrow.sel { background: rgba(0, 212, 170, 0.1); border-radius: 9px; border-bottom-color: transparent; }
+        .mphoto { flex: none; height: 58px; margin: 0 10px; border-radius: 12px; position: relative; overflow: hidden;
+            background: repeating-linear-gradient(0deg, #2a2620 0 9px, #312c25 9px 11px); }
+        .mphoto span { position: absolute; font-size: 9.5px; font-weight: 600; color: #fff; background: rgba(0, 212, 170, 0.85); border-radius: 5px; padding: 2px 5px; }
+        .mcard { flex: 1; min-height: 0; margin: 8px 6px 0; background: #1c1c1e; border-radius: 22px 22px 14px 14px; padding: 7px 0 10px; display: flex; flex-direction: column; overflow: hidden; }
+        .mcard .grab { width: 34px; height: 4px; border-radius: 2px; background: #48484a; margin: 0 auto 6px; flex: none; }
+        .mcard-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 12px 4px; flex: none; }
+        .mcard-top .x { width: 22px; height: 22px; border-radius: 50%; background: #2c2c2e; color: #e5e5ea; font-size: 10px; display: grid; place-items: center; }
+        .mcard-top b { font-size: 13px; color: #fff; }
+        .mcard .mrow { border-bottom-color: #2c2c2e; }
+        .mrow .pr em { display: block; font-style: normal; font-size: 10px; color: #8e8e93; text-align: right; margin-top: 1px; }
+        .mrow.mother b { font-weight: 500; }
+        .mrow.mother .pr { color: #8e8e93; }
+        .mrate { font-size: 9.5px; color: #8e8e93; line-height: 1.35; padding: 8px 16px 0; flex: none; }
+        .mrate u { color: var(--brand); text-decoration: none; }
         .msheet { flex: none; margin: 6px 6px 0; background: #1c1c1e; border-radius: 22px 22px 14px 14px; padding: 8px 14px 12px; }
         .msheet .grab { width: 34px; height: 4px; border-radius: 2px; background: #48484a; margin: 0 auto 8px; }
         .msheet .say { font-size: 15px; font-weight: 700; color: #fff; line-height: 1.3; }
@@ -585,43 +599,49 @@
         <div class="how-it-works-inner">
             <span class="kicker">New in EchoBridge</span>
             <h2>Read the Menu in Your Language</h2>
-            <p class="section-subtitle">Point your camera at a menu, a sign or a letter and tap the shutter. Apple's Vision reads it and Apple Translation translates it, on your device, and your photo is never saved.</p>
+            <p class="section-subtitle">Point your camera at a menu, a sign or a letter and tap the shutter. Apple's Vision reads it and Apple Translation translates it, on your device, and your photo is never saved. A menu opens as a card with just its headings, dishes and prices. With EchoBridge Pro, prices also show in your currency.</p>
 
             <div class="practice-split">
                 <div>
-                    <div class="phone" role="img" aria-label="EchoBridge's Camera tab after reading a Spanish menu, in List view: Main Dishes and Drinks, each dish in English with the Spanish name under it and the price as printed. Bandeja paisa is open at the bottom with the sentence Quisiera la bandeja paisa, por favor, and the Hear It, Order This and What Is It? buttons, above the Translate, Practice and Camera tabs">
+                    <div class="phone" role="img" aria-label="EchoBridge's Camera tab after reading a Spanish menu. The photo is at the top, with Paisa platter and Lulo juice labelled on it. Over it, the menu card titled Menu lists Main Dishes and Drinks: each dish in English with the Spanish name under it, the price as printed, and under each price an approximate amount in euros, such as 32.000 and about 7.36 euros for the paisa platter. Below the dishes, Other Text on the Photo, 2, and Prices on the Menu, Colombian Peso. At the bottom: Approximate, at the rate of Dec 11, 2026. You pay the price on the menu. Rates by Exchange Rate API. The Translate, Practice and Camera tabs are below.">
                         <div class="screen">
                             <div class="island"></div>
-                            <div class="ptop"><span class="end">New Photo</span><span class="t"><b>Menu</b><i>Spanish → English</i></span><span></span></div>
-                            <div class="mseg"><span class="seg"><span>Photo</span><span class="on">List</span></span></div>
-                            <div class="mlist">
-                                <div class="mhead">Main Dishes · Platos fuertes</div>
-                                <div class="mrow sel"><div><b>Paisa platter</b><i>Bandeja paisa</i></div><span class="pr">32.000</span></div>
-                                <div class="mrow"><div><b>Chicken and potato soup</b><i>Ajiaco</i></div><span class="pr">26.000</span></div>
-                                <div class="mhead">Drinks · Bebidas</div>
-                                <div class="mrow"><div><b>Black coffee</b><i>Tinto</i></div><span class="pr">3.000</span></div>
-                                <div class="mrow"><div><b>Lulo juice</b><i>Jugo de lulo</i></div><span class="pr">8.000</span></div>
-                            </div>
-                            <div class="msheet">
+                            <div class="ptop"><span class="end">New Photo</span><span class="t"><b>Camera</b><i>Spanish → English</i></span><span></span></div>
+                            <div class="mphoto"><span style="left: 14px; top: 10px;">Paisa platter</span><span style="left: 96px; top: 34px;">Lulo juice</span></div>
+                            <div class="mcard">
                                 <div class="grab"></div>
-                                <div class="say">Quisiera la bandeja paisa, por favor.</div>
-                                <div class="mean">I'd like the paisa platter, please.</div>
-                                <div class="mbtns"><span>Hear It</span><span class="on">Order This</span><span>What Is It?</span></div>
+                                <div class="mcard-top"><span class="x">✕</span><b>Menu</b><span></span></div>
+                                <div class="mlist">
+                                    <div class="mhead">Main Dishes · Platos fuertes</div>
+                                    <div class="mrow"><div><b>Paisa platter</b><i>Bandeja paisa</i></div><span class="pr">32.000<em>≈ €7.36</em></span></div>
+                                    <div class="mrow"><div><b>Chicken and potato soup</b><i>Ajiaco</i></div><span class="pr">26.000<em>≈ €5.98</em></span></div>
+                                    <div class="mhead">Drinks · Bebidas</div>
+                                    <div class="mrow"><div><b>Black coffee</b><i>Tinto</i></div><span class="pr">3.000<em>≈ €0.69</em></span></div>
+                                    <div class="mrow"><div><b>Lulo juice</b><i>Jugo de lulo</i></div><span class="pr">8.000<em>≈ €1.84</em></span></div>
+                                    <div class="mrow mother"><div><b>Other Text on the Photo</b></div><span class="pr">2 ›</span></div>
+                                    <div class="mrow mother" style="margin-top: 12px;"><div><b>Prices on the Menu</b></div><span class="pr">Colombian Peso ›</span></div>
+                                </div>
+                                <div class="mrate">Approximate, at the rate of Dec 11, 2026. You pay the price on the menu. <u>Rates by Exchange Rate API</u></div>
                             </div>
                             <div class="tabs" style="margin-top: 10px;"><span>Translate</span><span>Practice</span><span class="on">Camera</span></div>
                         </div>
                     </div>
-                    <p class="phone-note">A café menu in Medellín, read as a list, with a dish ready to order.</p>
+                    <p class="phone-note">A café menu in Medellín on the menu card, with prices in euros for a visitor from Europe (EchoBridge Pro).</p>
                 </div>
                 <div class="psteps">
                     <div class="pstep"><span class="n">1</span><div><h3>Point and Tap</h3><p>Point the camera at the menu and tap the shutter, or choose a photo. The photo holds still, so you can put the phone on the table and read.</p></div></div>
-                    <div class="pstep"><span class="n">2</span><div><h3>Read It Your Way</h3><p>Every line shows in your language over the photo; pinch to zoom. Or switch to List: headings, dishes, the price as printed, and the original under each translation.</p></div></div>
-                    <div class="pstep"><span class="n">3</span><div><h3>Hear It, Then Order It</h3><p>Tap a dish. Hear It says its name slowly. <strong>Order This</strong> <span class="pro">Pro</span> shows the sentence big, "Quisiera la bandeja paisa, por favor.", and says it for the waiter.</p></div></div>
+                    <div class="pstep"><span class="n">2</span><div><h3>The Menu Card</h3><p>A card opens over the photo with only the menu: its headings, its dishes and their prices, the original under each translation. A sign, a receipt or a table card beside the menu stays off the card, under Other Text on the Photo. Close the card to see the dishes labelled on the photo; pinch to zoom.</p></div></div>
+                    <div class="pstep"><span class="n">3</span><div><h3>Hear It, Then Order It</h3><p>Tap a dish on the card or the photo. Hear It says its name slowly. <strong>Order This</strong> <span class="pro">Pro</span> shows the sentence big, "Quisiera la bandeja paisa, por favor.", and says it for the waiter.</p></div></div>
                     <div class="pstep"><span class="n">4</span><div><h3>What Is It? <span class="pro">Pro</span></h3><p>Apple Intelligence explains the dish in your language: what it is, its main ingredients, what it contains, such as meat, fish, dairy, egg, gluten or nuts, and whether it is spicy.</p></div></div>
                 </div>
             </div>
 
-            <div class="feature-grid">
+            <div class="halves four" style="margin-top: 32px;">
+                <div class="feature-card">
+                    <div class="feature-icon">💱</div>
+                    <h3>Prices in Your Currency <span class="pro">Pro</span></h3>
+                    <p>Each price gets an approximate amount in your own currency under it, at the day's exchange rate. EchoBridge works out the menu's currency from the price's symbol or word (₩, 円, 元, €, ₫, zł, kr and more) and the menu's language, and with Use My Location on, the country you are in. Wrong guess? Change it on the card.</p>
+                </div>
                 <div class="feature-card">
                     <div class="feature-icon">🪧</div>
                     <h3>Signs, Letters and Screens</h3>
@@ -692,7 +712,7 @@
                     <thead><tr><th scope="col"></th><th scope="col">Free</th><th scope="col">With Pro</th></tr></thead>
                     <tbody>
                         <tr><td>Translate</td><td>Two-Way, Listen Only, Hold to Talk and History</td><td>Adds Face to Face</td></tr>
-                        <tr><td>Camera</td><td>Read and translate, Hear It, Copy</td><td>Adds Order This and What Is It?</td></tr>
+                        <tr><td>Camera</td><td>The menu card, reading and translating, Hear It, Copy</td><td>Adds Order This, What Is It? and prices in your currency</td></tr>
                         <tr><td>Practice</td><td>At a Café, at Beginner</td><td>Every scene at every level, the scene from your conversations, and Review</td></tr>
                         <tr><td>Suggested replies</td><td>In your first three conversations</td><td>In every conversation</td></tr>
                         <tr><td>Remember Me</td><td>—</td><td>Your partner remembers your name and a few things you told it</td></tr>
@@ -750,6 +770,7 @@
                         <tr><td>Photos</td><td><span class="no">Never saved</span> — kept in memory while shown, never saved or uploaded. Photos are picked with Apple's picker, with no access to your library</td></tr>
                         <tr><td>What your partner remembers</td><td><span class="no">Nothing</span> — unless you turn on <strong>Remember Me</strong>. Then your name and a few facts, shown in Settings, editable and erasable</td></tr>
                         <tr><td>Your location</td><td><span class="no">Off</span> — unless you turn on <strong>Use My Location (Beta)</strong>. Then only approximate, and only the city's name is looked up, on Apple's servers</td></tr>
+                        <tr><td>Exchange rates</td><td><span class="no">One download a day, at most</span> — with Pro, when a menu with prices is read, from ExchangeRate-API. Nothing about you, your photo or the menu is sent</td></tr>
                         <tr><td>Purchases</td><td><span class="no">Handled by Apple</span> — EchoBridge only learns whether Pro is on; no payment data reaches us</td></tr>
                     </tbody>
                 </table>
@@ -778,7 +799,7 @@
                         <tr><td>Headphones</td><td>Optional. Any Bluetooth or wired headphones. Without them, translations play from the speaker or you read along on screen</td></tr>
                         <tr><td>Languages</td><td>Any pair your device supports on device for both speech and translation. Spanish ⇄ English is the default and the pair it's tuned for</td></tr>
                         <tr><td>App language</td><td>English and Spanish</td></tr>
-                        <tr><td>Internet</td><td><span class="no">Once</span> — to download a language, and to buy EchoBridge Pro or restore it. Otherwise, no</td></tr>
+                        <tr><td>Internet</td><td><span class="no">Once</span> — to download a language, and to buy EchoBridge Pro or restore it. With Pro, once a day for exchange rates when you read a menu with prices. Otherwise, no</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -793,7 +814,7 @@
         <p>It is not a simultaneous interpreter. It translates phrase by phrase, so you hear each phrase a moment after it's said. When someone talks faster than the voice can keep up, older audio is skipped and the text stays on screen.</p>
         <p class="model">Use it to get through a conversation, not to sign something. For medical, legal or emergency situations, find a human interpreter.</p>
         <p>Practice is a partner, not a course: its tips won't catch every mistake, and your partner, like any language model, can get things wrong. It can't separate two people talking at once, and its suggestions are only as good as what it heard. It runs on iPhone, iPad and iPhone Duo; there is no Mac or Apple Watch app in this version.</p>
-        <p>Camera reads a photo, not a live view: it doesn't translate as you move the phone. And it is not a reliable allergen checker. What Is It? explains a dish from its name and the menu's words, so ask the staff about allergies.</p>
+        <p>Camera reads a photo, not a live view: it doesn't translate as you move the phone. And it is not a reliable allergen checker. What Is It? explains a dish from its name and the menu's words, so ask the staff about allergies. Prices in your currency are approximate, at a rate that can be a day old: you pay the price on the menu.</p>
     </section>
 
     <footer class="footer">
