@@ -93,19 +93,20 @@
         <h2>6. Camera and Photos</h2>
         <p>The first time you open the Camera tab, iOS asks whether EchoBridge may use the camera. The camera runs only while the Camera tab shows it. If you say no, you can still pick a photo, or turn the camera on later in the Settings app under Apps &gt; EchoBridge.</p>
         <p>Picking a photo uses Apple's system photo picker, which runs outside EchoBridge: the app receives only the one photo you pick and has no access to your photo library, so it never asks for that permission.</p>
-        <p>The photo you take or pick is read on your device by Apple's Vision framework and translated on your device by Apple Translation. What Is It? asks Apple's on-device language model about a dish, using its name and the menu's words. <strong>The photo is kept in memory only while it is on screen. It is never saved, never added to your photo library, never kept in History and never uploaded.</strong> Neither the photo nor the text read from it is sent to Prava Labs or to anyone else.</p>
+        <p>The photo you take or pick is read on your device by Apple's Vision framework and translated on your device by Apple Translation. What Is It? asks Apple's on-device language model about a dish, using its name and the menu's words. <strong>The photo is kept in memory only while it is on screen. It is never saved, never added to your photo library, never kept in History and never uploaded.</strong> Neither the photo nor the text read from it is sent to Prava Labs or to anyone else. With EchoBridge Pro, a menu's prices can also show in your currency, using the exchange rates described in section 8; working out the currency and converting the prices happen on your device.</p>
 
         <h2>7. Location (Beta, Off Unless You Turn It On)</h2>
         <p>Use My Location in Settings is off by default. If you turn it on, iOS asks whether EchoBridge may use your location while the app is in use, and EchoBridge asks only for your approximate location. It uses it for two things: to set Practice scenes in the city and country you are in, and to note the city on a conversation saved in History.</p>
         <p>To turn an approximate location into a city's name, EchoBridge asks Apple's servers through Apple's MapKit; that request is handled by Apple under Apple's privacy policy and is the only request EchoBridge makes about where you are. EchoBridge keeps only the city and country, never coordinates, and none of it is sent to Prava Labs. Turn the setting off, or turn off Location Services for EchoBridge in the Settings app, at any time.</p>
 
         <h2>8. Connections EchoBridge Makes</h2>
-        <p>EchoBridge itself makes no network requests to Prava Labs or to anyone on our behalf. The connections that do happen go to Apple:</p>
+        <p>EchoBridge makes no network requests to Prava Labs. The connections that do happen go to Apple, apart from one, for exchange rates:</p>
         <ul>
             <li><strong>Language downloads</strong> — the speech model and translation pack for each language you use, downloaded once when you first choose it; any Enhanced or Premium voices you add in the Settings app; and updates to the app.</li>
             <li><strong>Scene packs</strong> — Practice scenes come in packs. Two are built into the app; new and updated packs are downloaded from the App Store by iOS, as Apple-hosted asset packs.</li>
             <li><strong>The city's name</strong> — only with Use My Location on (section 7).</li>
             <li><strong>Purchases</strong> — buying EchoBridge Pro, Restore Purchases and checking whether Pro is on go to Apple's App Store (section 12).</li>
+            <li><strong>Exchange rates</strong> — with EchoBridge Pro, when you read a menu with prices, EchoBridge downloads the day's exchange rates from <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a>, at most once a day. The request asks only for the list of rates: it contains nothing about you, your photo or the menu. Like any website, the provider sees the internet address the request comes from. The rates are kept on your device and used offline. Nothing about this reaches Prava Labs.</li>
         </ul>
         <p>None of these carries anything from your conversations or your photos. Once a language is downloaded, EchoBridge works without an internet connection.</p>
 
@@ -113,7 +114,7 @@
         <p>Builds from TestFlight have a Developer screen in Settings with an optional Diagnostics Log of timings and events, used to troubleshoot problems. It is off unless you turn it on. When on, it is written to the app's own storage on your device and can include what was said in Translate and Practice, and from Camera the names of the dishes you asked about and the Order This sentence; it never includes a photo. It only reaches us if you choose Share Diagnostics Log and send it, for example to support. Clear Diagnostics Log deletes it, and turning it off stops it. Builds from the App Store do not show the Developer screen.</p>
 
         <h2>10. Third-Party Services</h2>
-        <p>EchoBridge does not integrate with any third-party analytics, advertising, crash reporting, or tracking services. There are no SDKs, no beacons and no pixel tracking.</p>
+        <p>EchoBridge does not integrate with any third-party analytics, advertising, crash reporting, or tracking services. There are no SDKs, no beacons and no pixel tracking. The one service outside Apple that EchoBridge contacts is ExchangeRate-API, for exchange rates with EchoBridge Pro (section 8); it receives the request for the day's rates and nothing else, under its own privacy policy. The App Store privacy label stays "Data Not Collected": Prava Labs receives nothing.</p>
         <p>Reply suggestions come from the model on your device: the builds from TestFlight and the App Store use no suggestion server, and if a future build ever did, this policy would name it and say what it receives before that build ships.</p>
 
         <h2>11. TestFlight Beta</h2>
