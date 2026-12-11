@@ -2,10 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://pravalabs.app/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
 
-  <url><loc>https://pravalabs.app/tradesocial/</loc><lastmod>2026-11-18</lastmod><priority>0.8</priority></url>
-  <url><loc>https://pravalabs.app/tradesocial/privacy.html</loc><lastmod>2026-09-21</lastmod><priority>0.3</priority></url>
-  <url><loc>https://pravalabs.app/tradesocial/support.html</loc><lastmod>2026-11-18</lastmod><priority>0.5</priority></url>
-  <url><loc>https://pravalabs.app/tradesocial/terms.html</loc><lastmod>2026-09-21</lastmod><priority>0.3</priority></url>
+  <url><loc>https://pravalabs.app/tradesocial/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://pravalabs.app/tradesocial/privacy.html</loc><lastmod>2026-12-11</lastmod><priority>0.3</priority></url>
+  <url><loc>https://pravalabs.app/tradesocial/support.html</loc><lastmod>2026-12-11</lastmod><priority>0.5</priority></url>
+  <url><loc>https://pravalabs.app/tradesocial/terms.html</loc><lastmod>2026-12-11</lastmod><priority>0.3</priority></url>
 
   <url><loc>https://pravalabs.app/toolport/</loc><lastmod>2026-11-18</lastmod><priority>0.8</priority></url>
   <url><loc>https://pravalabs.app/toolport/download.html</loc><lastmod>2026-09-21</lastmod><priority>0.9</priority></url>

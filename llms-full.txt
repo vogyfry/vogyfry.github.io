@@ -5,35 +5,41 @@
 ## TradeSocial — live on the App Store
 URL: https://pravalabs.app/tradesocial/
 
-TradeSocial teaches investing by doing it, with nothing at risk. Start with $5,000 in virtual money and trade stocks, ETFs and crypto at real market prices, on your own for free. Form a group of up to eight friends, family or coworkers: everyone gets their own budget, the group grows it with milestone bonuses up to $15,000 per member, and you compare portfolios, talk trades in chat and climb the leaderboard together. 100% paper trading. iPhone and iPad.
+TradeSocial teaches investing by doing it, with nothing at risk. Start with $5,000 in virtual money and trade stocks, ETFs and crypto at real market prices, on your own for free. Form a group of up to eight friends, family or coworkers: everyone gets their own budget, the group grows it with milestone bonuses up to $15,000 per member, members propose trades and vote on them in the chat, and you compare standings. 100% paper trading. iPhone, iPhone Duo and iPad, iOS 26 or iPadOS 26 or later.
 
-Pricing: Solo 0 USD; Premium monthly 7.99 USD; Premium annual 79.99 USD.
+Pricing: Solo 0 USD; Premium monthly 7.99 USD; Premium annual 79.99 USD. Auto-renewing, no free trial, no Family Sharing.
 
 What it does:
-- $5,000 virtual portfolio at real market prices
-- Stocks, ETFs and crypto
-- Position detail with sparklines, daily change, total return and fundamentals
-- Activity feed and trade history
-- Reset the solo portfolio to start over
-- Groups of up to eight with independent budgets
-- Group portfolio, chat with trade cards, leaderboard and analytics
+- Four tabs: Portfolio, Groups, Activity and Search; the account and settings are behind the Account button at the top left
+- Try a Demo Trade before signing in, with $5,000 of demo cash at live prices; sign in with Apple, Google or email to keep it
+- $5,000 virtual portfolio at real market prices; stocks, ETFs and crypto; search scopes All, Stocks, ETFs and Crypto
+- Market, limit and stop orders, in shares or dollars, with the cost against your cash; orders fill at once or not at all (no pending orders)
+- Charts you can drag to read a price, with your average cost and B/S marks for your trades; a one-line trade journal (up to 140 characters)
+- Watchlist and price alerts (above, below, or a day's move); 3 active alerts free, unlimited with Premium; checked on open and in the background as iOS allows
+- Weekly challenge "Beat the S&P 500 with three stocks", a weekday streak, a Friday recap shareable with percentages only, and Learn in 2 Minutes (four lessons); for practice and fun, no prizes
+- Reset the solo portfolio to start over; the solo portfolio opens offline with the last prices
+- Groups (Premium) of up to eight with independent budgets; up to six groups per person; invite codes; owner can rename and remove
+- Group votes: propose a trade with a reason; members vote Yes or No on a card in the chat; Majority, Two thirds or Everyone, set by the owner; closes at the next market close; a passed trade is placed in the proposer's portfolio at the market price; votes are counted on the server
+- One group screen: chat, group portfolio, standings (return since joining), the group's value against the S&P 500, open proposals, holdings, member contributions, best and worst holdings
+- Chat safety: report a message or block a member; Blocked Members on the Account screen
 - Milestone bonuses of $2,500, $2,500 and $5,000 as a group grows
-- Sign in with Apple, Google or email
-- iPhone and iPad
+- Widgets (portfolio, group standings, watchlist, Lock Screen portfolio), Control Center controls (Quote, New Trade, Votes), a Live Activity for a group vote, notification actions (vote, reply, accept an invite), Siri and Shortcuts, Spotlight
+- iPhone Duo and iPad: lists beside details, the chat beside the group, the chart beside the order; every text size, Dark Mode and VoiceOver
 
 Support questions:
-- Q: Is TradeSocial real trading? A: No. TradeSocial is a paper-trading simulation for educational purposes only. You start with $5,000 in virtual funds and trade using real market data — but no real money is involved and no actual trades are placed on any exchange.
-- Q: How do groups work? A: Groups require a Premium subscription ($7.99/month or $79.99/year). You can create or join up to 6 trading groups with friends, family, or coworkers. Each group supports up to 8 members. Each member gets their own $5,000 virtual budget. As more people join, the group unlocks milestone bonuses — everyone earns extra virtual funds together.
-- Q: What are milestone bonuses? A: When your group reaches certain member counts, every member gets a budget boost: 4 members: +$2,500 bonus (total $7,500 per member) 6 members: +$2,500 more (total $10,000 per member) 8 members (full group): +$5,000 more (total $15,000 per member)
-- Q: How do I join a group? A: Tap the Groups tab and choose "Join Group." Enter the invite code shared by the group creator. You'll be added instantly and receive your own virtual budget.
-- Q: Can I have a solo portfolio and be in a group? A: Yes. Your solo portfolio is completely separate from any group portfolios. Solo trades are stored locally on your device, while group trades sync with all group members via the cloud.
-- Q: What market data does the app use? A: TradeSocial uses real-time market data for stocks, ETFs, and cryptocurrencies to provide an authentic learning experience. Simulated trades execute at the current market price.
-- Q: How do I delete my account? A: Go to Settings → Delete Account. This permanently removes your account, all portfolio data, and group memberships. This action cannot be undone.
-- Q: Is my data private? A: Yes. We collect only what's needed to run the app (email, display name, and simulated trading data). We do not sell your data. See our Privacy Policy for full details.
-- Q: The app isn't loading or is crashing — what should I do? A: Make sure you're running the latest version from the App Store Try force-quitting and reopening the app Check your internet connection (group features require connectivity) If the issue persists, email us at support@pravalabs.app with your device model and iOS version
+- Q: Is TradeSocial real trading? A: No. It is a paper-trading simulation for learning: $5,000 in virtual money at real market prices; no real money is involved and no trade is placed on an exchange.
+- Q: Which devices does it need? A: iOS 26 or iPadOS 26 or later, on iPhone, iPhone Duo or iPad.
+- Q: How do group votes work? A: A member proposes a trade with a reason; members vote Yes or No in the chat; when the vote passes (Majority, Two thirds or Everyone, set by the owner) the trade is placed in the proposer's portfolio at the market price. Votes close at the next market close.
+- Q: How do I set a price alert? A: Open a stock, tap Alert, and choose Above, Below or Day Move. Three alerts are free; Premium is unlimited.
+- Q: How do groups work? A: Groups need Premium ($7.99 a month or $79.99 a year) for each member. Up to 6 groups of up to 8 members; each member has their own $5,000, and milestone bonuses grow it to $15,000.
+- Q: How do I join a group? A: Groups tab, Create or Join a Group (or the + button), Join, enter the Invite Code, Join Group.
+- Q: How do I report or block someone? A: Touch and hold their message, then Report Message or Block. Unblock under Blocked Members on the Account screen.
+- Q: Can I have a solo portfolio and be in a group? A: Yes. They are separate; both are saved to your account, and the solo portfolio also works offline.
+- Q: How do I delete my account? A: Account button, Account Information, Delete Account. This cannot be undone.
+- Q: Is my data private? A: We collect your email, display name and simulated trading data, never sell it and don't use it for advertising.
 
-Privacy: TradeSocial Privacy Policy. Learn how we protect your data in our educational trading simulation app.
-Terms: TradeSocial Terms of Service. Read the terms governing use of our educational trading simulation app.
+Privacy: TradeSocial Privacy Policy: email, display name and simulated trading data; group chat, proposals, votes, reports and blocking; price alerts, watchlist, widget data and Spotlight entries stay on the device; no ads, never sold.
+Terms: TradeSocial Terms of Use: an educational simulation, not a brokerage or advice; the licence; Premium, an auto-renewable subscription of $7.99 a month or $79.99 a year with no free trial; groups, votes and chat conduct.
 
 ## Prava Toolport — live on the Mac App Store
 URL: https://pravalabs.app/toolport/
