@@ -4,16 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prava Capsule Studio — Your AirPort Time Capsule, Back in Service</title>
-    <meta name="description" content="A Mac app for AirPort Time Capsule, Extreme and Express: every setting, safe changes with snapshots and rollback, and Revive, Prava Labs' custom Samba build for SMB3, so Macs on macOS 27 back up to a Time Capsule again.">
+    <meta name="description" content="A Mac app for AirPort Time Capsule, Extreme and Express: AirPort Utility's settings, safe changes with snapshots and rollback, disk First Aid, and Revive, Prava Labs' custom Samba build for SMB3, so Macs back up to an AirPort Time Capsule 802.11ac with Time Machine again.">
     <meta name="keywords" content="AirPort Time Capsule, AirPort Extreme, AirPort Express, AirPort Utility alternative, Time Machine, SMB3, Time Capsule macOS, Time Capsule Time Machine, base station, guest network, bridge mode, Mac app">
     <meta property="og:title" content="Prava Capsule Studio — Your AirPort Time Capsule, Back in Service">
-    <meta property="og:description" content="Set up and look after your AirPort base stations from a Mac, with every change snapshotted and reversible. Revive installs Prava Labs' custom build of Samba on a Time Capsule, so Macs on macOS 27 back up to it again.">
+    <meta property="og:description" content="Set up and look after your AirPort base stations from a Mac, with every change snapshotted and reversible. Revive installs Prava Labs' custom build of Samba on an AirPort Time Capsule 802.11ac, so Macs back up to it with Time Machine again after macOS drops AFP.">
     <meta property="og:image" content="https://pravalabs.app/capsulestudio/images/icon.png?v=20261203b">
     <meta property="og:url" content="https://pravalabs.app/capsulestudio/">
     <meta property="og:site_name" content="Prava Labs">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Prava Capsule Studio — Your AirPort Time Capsule, Back in Service">
-    <meta name="twitter:description" content="Every setting of your AirPort base station, safe changes with rollback, and Time Machine on a Time Capsule again through Prava Labs' custom Samba (SMB3) build.">
+    <meta name="twitter:description" content="AirPort Utility's settings, safe changes with rollback, disk First Aid, and Time Machine on an AirPort Time Capsule 802.11ac again through Prava Labs' custom Samba (SMB3) build.">
     <link rel="canonical" href="https://pravalabs.app/capsulestudio/">
     <link rel="icon" type="image/png" sizes="256x256" href="images/favicon.png?v=20261203b">
     <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=20261203b">
@@ -27,7 +27,7 @@
       "url": "https://pravalabs.app/capsulestudio/",
       "applicationCategory": "UtilitiesApplication",
       "operatingSystem": "macOS 26+ (Mac only)",
-      "description": "A Mac app that sets up and looks after AirPort Time Capsule, AirPort Extreme and AirPort Express base stations, with snapshots and rollback for every change, and Revive, Prava Labs' custom build of Samba (SMB3) that runs on a Time Capsule, so Macs on macOS 27, which drops AFP, use it for Time Machine again.",
+      "description": "A Mac app that sets up and looks after AirPort Time Capsule, AirPort Extreme and AirPort Express base stations, with snapshots and rollback for every change, disk First Aid, and Revive, Prava Labs' custom build of Samba (SMB3) that runs on an AirPort Time Capsule 802.11ac, so Macs use it for Time Machine again after macOS drops AFP. Free to download, with one in-app purchase, Capsule Studio Lifetime.",
       "publisher": {
         "@type": "Organization",
         "name": "Prava Labs, LLC",
@@ -57,7 +57,12 @@
         /* TestFlight status as a pill, styled here so a cached stylesheet cannot leave it bare. */
         .status-line { display: inline-flex; align-items: center; gap: 8px; margin: 22px 0 0; padding: 7px 14px; border-radius: 99px; border: 1px solid rgba(244, 184, 96, 0.35); background: rgba(244, 184, 96, 0.10); color: #f4d29a; font-size: 0.9rem; font-weight: 500; line-height: 1.2; }
         .status-line .dot { width: 8px; height: 8px; border-radius: 50%; background: #f4b860; flex: none; margin: 0; }
-        .hero.split .status-line + .platform-tags { margin-top: 18px; }
+        .price-line { margin: 12px 0 0; color: var(--text-secondary); font-size: 0.95rem; }
+        .price-line + .platform-tags { margin-top: 18px; }
+        /* What Capsule Studio is not, as on EchoBridge and ScreenShare. */
+        .safety { max-width: 760px; margin: 0 auto; padding: 100px 24px 80px; text-align: center; }
+        .safety h2 { font-size: clamp(1.5rem, 4vw, 2rem); letter-spacing: -0.03em; margin-bottom: 12px; }
+        .safety p { color: var(--text-secondary); line-height: 1.7; margin: 0 auto 14px; max-width: 62ch; }
 
         /* The Mac window: a sketch of the Overview screen, built in markup so it stays sharp. */
         .mac-window {
@@ -77,6 +82,7 @@
         .mw-item.dev { font-weight: 600; color: #fff; }
         .mw-item.sel { background: rgba(0, 212, 170, 0.28); color: #fff; }
         .mw-item.sub { padding-left: 22px; }
+        .mw-grp { font-size: 9.5px; font-weight: 600; color: #7c7c80; padding: 7px 8px 2px 22px; text-transform: uppercase; letter-spacing: 0.04em; }
         .mw-item b { width: 7px; height: 7px; border-radius: 50%; background: #00d4aa; flex: none; }
         .mw-main { padding: 14px 16px 16px; min-width: 0; }
         .mw-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
@@ -143,9 +149,9 @@
                 <li><a href="#revive">Time Machine</a></li>
                 <li><a href="#samba">Custom Samba</a></li>
                 <li><a href="#features">Features</a></li>
-                <li><a href="#safety">Safe Changes</a></li>
                 <li><a href="#requirements">What You Need</a></li>
                 <li><a href="privacy.html">Privacy Policy</a></li>
+                <li><a href="terms.html">Terms</a></li>
                 <li><a href="support.html">Support</a></li>
                 <li><a href="/">Prava Labs</a></li>
             </ul>
@@ -162,9 +168,10 @@
                 <div class="hero-badge">🗄️ AirPort Time Capsule · Extreme · Express · On your Mac</div>
                 <h1>Your Time Capsule,<br><span class="highlight">back in service.</span></h1>
                 <p class="subtitle">
-                    Prava Capsule Studio sets up and looks after your AirPort base stations from a Mac: every setting, with a snapshot before each change and a rollback for every one. Revive installs Prava Labs' custom build of Samba, a current SMB3 file server, on the Time Capsule itself, so Macs keep backing up to it with Time Machine on macOS 27, which drops AFP.
+                    Prava Capsule Studio sets up and looks after your AirPort base stations from a Mac. Every change is shown in plain words, with a snapshot first and a way back. Revive installs Prava Labs' custom build of Samba, a current SMB3 file server, on the AirPort Time Capsule 802.11ac itself, so Macs keep backing up to it with Time Machine now that macOS is dropping AFP.
                 </p>
-                <p class="status-line"><span class="dot"></span>In TestFlight</p>
+                <p class="status-line"><span class="dot"></span>In TestFlight, App Store to follow</p>
+                <p class="price-line">Free to download. Capsule Studio Lifetime: $19.99 once, no subscription.</p>
                 <div class="platform-tags">
                     <span class="platform-tag">Mac Only</span>
                     <span class="platform-tag">macOS 26+</span>
@@ -177,18 +184,24 @@
             </div>
 
             <div>
-                <div class="mac-window" role="img" aria-label="Capsule Studio's Overview screen for a Time Capsule: the sidebar lists Overview, Base Station, Internet, Wireless, Network, Disks, Snapshots and Activity; the main pane shows an encrypted connection, tiles for uptime, clients, CPU temperature, fan, Wi-Fi and the internal disk, and Revive serving Time Machine">
+                <div class="mac-window" role="img" aria-label="Capsule Studio's Overview screen for a Time Capsule: the sidebar lists Overview, then Settings (Base Station, Internet, Wireless, Network, Disks), then Tools (Clients, Logs, Modules, Snapshots, All Properties), and a Library with Fleet and Activity; the main pane shows an encrypted connection and tiles for uptime, clients, CPU temperature, Wi-Fi, the internal disk, and File Sharing with two Macs connected to Revive, a MacBook Pro and a Mac mini">
                     <div class="mw-side">
                         <div class="mw-lights"><i></i><i></i><i></i></div>
                         <div class="mw-sec">Devices</div>
                         <div class="mw-item dev"><b></b>Time Capsule</div>
                         <div class="mw-item sub sel">Overview</div>
+                        <div class="mw-grp">Settings</div>
                         <div class="mw-item sub">Base Station</div>
                         <div class="mw-item sub">Internet</div>
                         <div class="mw-item sub">Wireless</div>
                         <div class="mw-item sub">Network</div>
                         <div class="mw-item sub">Disks</div>
+                        <div class="mw-grp">Tools</div>
+                        <div class="mw-item sub">Clients</div>
+                        <div class="mw-item sub">Logs</div>
+                        <div class="mw-item sub">Modules</div>
                         <div class="mw-item sub">Snapshots</div>
+                        <div class="mw-item sub">All Properties</div>
                         <div class="mw-sec">Library</div>
                         <div class="mw-item">Fleet</div>
                         <div class="mw-item">Activity</div>
@@ -202,18 +215,13 @@
                             <div class="mw-tile"><span>Uptime</span><strong>12 days</strong></div>
                             <div class="mw-tile"><span>Clients</span><strong>7</strong></div>
                             <div class="mw-tile"><span>CPU Temperature</span><strong>54 °C</strong></div>
-                            <div class="mw-tile"><span>Fan</span><strong>1,150 rpm</strong></div>
                             <div class="mw-tile"><span>Wi-Fi</span><strong>On</strong><em>2.4 &amp; 5 GHz · WPA2</em></div>
                             <div class="mw-tile"><span>Internal Disk</span><strong>1.6 TB free</strong></div>
-                        </div>
-                        <div class="mw-list">
-                            <div class="mw-row"><span>Revive</span><span class="ok">Serving</span></div>
-                            <div class="mw-row"><span>TimeMachine-macbook</span><span>Time Machine · 412 GB</span></div>
-                            <div class="mw-row"><span>Files</span><span>Shared by everyone</span></div>
+                            <div class="mw-tile"><span>File Sharing</span><strong style="white-space: normal;">2 Macs connected</strong><em>MacBook Pro, Mac mini</em></div>
                         </div>
                     </div>
                 </div>
-                <p class="window-note">A sketch of the Overview screen, with Revive set up on the internal disk.</p>
+                <p class="window-note">A sketch of the Overview screen, with Revive serving the internal disk.</p>
             </div>
         </div>
     </section>
@@ -223,12 +231,12 @@
         <div class="features-inner">
             <p class="kicker">Revive</p>
             <h2>Time Machine on Your Time Capsule Again</h2>
-            <p class="section-subtitle">macOS 27 removes AFP, and Time Machine needs SMB2 or SMB3. A stock Time Capsule speaks only AFP and the original SMB. Revive puts Prava Labs' custom build of Samba, a current SMB3 file server, on the base station itself, set up from Capsule Studio in a few clicks. Made for macOS 27 and later, and it works with macOS 26 too.</p>
-            <div class="feature-grid four">
+            <p class="section-subtitle">macOS 27 removes AFP, and Time Machine needs SMB2 or SMB3. A stock Time Capsule speaks only AFP and the original SMB. Revive puts Prava Labs' custom build of Samba, a current SMB3 file server, on the AirPort Time Capsule 802.11ac itself, set up from Capsule Studio in a few clicks. Made for macOS 27, which drops AFP. Tested with Time Machine on macOS 26.</p>
+            <div class="feature-grid">
                 <div class="feature-card">
                     <div class="feature-icon">🕰️</div>
                     <h3>A Time Machine Share for Each Mac</h3>
-                    <p>Add a user for each Mac and choose where its backups go: the internal disk or a USB disk. Time Machine sees the share like any other network backup disk.</p>
+                    <p>Add a user for each Mac and choose where its backups go: the internal disk or a USB disk. Set a size limit for each Mac's backups. Only one user can back up to the USB disk. Time Machine sees the share like any other network backup disk.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">📂</div>
@@ -245,6 +253,16 @@
                     <h3>Doctor, Restart, Remove</h3>
                     <p>Run Doctor to check every part of Revive, restart it, or remove it. Removing it keeps your users' folders on the disk.</p>
                 </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧭</div>
+                    <h3>Managed in Base Station</h3>
+                    <p>Revive has its own section in Base Station: its status, each share with its user, size limit and space used, and Users and Shares… to add a user, rename one or change a password. The setup window's Sharing page can set it up for you, and lists the shares with Open in Finder.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👀</div>
+                    <h3>See Who Is Connected</h3>
+                    <p>The Overview's File Sharing tile names the Macs connected to Revive right now.</p>
+                </div>
             </div>
         </div>
     </section>
@@ -254,7 +272,7 @@
         <div class="features-inner">
             <p class="kicker">Built by Us</p>
             <h2>Prava Labs Custom Samba, Made for the Time Capsule</h2>
-            <p class="section-subtitle">A Time Capsule runs an old NetBSD-based system on a 1&nbsp;GHz ARM processor, with no support for threads. No ready-made SMB3 server runs there, so we build one: Samba 4.25.2, the current stable release, cross-built for the base station and carried inside Capsule Studio. You install it with a click; there is nothing to download or compile.</p>
+            <p class="section-subtitle">A Time Capsule runs an old NetBSD-based system on a 1&nbsp;GHz ARM processor, with no support for threads. No ready-made SMB3 server runs there, so we build one: Samba 4.25.2, from Samba's current stable series, cross-built for the base station and carried inside Capsule Studio. You install it with a click; there is nothing to download or compile.</p>
             <div class="feature-grid four">
                 <div class="feature-card">
                     <div class="feature-icon">🛠️</div>
@@ -286,18 +304,18 @@
     <!-- Features -->
     <section class="features" id="features">
         <div class="features-inner">
-            <h2>Everything AirPort Utility Did, and More</h2>
-            <p class="section-subtitle">The settings are named and ordered like AirPort Utility's tabs, so they are where you expect them. Then Capsule Studio goes further.</p>
+            <h2>AirPort Utility's Settings, and More</h2>
+            <p class="section-subtitle">The settings are named and ordered like AirPort Utility's tabs, so they are where you expect them. A few are not there yet: Secure Shared Disks and Archive Disk. Then Capsule Studio goes further.</p>
             <div class="feature-grid four">
                 <div class="feature-card">
                     <div class="feature-icon">✅</div>
                     <h3>Get Started</h3>
-                    <p>A short checklist on the Overview: encrypted sign-in, SSH and a firmware backup, then Revive and the guest network if you want them. Each step has a button that takes you there.</p>
+                    <p>A setup window opens the first time: choose the base station, sign in, turn on SSH, back up the firmware, then set up sharing. After that, the Overview keeps a short checklist until the basics are done. Help › Run Setup Again… starts it over.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">📶</div>
                     <h3>Wi-Fi, Band by Band</h3>
-                    <p>Turn each band on or off on its own, set names, channels, power and security, or take Wi-Fi off the air. Changes are made on the base station itself, so its Wi-Fi password is kept.</p>
+                    <p>Turn each band on or off on its own, set names, channels, power and security. Network Mode creates a network, turns Wi-Fi off, or, in bridge mode, leaves only the guest network on the air. Changes are made on the base station itself, so its Wi-Fi password is kept.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">🧑‍🤝‍🧑</div>
@@ -308,6 +326,21 @@
                     <div class="feature-icon">💽</div>
                     <h3>Disks, Erased Safely</h3>
                     <p>Drive health and temperature, volumes and space used. Erase the internal disk or a USB disk: you see the drive, its size and who is connected, and type its name to confirm.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧰</div>
+                    <h3>Disk First Aid</h3>
+                    <p>Check every disk on the base station while it is in use. For Revive's disks, Full Check and Repair pause Revive, run the base station's own disk repair, and start Revive again.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🟠</div>
+                    <h3>Why the Light Is Amber</h3>
+                    <p>The Overview lists the problems the base station reports, the same list AirPort Utility shows. When Revive holds the disks and First Aid found them clean, it says so, and Ignore… turns the light green.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🗂️</div>
+                    <h3>Several Base Stations</h3>
+                    <p>Fleet compares the settings of your base stations side by side. Templates set a guest network, DNS or a steadier status light on any of them, with the same review and snapshot as any change.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">🌐</div>
@@ -374,13 +407,27 @@
                     <tbody>
                         <tr><td>Mac</td><td>macOS 26 Tahoe or later. Capsule Studio runs only on the Mac: there is no iPhone, iPad, Windows or PC version</td></tr>
                         <tr><td>Base station</td><td>AirPort Time Capsule, AirPort Extreme or AirPort Express, and its base station password</td></tr>
-                        <tr><td>Revive and the Guest Network module</td><td>AirPort Time Capsule 802.11ac (model A1470) for now; other models later</td></tr>
-                        <tr><td>SSH</td><td>Turned on from Capsule Studio in one step. Needed for Wi-Fi changes, modules, Revive and erasing disks</td></tr>
+                        <tr><td>Revive</td><td>AirPort Time Capsule 802.11ac (A1470). Older Time Capsules run a system it is not built for</td></tr>
+                        <tr><td>Guest Network module</td><td>The 802.11ac models (Time Capsule A1470, AirPort Extreme A1521), in bridge mode. Tested on the A1470</td></tr>
+                        <tr><td>SSH</td><td>Turned on from Capsule Studio in one step. Needed for Wi-Fi changes, modules, Revive and erasing disks. Not available on AirPort Express, so its Wi-Fi settings can be read but not changed</td></tr>
                         <tr><td>Network</td><td>The Mac and the base station on the same local network</td></tr>
                         <tr><td>USB disk (optional)</td><td>A large portable disk may need a powered USB hub</td></tr>
                     </tbody>
                 </table>
             </div>
+            <h3 style="margin: 48px 0 16px; text-align: center;">Which Base Stations</h3>
+            <div class="tbl">
+                <table>
+                    <thead><tr><th scope="col">Model</th><th scope="col">What Capsule Studio Does</th></tr></thead>
+                    <tbody>
+                        <tr><td>AirPort Time Capsule 802.11ac (A1470)</td><td>Everything: settings, SSH, Wi-Fi changes, disks, erase and First Aid, firmware backup, the Guest Network module and Revive. Tested on a real one</td></tr>
+                        <tr><td>AirPort Extreme 802.11ac (A1521)</td><td>Settings, SSH, Wi-Fi changes, USB disks, firmware backup and the Guest Network module. No Revive: it has no internal disk</td></tr>
+                        <tr><td>Earlier AirPort Time Capsule and AirPort Extreme models</td><td>Settings, SSH, Wi-Fi changes, disks and firmware backup. Revive and the Guest Network module are not built for their older system yet</td></tr>
+                        <tr><td>AirPort Express</td><td>Settings only. It has no SSH and no disk, so Wi-Fi changes, modules and erase are not available</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="tbl-note">Capsule Studio has been tested on an AirPort Time Capsule 802.11ac (A1470). The other models follow Apple's published differences and have not been tried yet.</p>
             <p class="tbl-note">AirPort, AirPort Extreme, AirPort Express, AirPort Time Capsule, Time Machine and Mac are trademarks of Apple Inc. Prava Capsule Studio is made by Prava Labs and is not affiliated with Apple.</p>
         </div>
     </section>
@@ -389,7 +436,7 @@
     <section class="privacy-section" id="privacy">
         <div class="privacy-inner">
             <h2>Your Network Stays Yours.</h2>
-            <p class="section-subtitle">Capsule Studio talks only to the base stations on your network — nothing else.</p>
+            <p class="section-subtitle">Capsule Studio talks only to the base stations on your network. Nothing goes to Prava Labs or anyone else.</p>
             <div class="privacy-badges">
                 <span class="privacy-badge"><span class="check">✓</span> App Sandbox</span>
                 <span class="privacy-badge"><span class="check">✓</span> Encrypted Sign-In (SRP)</span>
@@ -420,6 +467,15 @@
         </div>
     </section>
 
+    <!-- What it is not -->
+    <section class="safety" id="honest">
+        <h2>What Capsule Studio Is Not</h2>
+        <p>Not for iPhone, iPad, Windows or PC. It runs only on the Mac, on macOS 26 Tahoe or later.</p>
+        <p>Not made by Apple, and not AirPort Utility. Secure Shared Disks and Archive Disk are not in it yet.</p>
+        <p>Not a firmware updater. It backs up the firmware but does not write it back.</p>
+        <p>Not a cloud service. There is no account, and nothing goes to Prava Labs.</p>
+    </section>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-inner">
@@ -436,6 +492,7 @@
                     <ul class="footer-links">
                         <li><a href="support.html">Support</a></li>
                         <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Use</a></li>
                         <li><a href="mailto:support@pravalabs.app">support@pravalabs.app</a></li>
                     </ul>
                 </div>
