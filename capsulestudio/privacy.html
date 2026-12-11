@@ -38,6 +38,7 @@
             <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span><span></span><span></span></label>
             <ul class="nav-links">
                 <li><a href="privacy.html">Privacy Policy</a></li>
+                <li><a href="terms.html">Terms</a></li>
                 <li><a href="support.html">Support</a></li>
                 <li><a href="/">Prava Labs</a></li>
             </ul>
@@ -46,7 +47,7 @@
 
     <div class="legal-page">
         <h1>Privacy Policy</h1>
-        <p class="last-updated">Last updated: December 3, 2026</p>
+        <p class="last-updated">Last updated: December 11, 2026</p>
 
         <div class="highlight-box">
             <p>Prava Capsule Studio runs entirely on your Mac. <strong>It talks only to the AirPort base stations on your local network</strong>, keeps their passwords in your Mac's keychain, and sends nothing to Prava Labs.</p>
@@ -61,33 +62,40 @@
             <li>Analytics or usage telemetry</li>
             <li>Crash reports sent to any server</li>
             <li>Device identifiers, fingerprints, advertising identifiers or location data</li>
+            <li>Payment information: the purchase is handled entirely by Apple</li>
         </ul>
 
         <h2>2. How the App Talks to Your Base Station</h2>
-        <p>The app finds base stations on your local network using Bonjour, or at an address you type. It reads and changes their settings over Apple's own configuration protocol, using an encrypted session (SRP) whenever the base station supports one. A plain sign-in, which sends the password in an easily recovered form, is used only after you accept a warning for that base station. When you turn on SSH, the app installs its own key on the base station and uses SSH for Wi-Fi changes, modules, Revive and erasing disks. None of this goes beyond your local network.</p>
+        <p>The app finds base stations on your local network using Bonjour, or at an address you type. It reads and changes their settings over Apple's own configuration protocol, using an encrypted session (SRP) whenever the base station supports one. A plain sign-in, which sends the password in an easily recovered form, is used only after you accept a warning for that base station. When you turn on SSH, each Mac adds its own key to the base station and leaves other keys in place. The key is labelled with your Mac's computer name (for example capsule-studio@Mac-mini), so you can tell the keys apart; Return to Stock removes them all. The app uses SSH for Wi-Fi changes, modules, Revive and erasing disks. To show which Macs are using Revive, the app looks up their names from their local addresses, using your Mac's normal name lookup. Open in Finder opens a share on the base station in Finder. None of this goes beyond your local network.</p>
 
         <h2>3. What Is Stored on Your Mac</h2>
         <p>The app keeps, inside its own sandbox container on your Mac: the list of base stations you added, snapshots of their settings, an audit log of every change it made, firmware backups, and its preferences. Base station passwords and the app's SSH key are kept in your Mac's keychain. <strong>Passwords and Wi-Fi keys are never written to snapshots, logs, exports or support bundles.</strong> Files you export (snapshots, logs, support bundles) go only to the place you choose in the standard macOS save panel.</p>
 
         <h2>4. What Is Stored on Your Base Station</h2>
-        <p>If you set up Revive or another module, its programs and settings are kept on the base station. The passwords of Revive users are stored on the base station only, never on your Mac. "Disable SSH and Remove All Modules" removes everything the app installed.</p>
+        <p>If you set up Revive or another module, its programs and settings are kept on the base station. Revive keeps only a hash of each user's password, on the base station, never on your Mac. Ignoring a problem on the Overview writes the base station's own ignore list, as AirPort Utility does. "Disable SSH and Remove All Modules" removes everything the app installed.</p>
 
         <h2>5. Location Permission</h2>
-        <p>To show the names of nearby Wi-Fi networks when you choose a network to join, macOS requires the app to ask for location permission. The app uses it only to read the list of networks your Mac can see. It does not read, store or send your location.</p>
+        <p>Some base stations don't report the Wi-Fi networks around them. Then the app asks your Mac to scan instead, for the Wi-Fi Environment chart and when you choose a network to join, and macOS shows network names only to apps allowed to use location. The app uses it only for that list. It does not read, store or send your location.</p>
 
         <h2>6. Third-Party Services</h2>
         <p>The app does not integrate with any analytics, advertising, crash-reporting or tracking service. There are no SDKs, beacons or pixels. The only link out of the app is to this website, opened in your browser when you click it.</p>
 
-        <h2>7. Support Communications</h2>
+        <h2>7. TestFlight Beta</h2>
+        <p>While Capsule Studio is in TestFlight, Apple's TestFlight app may share crash reports and the feedback you choose to send with Prava Labs, under Apple's terms. That comes from TestFlight, not from Capsule Studio. The App Store version sends nothing.</p>
+
+        <h2>8. Purchase and Payment</h2>
+        <p>Capsule Studio is free to download. Capsule Studio Lifetime is an optional one-time in-app purchase (see the <a href="terms.html">Terms of Use</a>). The purchase, Restore Purchases and any refund are processed by Apple through the App Store, under Apple's privacy policy. Capsule Studio learns from the App Store only whether the purchase was made; it never sees your name, your Apple Account or your payment details, and nothing about the purchase is sent to Prava Labs.</p>
+
+        <h2>9. Support Communications</h2>
         <p>If you contact us at <a href="mailto:support@pravalabs.app">support@pravalabs.app</a>, we receive only the information you choose to include in your email, such as a support bundle you attach, and we use it solely to respond to you.</p>
 
-        <h2>8. Children's Privacy</h2>
+        <h2>10. Children's Privacy</h2>
         <p>Capsule Studio is a utility not directed at children under 13. We do not knowingly collect any information from children.</p>
 
-        <h2>9. Changes to This Policy</h2>
+        <h2>11. Changes to This Policy</h2>
         <p>We may update this Privacy Policy from time to time. Changes will be posted on this page with an updated revision date.</p>
 
-        <h2>10. Contact</h2>
+        <h2>12. Contact</h2>
         <p>Questions about this policy? Contact us at <a href="mailto:privacy@pravalabs.app">privacy@pravalabs.app</a>.</p>
     </div>
 
@@ -106,6 +114,7 @@
                     <ul class="footer-links">
                         <li><a href="support.html">Support</a></li>
                         <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Use</a></li>
                         <li><a href="mailto:support@pravalabs.app">support@pravalabs.app</a></li>
                     </ul>
                 </div>
