@@ -22,7 +22,7 @@
   - [Support](https://pravalabs.app/printrelay/support.html) · [Privacy Policy](https://pravalabs.app/printrelay/privacy.html) · [Terms of Use](https://pravalabs.app/printrelay/terms.html)
 
 - [Prava Capsule Studio](https://pravalabs.app/capsulestudio/) — in TestFlight: A Mac-only app (macOS 26 or later; no iPhone, iPad, Windows or PC version) that sets up and looks after AirPort Time Capsule, AirPort Extreme and AirPort Express base stations in place of AirPort Utility: settings reviewed in plain words, snapshotted before each change and reversible; disk First Aid and the base station's own problem list. Revive installs Prava Labs' custom build of Samba (SMB3) on an AirPort Time Capsule 802.11ac, so Macs can use it for Time Machine again after macOS drops AFP; the Guest Network module makes the guest network work in bridge mode. Free to download, with a one-time $19.99 unlock (Capsule Studio Lifetime). Sandboxed; talks only to base stations on your local network; passwords in the keychain; no account, no telemetry.
-  - [Support](https://pravalabs.app/capsulestudio/support.html) · [Privacy Policy](https://pravalabs.app/capsulestudio/privacy.html) · [Terms of Use](https://pravalabs.app/capsulestudio/terms.html)
+  - [Support](https://pravalabs.app/capsulestudio/support.html) · [Privacy Policy](https://pravalabs.app/capsulestudio/privacy.html) · [Terms of Use](https://pravalabs.app/capsulestudio/terms.html) · [Open-Source Code](https://pravalabs.app/capsulestudio/source/)
 
 ## Company
 
