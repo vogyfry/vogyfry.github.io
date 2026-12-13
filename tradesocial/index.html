@@ -115,6 +115,11 @@
             .plan-grid.three { grid-template-columns: minmax(0, 440px); justify-content: center; }
         }
         @media (max-width: 640px) { .tbl th, .tbl td { padding: 12px 14px; font-size: 0.9rem; } }
+        /* The 2.0 announcement: a NEW pill above the headline, linking to What's New. Remove once 2.0 is old news. */
+        .v2-pill { display: inline-flex; align-items: center; gap: 10px; padding: 5px 14px 5px 5px; margin-bottom: 22px; border-radius: 99px; text-decoration: none; color: var(--text-primary); font-size: 14px; font-weight: 500; background: rgba(0,212,170,0.08); border: 1px solid rgba(0,212,170,0.35); box-shadow: 0 0 24px rgba(0,212,170,0.15); transition: border-color 0.15s, background 0.15s; }
+        .v2-pill:hover { border-color: var(--brand); background: rgba(0,212,170,0.14); }
+        .v2-pill b { background: var(--brand); color: #00261e; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; padding: 4px 10px; border-radius: 99px; }
+        .v2-pill i { font-style: normal; color: var(--brand); }
     </style>
 </head>
 <body>
@@ -146,7 +151,7 @@
                 <div class="app-icon-container">
                     <img src="images/icon.png?v=20261211" alt="TradeSocial app icon" class="app-icon">
                 </div>
-                <div class="hero-badge">📚 Paper trading · Real market prices · iPhone, iPhone Duo and iPad</div>
+                <a class="v2-pill" href="#new"><b>NEW</b>TradeSocial 2.0: vote on trades, price alerts, challenges <i>›</i></a>
                 <h1>Learn to invest.<br><span class="highlight">Together, with nothing at risk.</span></h1>
                 <p class="subtitle">
                     Start with $5,000 in virtual money and trade stocks, ETFs and crypto at the prices the market is actually showing, right now. Practice on your own for free. Then form a group with the people you'd rather learn with: <strong>everyone gets their own budget</strong>, the group grows it, and you talk, vote on trades together and compare along the way.
