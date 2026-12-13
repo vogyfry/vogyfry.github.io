@@ -42,8 +42,8 @@
           "@id": "https://pravalabs.app/#products",
           "name": "Prava Labs products",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "url": "https://pravalabs.app/screenshare/", "name": "ScreenShare" },
-            { "@type": "ListItem", "position": 2, "url": "https://pravalabs.app/tradesocial/", "name": "TradeSocial" },
+            { "@type": "ListItem", "position": 1, "url": "https://pravalabs.app/tradesocial/", "name": "TradeSocial" },
+            { "@type": "ListItem", "position": 2, "url": "https://pravalabs.app/screenshare/", "name": "ScreenShare" },
             { "@type": "ListItem", "position": 3, "url": "https://pravalabs.app/toolport/", "name": "Prava Toolport" },
             { "@type": "ListItem", "position": 4, "url": "https://pravalabs.app/boatnavi/", "name": "BoatNavi" },
             { "@type": "ListItem", "position": 5, "url": "https://pravalabs.app/pravida/", "name": "Pravida" },
@@ -349,6 +349,10 @@
             border: 1px solid rgba(0,212,170,0.32);
             white-space: nowrap;
         }
+        /* TradeSocial 2.0, newest release: the same NEW pill as on its page. Remove when 2.0 is no longer news. */
+        .app-card.is-new { border-color: rgba(0,212,170,0.45); box-shadow: 0 0 0 1px rgba(0,212,170,0.12), 0 18px 50px rgba(0,212,170,0.10); }
+        .card-new { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 3px 12px 3px 3px; border-radius: 99px; font-size: 0.8rem; font-weight: 500; color: var(--text); background: rgba(0,212,170,0.08); border: 1px solid rgba(0,212,170,0.35); }
+        .card-new b { background: var(--accent-ts); color: #00261e; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.05em; padding: 3px 8px; border-radius: 99px; }
         .live-now.beta {
             color: #ff9f0a;
             background: rgba(255,159,10,0.12);
@@ -471,6 +475,40 @@
 
         <div class="apps">
 
+        <div data-runs="ios" class="app-card ts is-new">
+            <a class="card-link" href="/tradesocial/" aria-label="TradeSocial — learn more"></a>
+            <div class="app-header">
+                <img class="app-icon" src="tradesocial-icon.png" alt="TradeSocial icon">
+                <div>
+                    <div class="app-name">TradeSocial <span class="live-now"><span class="live-dot"></span>Live Now</span></div>
+                    <div class="app-platform">iPhone · iPhone Duo · iPad · iOS 26+</div>
+                </div>
+            </div>
+            <span class="card-new"><b>NEW</b>Version 2.0: group votes, price alerts, challenges</span>
+            <p class="app-desc">
+                Learn to invest together. Paper trade stocks, ETFs and crypto at live prices with market, limit and stop orders; everyone starts with a $5,000 virtual budget and not a dollar at risk. Solo is free, with a watchlist, price alerts and weekly challenges. Form a group with friends, family or coworkers: propose trades and vote on them in the chat, and grow it to earn milestone bonuses of up to $15,000 per member.
+            </p>
+            <div class="app-tags">
+                <span class="tag">Risk-Free Paper Trading</span>
+                <span class="tag">Stock · ETF · Crypto</span>
+                <span class="tag">Live Market Data</span>
+                <span class="tag">Group + Solo Modes</span>
+                <span class="tag">Milestone Bonuses</span>
+                <span class="tag">Group Votes</span>
+                <span class="tag">Real-Time Group Chat</span>
+            </div>
+            <div class="app-footer">
+                <a class="store-badge-link" href="https://apps.apple.com/app/id6759305119" target="_blank" rel="noopener" aria-label="Download on the App Store">
+                    <img class="store-badge" src="download-on-the-app-store.svg" alt="Download on the App Store" width="135" height="45">
+                </a>
+                <a class="app-cta" href="/tradesocial/">
+                    Learn More
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 8h10M9 4l4 4-4 4"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
         <div data-runs="ios mac" class="app-card screenshare">
             <a class="card-link" href="/screenshare/" aria-label="ScreenShare — learn more"></a>
             <div class="app-header">
@@ -503,40 +541,6 @@
                 </a>
             </div>
         </div>
-        <div data-runs="ios" class="app-card ts">
-            <a class="card-link" href="/tradesocial/" aria-label="TradeSocial — learn more"></a>
-            <div class="app-header">
-                <img class="app-icon" src="tradesocial-icon.png" alt="TradeSocial icon">
-                <div>
-                    <div class="app-name">TradeSocial <span class="live-now"><span class="live-dot"></span>Live Now</span></div>
-                    <div class="app-platform">iPhone · iPhone Duo · iPad · iOS 26+</div>
-                </div>
-            </div>
-            <p class="app-desc">
-                Learn to invest together. Paper trade stocks, ETFs and crypto at live prices with market, limit and stop orders; everyone starts with a $5,000 virtual budget and not a dollar at risk. Solo is free, with a watchlist, price alerts and weekly challenges. Form a group with friends, family or coworkers: propose trades and vote on them in the chat, and grow it to earn milestone bonuses of up to $15,000 per member.
-            </p>
-            <div class="app-tags">
-                <span class="tag">Risk-Free Paper Trading</span>
-                <span class="tag">Stock · ETF · Crypto</span>
-                <span class="tag">Live Market Data</span>
-                <span class="tag">Group + Solo Modes</span>
-                <span class="tag">Milestone Bonuses</span>
-                <span class="tag">Group Votes</span>
-                <span class="tag">Real-Time Group Chat</span>
-            </div>
-            <div class="app-footer">
-                <a class="store-badge-link" href="https://apps.apple.com/app/id6759305119" target="_blank" rel="noopener" aria-label="Download on the App Store">
-                    <img class="store-badge" src="download-on-the-app-store.svg" alt="Download on the App Store" width="135" height="45">
-                </a>
-                <a class="app-cta" href="/tradesocial/">
-                    Learn More
-                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 8h10M9 4l4 4-4 4"/>
-                    </svg>
-                </a>
-            </div>
-        </div>
-
         <div data-runs="mac" class="app-card toolport">
             <a class="card-link" href="/toolport/" aria-label="Prava Toolport — learn more"></a>
             <div class="app-header">
