@@ -390,6 +390,11 @@ body {
     color: var(--text-primary);
 }
 
+/* Keep names like ai-input=no and X-Robots-Tag on one line */
+.legal-page :not(pre) > code {
+    white-space: nowrap;
+}
+
 .legal-page pre {
     background: var(--bg-surface);
     border: 1px solid var(--border-color);

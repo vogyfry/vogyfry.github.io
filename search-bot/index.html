@@ -8,7 +8,7 @@
     <link rel="icon" type="image/png" sizes="256x256" href="/prava-icon-256.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/prava-icon-180.png">
     <link rel="canonical" href="https://pravalabs.app/search-bot/">
-    <link rel="stylesheet" href="styles.css?v=20261216">
+    <link rel="stylesheet" href="styles.css?v=20261216b">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="theme-color" content="#000000">
     <meta name="author" content="Prava Labs, LLC">
@@ -55,18 +55,19 @@
 
         <h2 id="fetches">2. What It Fetches</h2>
         <ul>
-            <li>Only a small list of sites. A person at Prava Labs reviews and approves each site one by one, after reading the site's terms.</li>
-            <li>It does not follow links off those sites and does not crawl the web at large.</li>
-            <li>It fetches public pages over https only.</li>
-            <li>It does not log in, submit forms or fetch pages behind a sign-in.</li>
+            <li>PravaSearchBot crawls public web pages to build a search index, the way search engines do. It covers reference sites, documentation, government sites and news sites.</li>
+            <li>It fetches public pages over https only. It does not log in, submit forms, fetch pages behind a sign-in or paywall, or try to get past a block.</li>
+            <li>A person at Prava Labs chooses which sites are included.</li>
         </ul>
 
         <h2 id="behaviour">3. How It Behaves</h2>
         <ul>
-            <li>It obeys robots.txt.</li>
-            <li>It makes one request at a time per site, with a pause of several seconds between pages.</li>
-            <li>It re-checks pages on a schedule, typically weekly, using conditional requests, so unchanged pages are not downloaded again.</li>
-            <li>It identifies itself honestly with the User-Agent above and does not disguise itself as a browser.</li>
+            <li>It reads robots.txt before anything else and obeys it. If a site's robots.txt cannot be read, it does not crawl that site.</li>
+            <li>It makes one request at a time per site with a pause between pages, and slows down further when robots.txt gives a <code>Crawl-delay</code>.</li>
+            <li>It honours <code>noindex</code>, <code>nofollow</code>, <code>nosnippet</code>, <code>max-snippet</code>, <code>data-nosnippet</code> and <code>unavailable_after</code>, in a robots meta tag, a meta tag named <code>pravasearchbot</code>, or an <code>X-Robots-Tag</code> header.</li>
+            <li>It honours <code>Content-Signal</code> in robots.txt: <code>search=no</code> means the site is not crawled; <code>ai-input=no</code> means only the page title and link are kept. A <code>tdm-reservation: 1</code> header or meta tag is treated the same way.</li>
+            <li>It follows the sitemaps a site lists in robots.txt, and uses conditional requests so unchanged pages are not downloaded again.</li>
+            <li>It always identifies itself with the User-Agent above and never poses as a browser.</li>
         </ul>
 
         <h2 id="block">4. How to Block It</h2>
@@ -76,10 +77,15 @@ Disallow: /</code></pre>
         <p>A narrower path works too: <code>Disallow: /private/</code> keeps it out of that folder only. The change takes effect at the next crawl.</p>
 
         <h2 id="contact">5. How to Reach Us</h2>
-        <p>Email <a href="mailto:search-bot@pravalabs.app">search-bot@pravalabs.app</a> with questions, to ask us to stop crawling your site, or to ask us to remove pages already indexed. We answer removal requests, and we remove a site's pages from the index on request.</p>
+        <p>Email <a href="mailto:search-bot@pravalabs.app">search-bot@pravalabs.app</a> with questions, to ask us to stop crawling your site, or to ask us to remove pages already indexed. We answer removal requests: on request we delete every page we hold from a site, and that site is not fetched again.</p>
 
         <h2 id="content">6. What We Do with the Content</h2>
-        <p>Search results in Prava Labs apps show the page title, a short excerpt and a link to the original page, with the credit line a site asks for where it asks for one.</p>
+        <ul>
+            <li>The index is used by AI assistants in Prava Labs apps to answer questions.</li>
+            <li>For most sites, a result shows the page title, a short excerpt of at most 320 characters, and a link to the original page.</li>
+            <li>For news sites, only the headline, the publication date and the link are kept. Article text is not stored.</li>
+            <li>Full pages are never shown or redistributed.</li>
+        </ul>
     </div>
 
     <footer class="footer">
