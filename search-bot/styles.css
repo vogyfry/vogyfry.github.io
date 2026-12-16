@@ -1,0 +1,424 @@
+/* PravaSearchBot page — a trimmed copy of the shared product sheet (base, nav, mobile menu, legal page, footer), in the everyday-app teal */
+
+:root {
+    --brand: #00d4aa;
+    --brand-dark: #00a884;
+    --brand-light: rgba(0, 212, 170, 0.12);
+    --brand-glow: rgba(0, 212, 170, 0.25);
+    --text-primary: #f5f5f7;
+    --text-secondary: #a1a1a6;
+    --text-tertiary: #86868b;
+    --bg-primary: #000000;
+    --bg-secondary: #0a0a0a;
+    --bg-surface: #111111;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --card-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+    --card-shadow-hover: 0 8px 32px rgba(0, 212, 170, 0.15);
+    --radius: 20px;
+    --radius-sm: 12px;
+    --max-width: 1080px;
+}
+
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    line-height: 1.5;
+}
+
+/* Navigation */
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.nav-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text-primary);
+}
+
+.nav-brand img {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+}
+
+.nav-brand span {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--text-primary);
+}
+
+.footer {
+    padding: 48px 24px 24px;
+    background: var(--bg-primary);
+    color: rgba(255, 255, 255, 0.8);
+    border-top: 1px solid var(--border-color);
+}
+
+.footer-inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 40px;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.footer-brand img {
+    width: 32px;
+    height: 32px;
+    border-radius: 7px;
+}
+
+.footer-brand span {
+    font-size: 18px;
+    font-weight: 600;
+    color: white;
+}
+
+.footer-description {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.4);
+    line-height: 1.5;
+    max-width: 360px;
+}
+
+.footer h4 {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.35);
+    margin-bottom: 16px;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 20px;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.55);
+    text-align: center;
+}
+
+.footer-bottom strong {
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 600;
+}
+
+.footer-bottom a {
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.footer-bottom a:hover {
+    color: white;
+    border-bottom-color: rgba(255, 255, 255, 0.6);
+}
+
+/* Optional product-specific notice above the copyright line (a required
+/* Legal Pages */
+.legal-page {
+    padding: 120px 24px 80px;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.legal-page h1 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.legal-page .last-updated {
+    font-size: 14px;
+    color: var(--text-tertiary);
+    margin-bottom: 40px;
+}
+
+.legal-page h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-top: 40px;
+    margin-bottom: 12px;
+    letter-spacing: -0.3px;
+    color: var(--text-primary);
+}
+
+.legal-page h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-top: 24px;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.legal-page p {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.legal-page ul, .legal-page ol {
+    margin-bottom: 16px;
+    padding-left: 24px;
+}
+
+.legal-page li {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 4px;
+}
+
+.legal-page strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.legal-page a {
+    color: var(--brand);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(0, 212, 170, 0.35);
+    transition: border-color 0.2s;
+}
+
+.legal-page a:hover {
+    border-bottom-color: var(--brand);
+}
+
+/* Content links inside cards, subtitles, and footnotes — same treatment as the footer:
+.highlight-box {
+    background: var(--brand-light);
+    border-left: 3px solid var(--brand);
+    padding: 16px 20px;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    margin: 20px 0;
+}
+
+.highlight-box p {
+    color: var(--text-primary);
+    margin: 0;
+}
+
+/* Responsive */
+
+/* Mobile menu, carried over from the shared product sheet: this sheet simply hid .nav-links
+   below 1000px, which left phones with no navigation at all. Checkbox-and-label
+   disclosure, so it works with zero JavaScript on a static site. */
+.nav-toggle,
+.nav-burger {
+    display: none;
+}
+
+@media (max-width: 1000px) {
+    .nav-inner {
+        position: relative;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    /* The checkbox is the control (focusable, keyboard-operable); the label is
+       its visible hamburger. Both sit at 44px so the tap target is real. */
+    .nav-toggle {
+        display: block;
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 44px;
+        height: 44px;
+        margin: 0;
+        opacity: 0;
+        cursor: pointer;
+        z-index: 3;
+    }
+
+    .nav-burger span {
+        display: block;
+        height: 2px;
+        background: var(--text-primary);
+        border-radius: 2px;
+        transition: transform 0.2s, opacity 0.2s;
+    }
+
+    .nav-burger {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        width: 22px;
+        height: 44px;
+        margin-left: auto;
+    }
+
+    .nav-toggle:checked ~ .nav-burger span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .nav-toggle:checked ~ .nav-burger span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .nav-toggle:checked ~ .nav-burger span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .nav-toggle:focus-visible ~ .nav-burger {
+        outline: 2px solid var(--brand);
+        outline-offset: 4px;
+        border-radius: 3px;
+    }
+
+    .nav-toggle:checked ~ .nav-links li:last-child {
+        border-bottom: 0;
+    }
+
+    .nav-toggle:checked ~ .nav-links li {
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-toggle:checked ~ .nav-links a {
+        font-size: 15px;
+    }
+
+    .nav-toggle:checked ~ .nav-links {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-secondary);
+        border-top: 1px solid var(--border-color);
+        border-bottom: 1px solid var(--border-color);
+        padding: 4px 20px 12px;
+    }
+}
+
+/* PravaSearchBot additions: the User-Agent and robots.txt blocks, and the phone layout */
+.legal-page code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 0.88em;
+    color: var(--text-primary);
+}
+
+.legal-page pre {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    overflow-x: auto;
+    margin: 12px 0 20px;
+}
+
+.legal-page pre code {
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+}
+
+@media (max-width: 480px) {
+    .legal-page {
+        padding: 100px 20px 60px;
+    }
+
+    .legal-page h1 {
+        font-size: 30px;
+    }
+}

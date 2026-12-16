@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://pravalabs.app/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
+  <url><loc>https://pravalabs.app/</loc><lastmod>2026-12-16</lastmod><priority>1.0</priority></url>
 
   <url><loc>https://pravalabs.app/tradesocial/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
   <url><loc>https://pravalabs.app/tradesocial/privacy.html</loc><lastmod>2026-12-11</lastmod><priority>0.3</priority></url>
@@ -48,4 +48,6 @@
   <url><loc>https://pravalabs.app/capsulestudio/privacy.html</loc><lastmod>2026-12-11</lastmod><priority>0.3</priority></url>
   <url><loc>https://pravalabs.app/capsulestudio/terms.html</loc><lastmod>2026-12-11</lastmod><priority>0.3</priority></url>
   <url><loc>https://pravalabs.app/capsulestudio/source/</loc><lastmod>2026-12-11</lastmod><priority>0.3</priority></url>
+
+  <url><loc>https://pravalabs.app/search-bot/</loc><lastmod>2026-12-16</lastmod><priority>0.3</priority></url>
 </urlset>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PravaSearchBot</title>
+    <meta name="description" content="This page describes PravaSearchBot, the web crawler run by Prava Labs.">
+    <link rel="icon" type="image/png" sizes="256x256" href="/prava-icon-256.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/prava-icon-180.png">
+    <link rel="canonical" href="https://pravalabs.app/search-bot/">
+    <link rel="stylesheet" href="styles.css?v=20261216">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#000000">
+    <meta name="author" content="Prava Labs, LLC">
+    <link rel="sitemap" type="application/xml" href="https://pravalabs.app/sitemap.xml">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Prava Labs">
+    <meta property="og:title" content="PravaSearchBot">
+    <meta property="og:description" content="This page describes PravaSearchBot, the web crawler run by Prava Labs.">
+    <meta property="og:url" content="https://pravalabs.app/search-bot/">
+    <meta property="og:image" content="https://pravalabs.app/prava-icon.png">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="PravaSearchBot">
+    <meta name="twitter:description" content="This page describes PravaSearchBot, the web crawler run by Prava Labs.">
+    <meta name="twitter:image" content="https://pravalabs.app/prava-icon.png">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "@id": "https://pravalabs.app/search-bot/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Prava Labs", "item": "https://pravalabs.app/"}, {"@type": "ListItem", "position": 2, "name": "PravaSearchBot", "item": "https://pravalabs.app/search-bot/"}]}, {"@type": "WebPage", "@id": "https://pravalabs.app/search-bot/", "url": "https://pravalabs.app/search-bot/", "name": "PravaSearchBot", "description": "This page describes PravaSearchBot, the web crawler run by Prava Labs.", "inLanguage": "en", "breadcrumb": {"@id": "https://pravalabs.app/search-bot/#breadcrumb"}, "isPartOf": {"@id": "https://pravalabs.app/#website"}, "publisher": {"@id": "https://pravalabs.app/#org"}}]}</script>
+</head>
+<body>
+
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="/" class="nav-brand">
+                <img src="/prava-icon-256.png" alt="Prava Labs">
+                <span>Prava Labs</span>
+            </a>
+            <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu">
+            <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span><span></span><span></span></label>
+            <ul class="nav-links">
+                <li><a href="#block">How to Block It</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="/">Prava Labs</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="legal-page">
+        <h1>PravaSearchBot</h1>
+        <p class="last-updated">Last updated: December 16, 2026</p>
+
+        <h2 id="what">1. What It Is</h2>
+        <p>PravaSearchBot is the web crawler run by Prava Labs. It builds a search index used by Prava Labs apps, so the apps can answer questions with a short excerpt and a link back to the source page.</p>
+        <p>Its requests carry this User-Agent:</p>
+        <pre><code>PravaSearchBot/0.1 (+https://pravalabs.app/search-bot)</code></pre>
+
+        <h2 id="fetches">2. What It Fetches</h2>
+        <ul>
+            <li>Only a small list of sites. A person at Prava Labs reviews and approves each site one by one, after reading the site's terms.</li>
+            <li>It does not follow links off those sites and does not crawl the web at large.</li>
+            <li>It fetches public pages over https only.</li>
+            <li>It does not log in, submit forms or fetch pages behind a sign-in.</li>
+        </ul>
+
+        <h2 id="behaviour">3. How It Behaves</h2>
+        <ul>
+            <li>It obeys robots.txt.</li>
+            <li>It makes one request at a time per site, with a pause of several seconds between pages.</li>
+            <li>It re-checks pages on a schedule, typically weekly, using conditional requests, so unchanged pages are not downloaded again.</li>
+            <li>It identifies itself honestly with the User-Agent above and does not disguise itself as a browser.</li>
+        </ul>
+
+        <h2 id="block">4. How to Block It</h2>
+        <p>To stop PravaSearchBot fetching any page of your site, add this to your robots.txt:</p>
+        <pre><code>User-agent: PravaSearchBot
+Disallow: /</code></pre>
+        <p>A narrower path works too: <code>Disallow: /private/</code> keeps it out of that folder only. The change takes effect at the next crawl.</p>
+
+        <h2 id="contact">5. How to Reach Us</h2>
+        <p>Email <a href="mailto:search-bot@pravalabs.app">search-bot@pravalabs.app</a> with questions, to ask us to stop crawling your site, or to ask us to remove pages already indexed. We answer removal requests, and we remove a site's pages from the index on request.</p>
+
+        <h2 id="content">6. What We Do with the Content</h2>
+        <p>Search results in Prava Labs apps show the page title, a short excerpt and a link to the original page, with the credit line a site asks for where it asks for one.</p>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">
+                        <img src="/prava-icon-256.png" alt="">
+                        <span>PravaSearchBot</span>
+                    </div>
+                    <p class="footer-description">The web crawler that builds the search index for Prava Labs apps. By Prava Labs.</p>
+                </div>
+                <div>
+                    <h4>Help</h4>
+                    <ul class="footer-links">
+                        <li><a href="#block">How to Block It</a></li>
+                        <li><a href="#contact">Removal Requests</a></li>
+                        <li><a href="mailto:search-bot@pravalabs.app">search-bot@pravalabs.app</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Prava Labs</h4>
+                    <ul class="footer-links">
+                        <li><a href="/">All Products</a></li>
+                        <li><a href="/tradesocial/">TradeSocial</a></li>
+                        <li><a href="/toolport/">Toolport</a></li>
+                        <li><a href="/boatnavi/">BoatNavi</a></li>
+                        <li><a href="/pravida/">Pravida</a></li>
+                        <li><a href="/echobridge/">EchoBridge</a></li>
+                        <li><a href="/mavee/">Mavee</a></li>
+                        <li><a href="/printrelay/">PrintRelay</a></li>
+                        <li><a href="/screenshare/">ScreenShare</a></li>
+                        <li><a href="/capsulestudio/">Capsule Studio</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Prava Labs, LLC &nbsp;&middot;&nbsp; Made in California
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
