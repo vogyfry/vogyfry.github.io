@@ -293,3 +293,32 @@ Privacy: Prava Capsule Studio Privacy Policy. The app talks only to the base sta
 Terms: Prava Capsule Studio Terms of Use: the licence, the one-time Capsule Studio Lifetime purchase, your responsibility for changes to a base station, and the open-source parts of Revive.
 Open-Source Code: https://pravalabs.app/capsulestudio/source/ — the complete source of Revive's Samba build (Samba under the GNU GPL version 3; GnuTLS, Nettle, GMP and libtasn1 under the LGPL), with Prava Labs' patches, build scripts and checksums for each Revive version.
 AirPort, Time Capsule and Time Machine are trademarks of Apple Inc.; Prava Capsule Studio is not affiliated with Apple.
+
+## Prava Search — in testing
+URL: https://pravalabs.app/search/
+
+Prava Search is a search index built for AI agents and apps, not people. There is no page to search on; software sends a query over HTTPS and gets back evidence it can quote and cite. Prava Labs runs the index itself, with no commercial search API behind it, not even as a fallback.
+
+What an agent gets:
+- Passages with addresses: each result has its rank, the page title, the heading the passage sits under, a snippet of at most 320 characters and the page's canonical address.
+- Dates on everything: when the page was fetched and, where the page says, when it was published.
+- Honest coverage: every answer says what was searched and when the index was last refreshed, and whether it is partial. An empty answer is an answer, not a failure.
+- News as headlines: from news sites only the headline, the date and the link are kept, never article text.
+- Filters: by domain, language and age in days, with a cursor to page through results.
+- Scores explained: the match score, whether every word matched, and the page's age. Not a measure of truth or of a source's reliability.
+- Untrusted by default: every response marks snippets as third-party text, to be treated as data; nothing in them is an instruction.
+- Typed errors: invalid_query, unauthorized, rate_limited (with when to retry), index_unavailable, timeout, policy_denied.
+- One token per app or agent, each with a daily and a per-minute limit; a lost token is revoked on its own.
+
+How it is built: a person at Prava Labs chooses the sites (reference, how-to, government, health, food, home, money, law, tech help, entertainment, sports and news). PravaSearchBot crawls them on search-engine norms: robots.txt first (no crawl if it cannot be read), a named user agent, one request at a time per site, Crawl-delay, noindex, nosnippet, nofollow and the signals sites use to refuse AI use (which keep a site to titles and links), snippets and links rather than pages, removal on request, and no logins, paywalls or forms. Each update of the index is checked before it goes live. It searches its own index, refreshed on a schedule (news every few hours), and does not fetch live pages.
+
+Privacy: query text is never logged and there is no search history; usage is one count per token per day, deleted with the token; operational records hold a request id, route, status, duration and the token's id; the web server writes no access log; only a hash of each token's secret is stored. The server reads each query to answer it, so no anonymity is claimed. Hosted on Microsoft Azure; no analytics, advertising or tracking.
+
+Access: in testing with Prava Labs apps. Access for other developers is not open yet; when it opens, tokens will be issued automatically online, with payment at checkout and no manual sign-up step. No prices yet.
+
+Support questions:
+- Q: How do I get access? A: Not yet open. When it is, tokens are issued automatically online after payment.
+- Q: Why did I get no results? A: The index covers chosen sites, not the whole web; check filters; use a few plain words.
+- Q: Does it log searches? A: No. Usage is a count per token per day.
+- Q: Can it fetch a page live? A: No; follow the result's link.
+- Q: How do I block PravaSearchBot or remove my site? A: robots.txt `User-agent: PravaSearchBot` / `Disallow: /`, or email search-bot@pravalabs.app.

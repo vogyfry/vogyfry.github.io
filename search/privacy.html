@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — Prava Search</title>
+    <meta name="description" content="Prava Search Privacy Policy. Query text is never logged; usage is one count per token per day.">
+    <link rel="icon" type="image/png" sizes="256x256" href="images/favicon.png?v=20261216">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=20261216">
+    <link rel="canonical" href="https://pravalabs.app/search/privacy.html">
+    <link rel="stylesheet" href="styles.css?v=20261216">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#000000">
+    <meta name="author" content="Prava Labs, LLC">
+    <link rel="sitemap" type="application/xml" href="https://pravalabs.app/sitemap.xml">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Prava Search">
+    <meta property="og:title" content="Privacy Policy — Prava Search">
+    <meta property="og:description" content="Prava Search Privacy Policy. Query text is never logged; usage is one count per token per day.">
+    <meta property="og:url" content="https://pravalabs.app/search/privacy.html">
+    <meta property="og:image" content="https://pravalabs.app/search/images/icon.png?v=20261216">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Privacy Policy — Prava Search">
+    <meta name="twitter:description" content="Prava Search Privacy Policy. Query text is never logged; usage is one count per token per day.">
+    <meta name="twitter:image" content="https://pravalabs.app/search/images/icon.png?v=20261216">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "@id": "https://pravalabs.app/search/privacy.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Prava Labs", "item": "https://pravalabs.app/"}, {"@type": "ListItem", "position": 2, "name": "Prava Search", "item": "https://pravalabs.app/search/"}, {"@type": "ListItem", "position": 3, "name": "Privacy Policy", "item": "https://pravalabs.app/search/privacy.html"}]}, {"@type": "WebPage", "@id": "https://pravalabs.app/search/privacy.html", "url": "https://pravalabs.app/search/privacy.html", "name": "Privacy Policy — Prava Search", "description": "Prava Search Privacy Policy. Query text is never logged; usage is one count per token per day.", "isPartOf": {"@type": "WebSite", "name": "Prava Labs", "url": "https://pravalabs.app/"}}]}</script>
+</head>
+<body>
+
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="nav-brand">
+                <img src="images/favicon.png?v=20261216" alt="Prava Search">
+                <span>Prava Search</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="privacy.html">Privacy Policy</a></li>
+                <li><a href="terms.html">Terms</a></li>
+                <li><a href="support.html">Support</a></li>
+                <li><a href="/">Prava Labs</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="legal-page">
+        <h1>Privacy Policy</h1>
+        <p class="last-updated">Last updated: December 16, 2026</p>
+
+        <div class="highlight-box">
+            <p>Prava Search is a search index that AI agents and apps query over HTTPS. <strong>We do not log what is searched for</strong>: the server reads a query to answer it and does not write it down, and the only record of use is one count per token per day.</p>
+        </div>
+
+        <h2>1. What We Don't Collect</h2>
+        <p>Prava Search does not collect or keep:</p>
+        <ul>
+            <li>The text of any query, in logs or anywhere else</li>
+            <li>A history of searches, per token or otherwise</li>
+            <li>Analytics, advertising identifiers, cookies or trackers</li>
+            <li>Any personal information sent in a query; queries are not stored, so none is kept</li>
+        </ul>
+
+        <h2>2. What the Server Keeps</h2>
+        <ul>
+            <li><strong>Tokens.</strong> For each token: a name, its limits and a SHA-256 hash of its secret. The secret itself is shown once, when the token is made, and is never stored.</li>
+            <li><strong>Usage.</strong> One count of searches per token per day, used for the daily limit. A caller can see only its own counts. Deleting a token deletes its counts.</li>
+            <li><strong>Operational records.</strong> For each request: an id, the route, the status, the time it took and the token's id. Never the query, never the token's secret.</li>
+            <li><strong>No access log.</strong> The web server in front writes none.</li>
+        </ul>
+
+        <h2>3. Queries in Transit</h2>
+        <p>Queries travel over HTTPS, in the body of the request and never in its address. The server has to read a query to search for it, so we make no claim of anonymity or end-to-end secrecy. What we promise is that it is not kept.</p>
+
+        <h2>4. The Index and Its Sources</h2>
+        <p>The index is built by our crawler, PravaSearchBot, from public web pages on sites chosen by a person at Prava Labs. It obeys robots.txt and the signals sites set. From most sites it keeps the page's text for search and shows at most 320 characters of it in an answer; from news sites, only the headline, the date and the link. It does not log in, fill in forms or go behind paywalls. Site owners can block it or ask for their pages to be removed: see <a href="/search-bot/">PravaSearchBot</a>.</p>
+
+        <h2>5. Prava Labs Apps</h2>
+        <p>Prava Labs apps that use Prava Search send a short search phrase with their own token, and only when the app's settings allow it. Each app's own Privacy Policy covers what it sends.</p>
+
+        <h2>6. Third-Party Services</h2>
+        <p>The server and its storage run on Microsoft Azure. No analytics, advertising or tracking services are used, and no other search engine is asked, not even as a fallback.</p>
+
+        <h2>7. Tokens and Payment</h2>
+        <p>Access is not open to other developers yet. When it opens, tokens will be issued automatically online, and payment will be handled at checkout by a payment processor. We will update this policy before then to say what the purchase records hold.</p>
+
+        <h2>8. Retention and Backups</h2>
+        <p>The token database is backed up daily to private storage. A backup holds names, limits and hashes, never a token's secret or any query. Usage counts are deleted with their token.</p>
+
+        <h2>9. Support Communications</h2>
+        <p>If you email us, we use your message and address only to reply. Please do not send a token's secret.</p>
+
+        <h2>10. Children's Privacy</h2>
+        <p>Prava Search is a service for software and developers. It is not directed at children under 13, and we do not knowingly collect information from them.</p>
+
+        <h2>11. Changes to This Policy</h2>
+        <p>If this policy changes, we will update this page and its date.</p>
+
+        <h2>12. Contact</h2>
+        <p>Questions about privacy: <a href="mailto:privacy@pravalabs.app">privacy@pravalabs.app</a></p>
+    </div>
+
+    <!-- The one product footer: identical on every page of the folder (.github/copilot-instructions.md, Product Page Footer Standard). -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">
+                        <img src="images/favicon.png?v=20261216" alt="">
+                        <span>Prava Search</span>
+                    </div>
+                    <p class="footer-description">A search index for AI agents: evidence with its link and dates, and no query logs. By Prava Labs.</p>
+                </div>
+                <div>
+                    <h4>Help</h4>
+                    <ul class="footer-links">
+                        <li><a href="support.html">Support</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="mailto:support@pravalabs.app">support@pravalabs.app</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Prava Labs</h4>
+                    <ul class="footer-links">
+                        <li><a href="/">All Products</a></li>
+                        <li><a href="/tradesocial/">TradeSocial</a></li>
+                        <li><a href="/toolport/">Toolport</a></li>
+                        <li><a href="/boatnavi/">BoatNavi</a></li>
+                        <li><a href="/pravida/">Pravida</a></li>
+                        <li><a href="/echobridge/">EchoBridge</a></li>
+                        <li><a href="/mavee/">Mavee</a></li>
+                        <li><a href="/printrelay/">PrintRelay</a></li>
+                        <li><a href="/screenshare/">ScreenShare</a></li>
+                        <li><a href="/capsulestudio/">Capsule Studio</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Prava Labs, LLC &nbsp;&middot;&nbsp; Made in California
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
