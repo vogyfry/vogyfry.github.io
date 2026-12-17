@@ -297,9 +297,10 @@ AirPort, Time Capsule and Time Machine are trademarks of Apple Inc.; Prava Capsu
 ## Prava Search — in testing
 URL: https://pravalabs.app/search/
 
-Prava Search is private search for AI agents and apps: a search index Prava Labs builds and runs, built for software, not people. The question is never logged, never kept and never passed to another search engine. There is no page to search on; software sends a query over HTTPS and gets back evidence it can quote and cite. Prava Labs runs the index itself, with no commercial search API behind it, not even as a fallback.
+Prava Search is private search for AI agents and apps: a search index Prava Labs builds and runs, built for software, not people. The question is never logged, never kept and never passed to another search engine. There is no page to search on; software sends a query over HTTPS, or through any MCP client, and gets back evidence it can quote and cite. Prava Labs runs the index itself, with no commercial search API behind it, not even as a fallback.
 
 What an agent gets:
+- Two ways in: an HTTPS API that answers in JSON, or MCP over Streamable HTTP for AI assistants and agents, with two read-only tools, search_web and get_index_status. The same key, sent as a bearer header, and the same answers and limits either way. Over MCP it returns no whole pages.
 - Passages with addresses: each result has its rank, the page title, the heading the passage sits under, a snippet of at most 320 characters and the page's canonical address.
 - Dates on everything: when the page was fetched and, where the page says, when it was published.
 - Honest coverage: every answer says what was searched and when the index was last refreshed, and whether it is partial. An empty answer is an answer, not a failure.

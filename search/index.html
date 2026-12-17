@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prava Search — Private Search for AI Agents</title>
-    <meta name="description" content="Prava Search is private search for AI agents. An agent asks over HTTPS and gets evidence: a short passage or a headline, the page's address and its dates. The question is never logged, never kept and never passed to another search engine. No ads, no tracking.">
-    <meta name="keywords" content="search for AI agents, search API, AI agent search, evidence search, private search, no query logs, PravaSearchBot, Prava Search">
+    <meta name="description" content="Prava Search is private search for AI agents. An agent asks over HTTPS or any MCP client and gets evidence: a short passage or a headline, the page's address and its dates. The question is never logged, never kept and never passed to another search engine. No ads, no tracking.">
+    <meta name="keywords" content="search for AI agents, search API, MCP server, AI agent search, evidence search, private search, no query logs, PravaSearchBot, Prava Search">
     <link rel="canonical" href="https://pravalabs.app/search/">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="theme-color" content="#000000">
@@ -14,15 +14,15 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Prava Labs">
     <meta property="og:title" content="Prava Search — Private Search for AI Agents">
-    <meta property="og:description" content="Private search for AI agents: evidence with its link and dates, and the question never kept. Our own index, no ads, no query logs.">
+    <meta property="og:description" content="Private search for AI agents, over HTTPS or MCP: evidence with its link and dates, and the question never kept. Our own index, no ads, no query logs.">
     <meta property="og:image" content="https://pravalabs.app/search/images/icon.png?v=20261216">
     <meta property="og:url" content="https://pravalabs.app/search/">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Prava Search — Private Search for AI Agents">
-    <meta name="twitter:description" content="Private search for AI agents: evidence with its link and dates, and the question never kept. Our own index, no ads, no query logs.">
+    <meta name="twitter:description" content="Private search for AI agents, over HTTPS or MCP: evidence with its link and dates, and the question never kept. Our own index, no ads, no query logs.">
     <meta name="twitter:image" content="https://pravalabs.app/search/images/icon.png?v=20261216">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "@id": "https://pravalabs.app/search/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Prava Labs", "item": "https://pravalabs.app/"}, {"@type": "ListItem", "position": 2, "name": "Prava Search", "item": "https://pravalabs.app/search/"}]}, {"@type": "SoftwareApplication", "@id": "https://pravalabs.app/search/#app", "name": "Prava Search", "operatingSystem": "Web", "applicationCategory": "DeveloperApplication", "url": "https://pravalabs.app/search/", "image": "https://pravalabs.app/search/images/icon.png", "description": "Private search for AI agents, from an index Prava Labs builds and runs. An agent sends a query over HTTPS and gets back passages with their address, dates and rank, plus what was searched and when. Query text is never logged.", "publisher": {"@id": "https://pravalabs.app/#org"}}, {"@type": "WebPage", "@id": "https://pravalabs.app/search/", "url": "https://pravalabs.app/search/", "name": "Prava Search — Private Search for AI Agents", "isPartOf": {"@id": "https://pravalabs.app/#website"}, "about": {"@id": "https://pravalabs.app/search/#app"}, "dateModified": "2026-12-16", "inLanguage": "en", "publisher": {"@id": "https://pravalabs.app/#org"}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "@id": "https://pravalabs.app/search/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Prava Labs", "item": "https://pravalabs.app/"}, {"@type": "ListItem", "position": 2, "name": "Prava Search", "item": "https://pravalabs.app/search/"}]}, {"@type": "SoftwareApplication", "@id": "https://pravalabs.app/search/#app", "name": "Prava Search", "operatingSystem": "Web", "applicationCategory": "DeveloperApplication", "url": "https://pravalabs.app/search/", "image": "https://pravalabs.app/search/images/icon.png", "description": "Private search for AI agents, from an index Prava Labs builds and runs. An agent sends a query over HTTPS, or through any MCP client, and gets back passages with their address, dates and rank, plus what was searched and when. Query text is never logged.", "publisher": {"@id": "https://pravalabs.app/#org"}}, {"@type": "WebPage", "@id": "https://pravalabs.app/search/", "url": "https://pravalabs.app/search/", "name": "Prava Search — Private Search for AI Agents", "isPartOf": {"@id": "https://pravalabs.app/#website"}, "about": {"@id": "https://pravalabs.app/search/#app"}, "dateModified": "2026-12-16", "inLanguage": "en", "publisher": {"@id": "https://pravalabs.app/#org"}}]}</script>
     <link rel="icon" type="image/png" sizes="256x256" href="images/favicon.png?v=20261216">
     <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=20261216">
     <link rel="stylesheet" href="styles.css?v=20261216">
@@ -120,6 +120,7 @@
                 <p class="status-line"><span class="dot"></span>In testing with Prava Homebody, access for developers to follow</p>
                 <div class="platform-tags">
                     <span class="platform-tag">HTTPS API</span>
+                    <span class="platform-tag">MCP</span>
                     <span class="platform-tag">JSON</span>
                     <span class="platform-tag">Reference Web &amp; News Headlines</span>
                 </div>
@@ -251,8 +252,8 @@
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">🧩</div>
-                    <h3>Works From Anything</h3>
-                    <p>Any app or agent that can send an HTTPS request and read JSON can use it. One request, one answer, nothing to install.</p>
+                    <h3>Works With Any MCP Client</h3>
+                    <p>Agents that speak MCP, such as Claude, ChatGPT and Cursor, add Prava Search as a server with one address and a key. Anything else can send an HTTPS request and read JSON. Same answers, same limits.</p>
                 </div>
             </div>
         </div>
