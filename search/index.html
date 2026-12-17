@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prava Search — A Search Index for AI Agents</title>
-    <meta name="description" content="Prava Search is a search index built for AI agents, not people. An agent asks over HTTPS and gets evidence: a short snippet or a headline, the page's address, its dates and what was searched. No query logs, no ads, no tracking.">
+    <title>Prava Search — Private Search for AI Agents</title>
+    <meta name="description" content="Prava Search is private search for AI agents. An agent asks over HTTPS and gets evidence: a short passage or a headline, the page's address and its dates. The question is never logged, never kept and never passed to another search engine. No ads, no tracking.">
     <meta name="keywords" content="search for AI agents, search API, AI agent search, evidence search, private search, no query logs, PravaSearchBot, Prava Search">
     <link rel="canonical" href="https://pravalabs.app/search/">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -13,16 +13,16 @@
     <link rel="sitemap" type="application/xml" href="https://pravalabs.app/sitemap.xml">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Prava Labs">
-    <meta property="og:title" content="Prava Search — A Search Index for AI Agents">
-    <meta property="og:description" content="A search index for AI agents. Evidence with its link and dates, honest coverage, and no query logs.">
+    <meta property="og:title" content="Prava Search — Private Search for AI Agents">
+    <meta property="og:description" content="Private search for AI agents: evidence with its link and dates, and the question never kept. Our own index, no ads, no query logs.">
     <meta property="og:image" content="https://pravalabs.app/search/images/icon.png?v=20261216">
     <meta property="og:url" content="https://pravalabs.app/search/">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Prava Search — A Search Index for AI Agents">
-    <meta name="twitter:description" content="A search index for AI agents. Evidence with its link and dates, honest coverage, and no query logs.">
+    <meta name="twitter:title" content="Prava Search — Private Search for AI Agents">
+    <meta name="twitter:description" content="Private search for AI agents: evidence with its link and dates, and the question never kept. Our own index, no ads, no query logs.">
     <meta name="twitter:image" content="https://pravalabs.app/search/images/icon.png?v=20261216">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "@id": "https://pravalabs.app/search/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Prava Labs", "item": "https://pravalabs.app/"}, {"@type": "ListItem", "position": 2, "name": "Prava Search", "item": "https://pravalabs.app/search/"}]}, {"@type": "SoftwareApplication", "@id": "https://pravalabs.app/search/#app", "name": "Prava Search", "operatingSystem": "Web", "applicationCategory": "DeveloperApplication", "url": "https://pravalabs.app/search/", "image": "https://pravalabs.app/search/images/icon.png", "description": "A search index for AI agents. An agent sends a query over HTTPS and gets back passages with their address, dates and rank, plus what was searched and when. Query text is never logged.", "publisher": {"@id": "https://pravalabs.app/#org"}}, {"@type": "WebPage", "@id": "https://pravalabs.app/search/", "url": "https://pravalabs.app/search/", "name": "Prava Search — A Search Index for AI Agents", "isPartOf": {"@id": "https://pravalabs.app/#website"}, "about": {"@id": "https://pravalabs.app/search/#app"}, "dateModified": "2026-12-16", "inLanguage": "en", "publisher": {"@id": "https://pravalabs.app/#org"}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "@id": "https://pravalabs.app/search/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Prava Labs", "item": "https://pravalabs.app/"}, {"@type": "ListItem", "position": 2, "name": "Prava Search", "item": "https://pravalabs.app/search/"}]}, {"@type": "SoftwareApplication", "@id": "https://pravalabs.app/search/#app", "name": "Prava Search", "operatingSystem": "Web", "applicationCategory": "DeveloperApplication", "url": "https://pravalabs.app/search/", "image": "https://pravalabs.app/search/images/icon.png", "description": "Private search for AI agents, from an index Prava Labs builds and runs. An agent sends a query over HTTPS and gets back passages with their address, dates and rank, plus what was searched and when. Query text is never logged.", "publisher": {"@id": "https://pravalabs.app/#org"}}, {"@type": "WebPage", "@id": "https://pravalabs.app/search/", "url": "https://pravalabs.app/search/", "name": "Prava Search — Private Search for AI Agents", "isPartOf": {"@id": "https://pravalabs.app/#website"}, "about": {"@id": "https://pravalabs.app/search/#app"}, "dateModified": "2026-12-16", "inLanguage": "en", "publisher": {"@id": "https://pravalabs.app/#org"}}]}</script>
     <link rel="icon" type="image/png" sizes="256x256" href="images/favicon.png?v=20261216">
     <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=20261216">
     <link rel="stylesheet" href="styles.css?v=20261216">
@@ -93,10 +93,10 @@
             <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu">
             <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span><span></span><span></span></label>
             <ul class="nav-links">
+                <li><a href="#why">Why Private</a></li>
                 <li><a href="#features">Features</a></li>
-                <li><a href="#how-it-works">How It Works</a></li>
-                <li><a href="#crawling">Crawling</a></li>
                 <li><a href="#privacy">Privacy</a></li>
+                <li><a href="#homebody">Homebody</a></li>
                 <li><a href="#access">Access</a></li>
                 <li><a href="privacy.html">Privacy Policy</a></li>
                 <li><a href="terms.html">Terms</a></li>
@@ -112,12 +112,12 @@
                 <div class="app-icon-container">
                     <img src="images/icon.png?v=20261216" alt="Prava Search icon" class="app-icon">
                 </div>
-                <div class="hero-badge">🤖 For AI Agents · Evidence With Links · No Query Logs</div>
-                <h1>A Search Index<br><span class="highlight">for AI Agents</span></h1>
+                <div class="hero-badge">🔒 Private Search · For AI Agents · No Query Logs</div>
+                <h1>Private Search<br><span class="highlight">for AI Agents</span></h1>
                 <p class="subtitle">
-                    Prava Search is built for software that asks questions, not people who browse. An agent sends a few words over HTTPS and gets back evidence: a short passage or a headline, the page's address, its dates, and what was searched. Prava Labs runs the index itself: no commercial search API, no advertising, no tracking and no query logs.
+                    Prava Search answers the questions AI agents ask, and keeps none of them. An agent sends a few words over HTTPS and gets back evidence: a short passage or a headline, the page's address and its dates. No query log, no search history, no ads, and no other search engine behind it: Prava Labs builds and runs the index itself.
                 </p>
-                <p class="status-line"><span class="dot"></span>In testing with Prava Labs apps, access for developers to follow</p>
+                <p class="status-line"><span class="dot"></span>In testing with Prava Homebody, access for developers to follow</p>
                 <div class="platform-tags">
                     <span class="platform-tag">HTTPS API</span>
                     <span class="platform-tag">JSON</span>
@@ -146,6 +146,35 @@
 }</pre>
                 </div>
                 <p class="device-note">The shape of an answer, shortened. The field names are the API's own; the values are made up.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="why">
+        <div class="features-inner">
+            <h2>An Agent's Search Is a Diary</h2>
+            <p class="section-subtitle">When an assistant searches for someone, the words it sends are about their life. On most search services those words are stored with the time and the address they came from. Prava Search was built so they never are.</p>
+            <div class="feature-grid four">
+                <div class="feature-card">
+                    <div class="feature-icon">🩺</div>
+                    <h3>Health, Money, Family</h3>
+                    <p>The questions people hand an assistant are the ones they'd least like kept: a child's fever, a letter from the bank, a lawyer near home.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🗑️</div>
+                    <h3>Read, Answered, Gone</h3>
+                    <p>Prava Search reads a question only to answer it. No query log, no access log, no search history: the only record is a count of searches per token per day.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚫</div>
+                    <h3>No Ads Behind It</h3>
+                    <p>Nothing about a question is sold, profiled or used to show anyone an ad. There is no advertising business here at all.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏗️</div>
+                    <h3>Our Own Index</h3>
+                    <p>A question is never forwarded to another search engine, not even as a fallback. Every answer comes from the index Prava Labs builds and runs.</p>
+                </div>
             </div>
         </div>
     </section>
@@ -222,84 +251,69 @@
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">🧩</div>
-                    <h3>Made for Apps</h3>
-                    <p>Prava Labs' apps call it through small client packages for Swift and TypeScript, with the same rules as the API.</p>
+                    <h3>Works From Anything</h3>
+                    <p>Any app or agent that can send an HTTPS request and read JSON can use it. One request, one answer, nothing to install.</p>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <section class="how-it-works" id="how-it-works">
-        <div class="how-it-works-inner">
-            <h2>How It Works</h2>
-            <p class="section-subtitle">The index covers the useful reference web and the day's news headlines: sites a household or a developer asks about, chosen by people, not scraped at random.</p>
-            <div class="steps">
-                <div class="step">
-                    <div class="step-number">1</div>
-                    <h3>A Person Chooses the Sites</h3>
-                    <p>Reference, how-to, government, health, money and news sites, picked and approved one list at a time by a person at Prava Labs.</p>
-                </div>
-                <div class="step">
-                    <div class="step-number">2</div>
-                    <h3>PravaSearchBot Reads Them</h3>
-                    <p>Our crawler fetches public pages slowly and by the rules sites set, the way search engines do. Sites can block it or ask to be removed.</p>
-                </div>
-                <div class="step">
-                    <div class="step-number">3</div>
-                    <h3>The Index Is Checked</h3>
-                    <p>Each update is tested before it goes live: if pages go missing or known questions stop finding their answers, it is held back.</p>
-                </div>
-                <div class="step">
-                    <div class="step-number">4</div>
-                    <h3>An Agent Asks</h3>
-                    <p>A short query over HTTPS with a token. Back come the best passages, each with its address and dates, and what was searched.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="tech-section" id="crawling">
-        <div class="tech-inner">
-            <h2>Crawled by the Rules Sites Set</h2>
-            <p class="section-subtitle">The same bargain every search engine keeps with websites. Our crawler, PravaSearchBot, has its own page with how to block it.</p>
-            <div class="tbl">
-                <table>
-                    <thead><tr><th scope="col">Rule</th><th scope="col">What It Means</th></tr></thead>
-                    <tbody>
-                        <tr><td>robots.txt First</td><td>It reads robots.txt before any page and obeys it. If robots.txt cannot be read, the site is not crawled.</td></tr>
-                        <tr><td>Says Who It Is</td><td>Every request is signed <code>PravaSearchBot</code>, with a link to its page. It never poses as a browser.</td></tr>
-                        <tr><td>Goes Slowly</td><td>One request at a time per site, with a pause between pages, and slower when a site asks.</td></tr>
-                        <tr><td>Honours the Signals</td><td><code>noindex</code>, <code>nosnippet</code>, <code>nofollow</code>, <code>Crawl-delay</code>, and the signals sites use to refuse AI use, which keep a site to its titles and links only.</td></tr>
-                        <tr><td>Snippets, Not Pages</td><td>An answer shows a short snippet and a link, never a whole page. News is a headline, a date and a link.</td></tr>
-                        <tr><td>Removal on Request</td><td>A site that asks is deleted from the index and not fetched again.</td></tr>
-                        <tr><td>No Getting Past a Block</td><td>No logins, no paywalls, no forms.</td></tr>
-                    </tbody>
-                </table>
-            </div>
-            <p class="tbl-note">Run a website? See <a href="/search-bot/">PravaSearchBot</a> for how to block it or ask for removal.</p>
         </div>
     </section>
 
     <section class="privacy-section" id="privacy">
         <div class="privacy-inner">
-            <h2>What Agents Search for Stays Unwritten</h2>
-            <p class="section-subtitle">The server has to read a query to answer it. It does not write it down.</p>
+            <h2>Questions to Ask Any Search Service</h2>
+            <p class="section-subtitle">Before an agent hands a search service its users' questions, these are the answers worth having. Here are ours.</p>
             <div class="tbl">
                 <table>
-                    <thead><tr><th scope="col">What</th><th scope="col">What Happens</th></tr></thead>
+                    <thead><tr><th scope="col">Question</th><th scope="col">Prava Search</th></tr></thead>
                     <tbody>
-                        <tr><td>The Query</td><td><span class="no">Never logged</span> — used to answer, then gone. The server keeps no access log.</td></tr>
-                        <tr><td>Search History</td><td><span class="no">None</span> — usage is one count per token per day, deleted with the token.</td></tr>
-                        <tr><td>Advertising and Tracking</td><td><span class="no">None</span> — no ads, no analytics, no profiles.</td></tr>
-                        <tr><td>Other Search Engines</td><td><span class="no">Never asked</span> — no commercial search API, not even as a fallback.</td></tr>
+                        <tr><td>Is the question logged?</td><td><span class="no">Never</span> — not by the search server and not by the web server in front of it, which keeps no access log.</td></tr>
+                        <tr><td>Is there a search history?</td><td><span class="no">No</span> — usage is one count per token per day, deleted with the token.</td></tr>
+                        <tr><td>Is it passed to another search engine?</td><td><span class="no">Never</span> — no commercial search API, not even as a fallback.</td></tr>
+                        <tr><td>Are ads or profiles involved?</td><td><span class="no">None</span> — no ads, no analytics, no trackers.</td></tr>
+                        <tr><td>Where does the index come from?</td><td>Our own crawler, PravaSearchBot, on sites chosen by people and by the rules those sites set.</td></tr>
+                        <tr><td>Does every result say where it came from?</td><td>Always: the page's address, when it was fetched and, where the page says, when it was published.</td></tr>
+                        <tr><td>Does it say when it found nothing?</td><td>Yes. An empty answer is an answer, not a guess.</td></tr>
+                        <tr><td>Can a page slip instructions to the agent?</td><td>Every response marks its snippets as third-party text, to be read as data, never obeyed.</td></tr>
                     </tbody>
                 </table>
             </div>
+            <p class="tbl-note">The server has to read a question to answer it, even over HTTPS, so we don't claim anonymity. We claim something simpler: we don't keep it.</p>
             <div class="privacy-badges">
                 <span class="privacy-badge"><span class="check">✓</span> No Query Logs</span>
+                <span class="privacy-badge"><span class="check">✓</span> No Search History</span>
                 <span class="privacy-badge"><span class="check">✓</span> No Ads</span>
-                <span class="privacy-badge"><span class="check">✓</span> No Tracking</span>
+                <span class="privacy-badge"><span class="check">✓</span> Our Own Index</span>
             </div>
+        </div>
+    </section>
+
+    <section class="features" id="homebody">
+        <div class="features-inner">
+            <h2>The Search Behind Prava Homebody</h2>
+            <p class="section-subtitle">Prava Homebody is a private AI that lives on a Mac in your house. When a family lets it look something up, it can ask Prava Search, and the question leaves the house only as a few search words that nobody keeps.</p>
+            <div class="feature-grid four">
+                <div class="feature-card">
+                    <div class="feature-icon">🏠</div>
+                    <h3>The Family Decides</h3>
+                    <p>Homebody starts with the internet off. A parent chooses whether it may look things up at all, and can ask to see each search before it is sent.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✂️</div>
+                    <h3>Only a Few Words Leave</h3>
+                    <p>The search words are written from the current question alone, and checked for the family's names, addresses and numbers before anything goes.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔗</div>
+                    <h3>Answers With Their Source</h3>
+                    <p>What comes back is a passage and its link, so Homebody can say where an answer came from, and a parent can check it.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🗑️</div>
+                    <h3>Nobody Keeps the Question</h3>
+                    <p>Not Homebody's makers, not an ad network, not another search engine. Prava Search answers and forgets.</p>
+                </div>
+            </div>
+            <p class="tbl-note"><a href="/homebody/">See Prava Homebody</a></p>
         </div>
     </section>
 
@@ -308,7 +322,7 @@
             <h2>Access</h2>
             <p class="section-subtitle">Each app or agent that searches has its own token, with its own limits.</p>
             <div class="highlight-box access">
-                <p><strong>Access is not open yet.</strong> Today Prava Search answers only Prava Labs' own apps. When access opens to other developers, you'll get a token automatically online, with payment at checkout, and no manual sign-up step. Prices will be announced then.</p>
+                <p><strong>Access is not open yet.</strong> Today Prava Search answers Prava Labs' own apps, starting with Prava Homebody. When access opens to other developers, you'll get a token automatically online, with payment at checkout, and no manual sign-up step. Prices will be announced then.</p>
             </div>
             <div class="tbl">
                 <table>
@@ -323,26 +337,10 @@
         </div>
     </section>
 
-    <section class="tech-section">
-        <div class="tech-inner">
-            <h2>Built With</h2>
-            <div class="tech-grid">
-                <span class="tech-tag">Python</span>
-                <span class="tech-tag">SQLite FTS5</span>
-                <span class="tech-tag">Scrapy</span>
-                <span class="tech-tag">Trafilatura</span>
-                <span class="tech-tag">Starlette</span>
-                <span class="tech-tag">Swift 6</span>
-                <span class="tech-tag">TypeScript</span>
-                <span class="tech-tag">Microsoft Azure</span>
-            </div>
-        </div>
-    </section>
-
     <section class="safety" id="honest">
         <h2>What Prava Search Is Not</h2>
         <p>It is not a search engine for people: there is no page to type into, only an API for software. It is not a chatbot either: it returns passages and links, and the agent writes the answer.</p>
-        <p>It searches its own index, refreshed on a schedule, and does not fetch live pages on request. It covers the sites people at Prava Labs have chosen, not the whole web, and it leaves out any site that says no. From news sites it holds headlines only.</p>
+        <p>It searches its own index, refreshed on a schedule, and does not fetch live pages on request. It covers the sites people at Prava Labs have chosen, not the whole web, and it leaves out any site that says no. From news sites it holds headlines only. Run a website? <a href="/search-bot/">PravaSearchBot</a> says how to block our crawler or ask for removal.</p>
         <p>It makes no claim of anonymity: the server reads each query to answer it, even over HTTPS. It does not keep them.</p>
     </section>
 

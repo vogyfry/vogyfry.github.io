@@ -297,7 +297,7 @@ AirPort, Time Capsule and Time Machine are trademarks of Apple Inc.; Prava Capsu
 ## Prava Search — in testing
 URL: https://pravalabs.app/search/
 
-Prava Search is a search index built for AI agents and apps, not people. There is no page to search on; software sends a query over HTTPS and gets back evidence it can quote and cite. Prava Labs runs the index itself, with no commercial search API behind it, not even as a fallback.
+Prava Search is private search for AI agents and apps: a search index Prava Labs builds and runs, built for software, not people. The question is never logged, never kept and never passed to another search engine. There is no page to search on; software sends a query over HTTPS and gets back evidence it can quote and cite. Prava Labs runs the index itself, with no commercial search API behind it, not even as a fallback.
 
 What an agent gets:
 - Passages with addresses: each result has its rank, the page title, the heading the passage sits under, a snippet of at most 320 characters and the page's canonical address.
@@ -310,11 +310,11 @@ What an agent gets:
 - Typed errors: invalid_query, unauthorized, rate_limited (with when to retry), index_unavailable, timeout, policy_denied.
 - One token per app or agent, each with a daily and a per-minute limit; a lost token is revoked on its own.
 
-How it is built: a person at Prava Labs chooses the sites (reference, how-to, government, health, food, home, money, law, tech help, entertainment, sports and news). PravaSearchBot crawls them on search-engine norms: robots.txt first (no crawl if it cannot be read), a named user agent, one request at a time per site, Crawl-delay, noindex, nosnippet, nofollow and the signals sites use to refuse AI use (which keep a site to titles and links), snippets and links rather than pages, removal on request, and no logins, paywalls or forms. Each update of the index is checked before it goes live. It searches its own index, refreshed on a schedule (news every few hours), and does not fetch live pages.
+What the index covers: the useful reference web (reference, how-to, government, health, food, home, money, law, tech help, entertainment and sports) and news headlines, from sites chosen by people at Prava Labs. Its crawler, PravaSearchBot, obeys robots.txt and the signals sites set, including those that refuse AI use, and removes any site that asks. It searches its own index, refreshed on a schedule (news every few hours), and does not fetch live pages.
 
 Privacy: query text is never logged and there is no search history; usage is one count per token per day, deleted with the token; operational records hold a request id, route, status, duration and the token's id; the web server writes no access log; only a hash of each token's secret is stored. The server reads each query to answer it, so no anonymity is claimed. Hosted on Microsoft Azure; no analytics, advertising or tracking.
 
-Access: in testing with Prava Labs apps. Access for other developers is not open yet; when it opens, tokens will be issued automatically online, with payment at checkout and no manual sign-up step. No prices yet.
+Access: in testing with Prava Homebody, whose Hub can use it as its web search when the family allows lookups. Access for other developers is not open yet; when it opens, tokens will be issued automatically online, with payment at checkout and no manual sign-up step. No prices yet.
 
 Support questions:
 - Q: How do I get access? A: Not yet open. When it is, tokens are issued automatically online after payment.
