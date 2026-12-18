@@ -42,14 +42,14 @@
           "@id": "https://pravalabs.app/#products",
           "name": "Prava Labs products",
           "itemListElement": [
-            { "@type": "ListItem", "position": 1, "url": "https://pravalabs.app/tradesocial/", "name": "TradeSocial" },
-            { "@type": "ListItem", "position": 2, "url": "https://pravalabs.app/screenshare/", "name": "ScreenShare" },
-            { "@type": "ListItem", "position": 3, "url": "https://pravalabs.app/toolport/", "name": "Prava Toolport" },
-            { "@type": "ListItem", "position": 4, "url": "https://pravalabs.app/boatnavi/", "name": "BoatNavi" },
-            { "@type": "ListItem", "position": 5, "url": "https://pravalabs.app/pravida/", "name": "Pravida" },
-            { "@type": "ListItem", "position": 6, "url": "https://pravalabs.app/echobridge/", "name": "EchoBridge" },
-            { "@type": "ListItem", "position": 7, "url": "https://pravalabs.app/mavee/", "name": "Mavee" },
-            { "@type": "ListItem", "position": 8, "url": "https://pravalabs.app/printrelay/", "name": "PrintRelay: Printer Sharing" },
+            { "@type": "ListItem", "position": 1, "url": "https://pravalabs.app/printrelay/", "name": "PrintRelay: Printer Sharing" },
+            { "@type": "ListItem", "position": 2, "url": "https://pravalabs.app/tradesocial/", "name": "TradeSocial" },
+            { "@type": "ListItem", "position": 3, "url": "https://pravalabs.app/screenshare/", "name": "ScreenShare" },
+            { "@type": "ListItem", "position": 4, "url": "https://pravalabs.app/toolport/", "name": "Prava Toolport" },
+            { "@type": "ListItem", "position": 5, "url": "https://pravalabs.app/boatnavi/", "name": "BoatNavi" },
+            { "@type": "ListItem", "position": 6, "url": "https://pravalabs.app/pravida/", "name": "Pravida" },
+            { "@type": "ListItem", "position": 7, "url": "https://pravalabs.app/echobridge/", "name": "EchoBridge" },
+            { "@type": "ListItem", "position": 8, "url": "https://pravalabs.app/mavee/", "name": "Mavee" },
             { "@type": "ListItem", "position": 9, "url": "https://pravalabs.app/capsulestudio/", "name": "Prava Capsule Studio" }
           ]
         },
@@ -104,6 +104,7 @@
           "operatingSystem": "macOS 26",
           "applicationCategory": "UtilitiesApplication",
           "url": "https://pravalabs.app/printrelay/",
+          "installUrl": "https://apps.apple.com/app/id6831767010",
           "description": "A Mac menu bar app that shares the printers on your Mac as AirPrint printers for iPhone, iPhone Duo, iPad and other devices, with PDF printers that save to a folder, open in any app or run a Shortcut.",
           "offers": { "@type": "Offer", "price": "19.99", "priceCurrency": "USD" },
           "publisher": { "@id": "https://pravalabs.app/#org" }
@@ -475,6 +476,41 @@
 
         <div class="apps">
 
+        <div data-runs="mac" class="app-card printrelay">
+            <a class="card-link" href="/printrelay/" aria-label="PrintRelay: Printer Sharing — learn more"></a>
+            <div class="app-header">
+                <img class="app-icon" src="printrelay-icon.png?v=20261112" alt="PrintRelay icon">
+                <div>
+                    <div class="app-name">PrintRelay <span class="live-now"><span class="live-dot"></span>Live Now</span></div>
+                    <div class="app-platform">Mac · Menu bar · macOS 26+</div>
+                </div>
+            </div>
+            <p class="app-desc">
+                Print from your iPhone, iPhone Duo and iPad to any printer your Mac can use. USB printers, older network printers and printers that need a vendor driver show up in the normal Print sheet, with nothing to install on the phone. Add PDF printers that save to a folder on your Mac, then open each file in any app or hand it to a Shortcut. Android, Chromebook and Windows can print too.
+            </p>
+            <div class="app-tags">
+                <span class="tag">AirPrint for Any Printer</span>
+                <span class="tag">PDF Printers</span>
+                <span class="tag">Run a Shortcut</span>
+                <span class="tag">Open in Any App</span>
+                <span class="tag">Password per Printer</span>
+                <span class="tag">IPP Everywhere</span>
+                <span class="tag">iPhone Duo Ready</span>
+                <span class="tag">Sandboxed · Local Network Only</span>
+            </div>
+            <div class="app-footer">
+                <a class="store-badge-link" href="https://apps.apple.com/app/id6831767010" target="_blank" rel="noopener" aria-label="Download PrintRelay on the Mac App Store">
+                    <img class="store-badge" src="download-on-the-app-store.svg" alt="Download on the Mac App Store" width="135" height="45">
+                </a>
+                <a class="app-cta" href="/printrelay/">
+                    Learn More
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 8h10M9 4l4 4-4 4"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+
         <div data-runs="ios" class="app-card ts is-new">
             <a class="card-link" href="/tradesocial/" aria-label="TradeSocial — learn more"></a>
             <div class="app-header">
@@ -676,34 +712,6 @@
                 <span class="tag">Apple · Microsoft 365 · Google</span>
                 <span class="tag">Health Strip</span>
                 <span class="tag">On-Device AI</span>
-            </div>
-            <span class="app-cta">
-                Learn More
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 8h10M9 4l4 4-4 4"/>
-                </svg>
-            </span>
-        </a>
-        <a data-runs="mac" class="app-card printrelay" href="/printrelay/">
-            <div class="app-header">
-                <img class="app-icon" src="printrelay-icon.png?v=20261112" alt="PrintRelay icon">
-                <div>
-                    <div class="app-name">PrintRelay <span class="live-now beta">In TestFlight</span></div>
-                    <div class="app-platform">Mac · Menu bar · macOS 26+</div>
-                </div>
-            </div>
-            <p class="app-desc">
-                Print from your iPhone, iPhone Duo and iPad to any printer your Mac can use. USB printers, older network printers and printers that need a vendor driver show up in the normal Print sheet, with nothing to install on the phone. Add PDF printers that save to a folder on your Mac, then open each file in any app or hand it to a Shortcut. Android, Chromebook and Windows can print too.
-            </p>
-            <div class="app-tags">
-                <span class="tag">AirPrint for Any Printer</span>
-                <span class="tag">PDF Printers</span>
-                <span class="tag">Run a Shortcut</span>
-                <span class="tag">Open in Any App</span>
-                <span class="tag">Password per Printer</span>
-                <span class="tag">IPP Everywhere</span>
-                <span class="tag">iPhone Duo Ready</span>
-                <span class="tag">Sandboxed · Local Network Only</span>
             </div>
             <span class="app-cta">
                 Learn More
