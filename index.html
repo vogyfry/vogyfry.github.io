@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prava Labs — Local-First Apps &amp; On-Device AI Tools</title>
-    <meta name="description" content="Prava Labs builds local-first, private-by-design apps for iPhone, iPad and Mac: ScreenShare, PrintRelay, Toolport, TradeSocial, Pravida, EchoBridge and more.">
+    <meta name="description" content="Prava Labs builds local-first, private-by-design apps for iPhone, iPad and Mac: ScreenShare, PrintRelay, Toolport, TradeSocial, Pravida, EchoBridge and more, and Prava Search, private search for AI agents.">
     <meta property="og:title" content="Prava Labs — Local-First Apps &amp; On-Device AI Tools">
-    <meta property="og:description" content="Independent software studio. Your data, your device, your tools: Toolport for AI agents, TradeSocial for group investing, Pravida for private messaging, EchoBridge for conversations in another language, practicing them and reading the menu, Mavee for your day, PrintRelay for printing from your iPhone, ScreenShare for your Mac on your iPad, iPhone Duo or iPhone, Capsule Studio for your AirPort Time Capsule.">
+    <meta property="og:description" content="Independent software studio. Your data, your device, your tools: Toolport for AI agents, TradeSocial for group investing, Pravida for private messaging, EchoBridge for conversations in another language, practicing them and reading the menu, Mavee for your day, PrintRelay for printing from your iPhone, ScreenShare for your Mac on your iPad, iPhone Duo or iPhone, Capsule Studio for your AirPort Time Capsule, Prava Search, private search for AI agents.">
     <meta property="og:url" content="https://pravalabs.app/">
     <meta property="og:site_name" content="Prava Labs">
     <meta property="og:image" content="https://pravalabs.app/prava-icon.png">
@@ -50,7 +50,8 @@
             { "@type": "ListItem", "position": 6, "url": "https://pravalabs.app/pravida/", "name": "Pravida" },
             { "@type": "ListItem", "position": 7, "url": "https://pravalabs.app/echobridge/", "name": "EchoBridge" },
             { "@type": "ListItem", "position": 8, "url": "https://pravalabs.app/mavee/", "name": "Mavee" },
-            { "@type": "ListItem", "position": 9, "url": "https://pravalabs.app/capsulestudio/", "name": "Prava Capsule Studio" }
+            { "@type": "ListItem", "position": 9, "url": "https://pravalabs.app/capsulestudio/", "name": "Prava Capsule Studio" },
+            { "@type": "ListItem", "position": 10, "url": "https://pravalabs.app/search/", "name": "Prava Search" }
           ]
         },
         {
@@ -122,6 +123,16 @@
         },
         {
           "@type": "SoftwareApplication",
+          "@id": "https://pravalabs.app/search/#app",
+          "name": "Prava Search",
+          "operatingSystem": "Web",
+          "applicationCategory": "DeveloperApplication",
+          "url": "https://pravalabs.app/search/",
+          "description": "A search index for AI agents. An agent sends a query over HTTPS, or through any MCP client, and gets back passages with their address, dates and rank, plus what was searched and when. Query text is never logged.",
+          "publisher": { "@id": "https://pravalabs.app/#org" }
+        },
+        {
+          "@type": "SoftwareApplication",
           "@id": "https://pravalabs.app/screenshare/#app",
           "name": "ScreenShare",
           "operatingSystem": "iPadOS 18, iOS 18",
@@ -171,6 +182,7 @@
             --accent-printrelay: #00d4aa;
             --accent-screenshare: #00d4aa;
             --accent-capsulestudio: #00d4aa;
+            --accent-search: #00b8ff;
             --accent-boatnavi: #00d4aa;
             --accent-echobridge: #00d4aa;
         }
@@ -250,6 +262,7 @@
         .app-card.printrelay:hover { border-color: var(--accent-printrelay); }
         .app-card.screenshare:hover { border-color: var(--accent-screenshare); }
         .app-card.capsulestudio:hover { border-color: var(--accent-capsulestudio); }
+        .app-card.search:hover { border-color: var(--accent-search); }
         .app-card.boatnavi:hover { border-color: var(--accent-boatnavi); }
         .app-card.echobridge:hover { border-color: var(--accent-echobridge); }
 
@@ -294,6 +307,7 @@
         .app-card.printrelay .tag { border-color: rgba(0,212,170,0.3); color: var(--accent-printrelay); }
         .app-card.screenshare .tag { border-color: rgba(0,212,170,0.3); color: var(--accent-screenshare); }
         .app-card.capsulestudio .tag { border-color: rgba(0,212,170,0.3); color: var(--accent-capsulestudio); }
+        .app-card.search .tag { border-color: rgba(0,184,255,0.3); color: var(--accent-search); }
         .app-card.boatnavi .tag { border-color: rgba(0,212,170,0.3); color: var(--accent-boatnavi); }
         .app-card.echobridge .tag { border-color: rgba(0,212,170,0.3); color: var(--accent-echobridge); }
 
@@ -313,6 +327,7 @@
         .app-card.printrelay .app-cta { color: var(--accent-printrelay); }
         .app-card.screenshare .app-cta { color: var(--accent-screenshare); }
         .app-card.capsulestudio .app-cta { color: var(--accent-capsulestudio); }
+        .app-card.search .app-cta { color: var(--accent-search); }
         .app-card.boatnavi .app-cta { color: var(--accent-boatnavi); }
         .app-card.echobridge .app-cta { color: var(--accent-echobridge); }
 
@@ -452,7 +467,7 @@
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Prava Labs — Local-First Apps &amp; On-Device AI Tools">
-    <meta name="twitter:description" content="Prava Labs builds local-first, private-by-design software: Toolport (the semantic MCP tool registry), TradeSocial (group paper trading), BoatNavi (water under the keel, offline), Pravida (the private, encrypted, offline messenger), EchoBridge (private, on-device AI translation, speaking practice and reading menus and signs), PrintRelay (AirPrint for every printer on your Mac), ScreenShare (your Mac on your iPad, iPhone Duo or iPhone through the Screen Sharing built into macOS), and Capsule Studio (your AirPort Time Capsule back in service, with Time Machine over SMB3).">
+    <meta name="twitter:description" content="Prava Labs builds local-first, private-by-design software: Toolport (the semantic MCP tool registry), TradeSocial (group paper trading), BoatNavi (water under the keel, offline), Pravida (the private, encrypted, offline messenger), EchoBridge (private, on-device AI translation, speaking practice and reading menus and signs), PrintRelay (AirPrint for every printer on your Mac), ScreenShare (your Mac on your iPad, iPhone Duo or iPhone through the Screen Sharing built into macOS), Capsule Studio (your AirPort Time Capsule back in service, with Time Machine over SMB3), and Prava Search (private search for AI agents: our own index, no query logs).">
     <meta name="twitter:image" content="https://pravalabs.app/prava-icon.png">
 </head>
 <body>
@@ -748,6 +763,32 @@
                 </svg>
             </span>
         </a>
+        <a data-runs="web" class="app-card search" href="/search/">
+            <div class="app-header">
+                <img class="app-icon" src="search-icon.png?v=20261216" alt="Prava Search icon">
+                <div>
+                    <div class="app-name">Prava Search <span class="live-now beta">In Testing</span></div>
+                    <div class="app-platform">For AI agents · HTTPS API · MCP · No query logs</div>
+                </div>
+            </div>
+            <p class="app-desc">
+                Private search for AI agents. An agent asks over HTTPS and gets evidence: a short passage or a headline, the page's address and its dates. The question is never logged, never kept and never passed to another search engine. Our own index, built by the rules sites set, with no ads and no tracking. The search behind Prava Homebody.
+            </p>
+            <div class="app-tags">
+                <span class="tag">Private Search</span>
+                <span class="tag">For AI Agents</span>
+                <span class="tag">Evidence With Links</span>
+                <span class="tag">News Headlines</span>
+                <span class="tag">No Query Logs</span>
+                <span class="tag">Crawled by the Rules</span>
+            </div>
+            <span class="app-cta">
+                Learn More
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 8h10M9 4l4 4-4 4"/>
+                </svg>
+            </span>
+        </a>
         </div>
     </section>
 
@@ -786,12 +827,13 @@
             &nbsp;&middot;&nbsp; <a href="/printrelay/">PrintRelay</a>
             &nbsp;&middot;&nbsp; <a href="/screenshare/">ScreenShare</a>
             &nbsp;&middot;&nbsp; <a href="/capsulestudio/">Capsule Studio</a>
+            &nbsp;&middot;&nbsp; <a href="/search/">Prava Search</a>
             &nbsp;&middot;&nbsp; <a href="/search-bot/">PravaSearchBot</a>
             &nbsp;&middot;&nbsp; <a href="mailto:support@pravalabs.app">support@pravalabs.app</a>
         </p>
         <p class="footer-legal-note" style="margin-top:6px; font-size:0.8em; opacity:0.7">
             Privacy, terms, and support for each product live on its own pages:
-            <a href="/tradesocial/privacy.html">TradeSocial</a> &middot; <a href="/toolport/privacy.html">Toolport</a> &middot; <a href="/boatnavi/privacy.html">BoatNavi</a> &middot; <a href="/pravida/privacy.html">Pravida</a> &middot; <a href="/echobridge/privacy.html">EchoBridge</a> &middot; <a href="/mavee/privacy.html">Mavee</a> &middot; <a href="/printrelay/privacy.html">PrintRelay</a> &middot; <a href="/screenshare/privacy.html">ScreenShare</a> &middot; <a href="/capsulestudio/privacy.html">Capsule Studio</a>
+            <a href="/tradesocial/privacy.html">TradeSocial</a> &middot; <a href="/toolport/privacy.html">Toolport</a> &middot; <a href="/boatnavi/privacy.html">BoatNavi</a> &middot; <a href="/pravida/privacy.html">Pravida</a> &middot; <a href="/echobridge/privacy.html">EchoBridge</a> &middot; <a href="/mavee/privacy.html">Mavee</a> &middot; <a href="/printrelay/privacy.html">PrintRelay</a> &middot; <a href="/screenshare/privacy.html">ScreenShare</a> &middot; <a href="/capsulestudio/privacy.html">Capsule Studio</a> &middot; <a href="/search/privacy.html">Prava Search</a>
         </p>
     </footer>
 
