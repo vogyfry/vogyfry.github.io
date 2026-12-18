@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prava Homebody — A Private AI for the House</title>
+    <meta name="description" content="Prava Homebody is a private AI for the household: one Mac at home runs the model and the family's jobs, and iPhone, iPad, Apple Watch and other Macs ask it and approve what it does. Nothing is sent to a cloud AI. In beta on TestFlight.">
+    <meta name="keywords" content="local AI, private AI, home AI, local LLM, Mac mini AI server, home model, household jobs, family calendar, approvals, Apple Watch, no cloud AI, Local Only">
+    <link rel="canonical" href="https://pravalabs.app/homebody/">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#000000">
+    <meta name="author" content="Prava Labs, LLC">
+    <link rel="sitemap" type="application/xml" href="https://pravalabs.app/sitemap.xml">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Prava Labs">
+    <meta property="og:title" content="Prava Homebody — A Private AI for the House">
+    <meta property="og:description" content="One Mac at home runs the model and the family's jobs. Every family device asks it and approves what it does. Nothing is sent to a cloud AI.">
+    <meta property="og:image" content="https://pravalabs.app/homebody/images/icon.png?v=20261212">
+    <meta property="og:url" content="https://pravalabs.app/homebody/">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Prava Homebody — A Private AI for the House">
+    <meta name="twitter:description" content="A private AI for the house: one Mac at home runs the model and the jobs; nothing goes to a cloud AI.">
+    <meta name="twitter:image" content="https://pravalabs.app/homebody/images/icon.png?v=20261212">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [
+      {"@type": "BreadcrumbList", "@id": "https://pravalabs.app/homebody/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Prava Labs", "item": "https://pravalabs.app/"}, {"@type": "ListItem", "position": 2, "name": "Prava Homebody", "item": "https://pravalabs.app/homebody/"}]},
+      {"@type": "SoftwareApplication", "@id": "https://pravalabs.app/homebody/#app", "name": "Prava Homebody", "operatingSystem": "macOS 26, iOS 26, iPadOS 26, watchOS 26", "applicationCategory": "LifestyleApplication", "url": "https://pravalabs.app/homebody/", "image": "https://pravalabs.app/homebody/images/icon.png", "alternateName": "Homebody", "description": "A private AI for the household. One Mac mini or Mac Studio at home (the Hub) runs a local model and the family's jobs; iPhone, iPhone Duo, iPad, Apple Watch and other Macs ask it questions and approve what jobs want to do. No cloud AI, no account with us, no telemetry; internet lookups only at the level the household allows, each one listed; jobs carry their own tests so they keep working when the model changes.", "publisher": {"@id": "https://pravalabs.app/#org"}},
+      {"@type": "WebPage", "@id": "https://pravalabs.app/homebody/", "url": "https://pravalabs.app/homebody/", "name": "Prava Homebody — A Private AI for the House", "isPartOf": {"@id": "https://pravalabs.app/#website"}, "about": {"@id": "https://pravalabs.app/homebody/#app"}, "dateModified": "2026-12-18", "inLanguage": "en", "publisher": {"@id": "https://pravalabs.app/#org"}}
+    ]}</script>
+    <link rel="icon" type="image/png" sizes="256x256" href="images/favicon.png?v=20261212">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=20261212">
+    <link rel="stylesheet" href="styles.css?v=20261212">
+    <style>
+        /* Hero: the claim on the left, the app's main screen on the right (the EchoBridge standard). */
+        .hero.split { text-align: left; padding-top: 140px; }
+        .split .hero-inner > div { min-width: 0; }
+        .split .hero-inner { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 56px; align-items: center; }
+        .split .app-icon-container { margin-bottom: 24px; }
+        .split .app-icon { width: 88px; height: 88px; border-radius: 20px; }
+        .split h1 { font-size: clamp(38px, 5.4vw, 62px); text-wrap: balance; }
+        .split .subtitle { margin: 0; max-width: 34em; }
+        .split .platform-tags { justify-content: flex-start; }
+        /* Status as a pill, styled here so a cached stylesheet cannot leave it bare. Amber = TestFlight; live uses var(--brand). */
+        .status-line { display: inline-flex; align-items: center; gap: 8px; margin: 22px 0 0; padding: 7px 14px; border-radius: 99px; border: 1px solid rgba(244, 184, 96, 0.35); background: rgba(244, 184, 96, 0.10); color: #f4d29a; font-size: 0.9rem; font-weight: 500; line-height: 1.2; }
+        .status-line .dot { width: 8px; height: 8px; border-radius: 50%; background: #f4b860; flex: none; margin: 0; }
+        .hero.split .status-line + .platform-tags { margin-top: 18px; }
+
+        /* The device: a faithful sketch of the app's real main screen, built in markup so it stays sharp.
+           iPhone: 340 / 700, radius 52/42. iPad landscape: width min(100%, 520px), aspect-ratio 4 / 3, radius 30/22. */
+        .device {
+            width: min(100%, 340px); margin: 0 auto; aspect-ratio: 340 / 700;
+            border-radius: 52px; padding: 11px;
+            background: linear-gradient(160deg, #3a3d42, #16181b 40%, #2a2d31);
+            box-shadow: 0 40px 90px rgba(0, 212, 170, 0.16), 0 0 0 1px rgba(255, 255, 255, 0.06);
+        }
+        .screen {
+            height: 100%; border-radius: 42px; overflow: hidden; position: relative;
+            background: #000; display: flex; flex-direction: column;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif; text-align: left;
+        }
+        .device-note { text-align: center; color: var(--text-tertiary); font-size: 0.85rem; margin-top: 14px; }
+
+        /* Tables (on-device table, What You Need), proof numbers, and the What It Is Not section, as on EchoBridge. */
+        .tbl { max-width: 760px; margin: 0 auto; border: 1px solid var(--border-color); border-radius: var(--radius); overflow: hidden; text-align: left; }
+        .tbl table { width: 100%; border-collapse: collapse; }
+        .tbl th, .tbl td { text-align: left; padding: 13px 18px; border-bottom: 1px solid var(--border-color); vertical-align: top; font-size: 0.95rem; }
+        .tbl tr:last-child td { border-bottom: 0; }
+        .tbl th { color: var(--text-tertiary); font-weight: 600; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; background: var(--bg-surface); }
+        .tbl td:first-child { color: var(--text-primary); font-weight: 500; width: 34%; }
+        .tbl td:last-child { color: var(--text-secondary); }
+        .tbl .no  { color: var(--brand); font-weight: 600; }
+        .tbl-note { max-width: 760px; margin: 16px auto 0; color: var(--text-tertiary); font-size: 0.9rem; line-height: 1.6; text-align: center; }
+        .proof { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; max-width: 900px; margin: 28px auto 0; text-align: left; }
+        .proof div { background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-sm); padding: 20px; }
+        .proof b { display: block; font-size: 1.7rem; letter-spacing: -0.02em; color: var(--text-primary); font-variant-numeric: tabular-nums; }
+        .proof span { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; display: block; margin-top: 6px; }
+        .safety { max-width: 760px; margin: 0 auto; padding: 100px 24px 80px; text-align: center; }
+        .safety h2 { font-size: clamp(1.5rem, 4vw, 2rem); letter-spacing: -0.03em; margin-bottom: 12px; }
+        .safety p { color: var(--text-secondary); line-height: 1.7; margin: 0 auto 14px; max-width: 62ch; }
+
+        /* The iPhone sketch: Homebody's Approvals screen, in the app's light appearance. */
+        .screen.hb { background: #f2f2f7; color: #000; padding: 0 16px; }
+        .hb-status { display: flex; justify-content: space-between; align-items: center; padding: 16px 14px 0; font-size: 15px; font-weight: 600; }
+        .hb-icons { display: flex; gap: 5px; align-items: center; }
+        .hb-icons i { width: 16px; height: 10px; border-radius: 2px; background: #000; }
+        .hb-icons b { width: 24px; height: 11px; border-radius: 3px; border: 1.5px solid #000; }
+                .hb-title { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; margin: 34px 0 14px; }
+        .hb-card { background: #fff; border-radius: 14px; padding: 14px 14px 12px; }
+        .hb-head { font-size: 16px; font-weight: 600; line-height: 1.25; }
+        .hb-req { font-size: 14px; color: #6e6e73; margin: 3px 0 8px; }
+        .hb-row { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 5px 0; border-top: 0.5px solid #e2e2e6; }
+        .hb-row span:last-child { color: #6e6e73; white-space: nowrap; }
+        .hb-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+        .hb-btns span { text-align: center; padding: 9px 0; border-radius: 99px; font-size: 15px; font-weight: 600; }
+        .hb-btns .no { background: rgba(255, 59, 48, 0.12); color: #e0352b; }
+        .hb-btns .yes { background: #0a8f7a; color: #fff; }
+        .hb-hint { font-size: 13px; color: #8e8e93; line-height: 1.4; margin: 14px 4px 0; }
+        .hb-tabs { margin: auto -16px 0; padding: 8px 6px 22px; display: grid; grid-template-columns: repeat(4, 1fr); background: rgba(249,249,249,0.94); border-top: 0.5px solid #d8d8dc; }
+        .hb-tabs span { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; font-weight: 500; color: #8e8e93; }
+        .hb-tabs i { width: 22px; height: 22px; border-radius: 7px; background: #c7c7cc; }
+        .hb-tabs .on { color: #0a8f7a; }
+        .hb-tabs .on i { background: #0a8f7a; }
+        #devices .duo-poses { margin-top: 8px; }
+
+        /* The Hub's menu bar panel, drawn in markup: macOS dark appearance, with Homebody's real labels. */
+        .mb-wrap { display: flex; flex-direction: column; align-items: center; margin: 8px auto 44px; }
+        .mb-bar { width: min(100%, 360px); display: flex; justify-content: flex-end; align-items: center; gap: 14px; padding: 5px 14px;
+                  background: rgba(40, 40, 44, 0.9); border-radius: 10px 10px 0 0; font: 600 12px -apple-system, sans-serif; color: #e5e5ea; }
+        .mb-bar .glyph { width: 16px; height: 16px; border-radius: 4px; background: #fff; opacity: 0.95; }
+        .mb-panel { width: min(100%, 360px); background: rgba(30, 30, 34, 0.97); border: 1px solid rgba(255, 255, 255, 0.10); border-top: 0;
+                    border-radius: 0 0 14px 14px; padding: 16px 18px 14px; text-align: left; font-family: -apple-system, sans-serif;
+                    box-shadow: 0 30px 70px rgba(0, 212, 170, 0.12); }
+        .mb-title { font-size: 15px; font-weight: 700; color: #f5f5f7; margin-bottom: 10px; }
+        .mb-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #d1d1d6; padding: 3px 0; }
+        .mb-row .on { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); flex: none; }
+        .mb-row.dim { color: #98989d; }
+        .mb-cap { font-size: 12px; color: #8e8e93; line-height: 1.45; margin: 10px 0 12px; }
+        .mb-btn { display: block; font-size: 13px; color: #e5e5ea; padding: 7px 10px; border-radius: 7px; }
+        .mb-btn:first-of-type { background: rgba(0, 212, 170, 0.16); color: #7deed8; }
+        .mb-sep { height: 1px; background: rgba(255, 255, 255, 0.08); margin: 6px 0; }
+
+        @media (max-width: 900px) {
+            .split .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+            .hero.split { text-align: center; padding-top: 120px; }
+            .split .subtitle { margin: 0 auto; }
+            .split .platform-tags { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="/homebody/" class="nav-brand">
+                <img src="images/favicon.png?v=20261212" alt="Prava Homebody">
+                <span>Prava Homebody</span>
+            </a>
+            <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Menu">
+            <label for="nav-toggle" class="nav-burger" aria-hidden="true"><span></span><span></span><span></span></label>
+            <ul class="nav-links">
+                <li><a href="#in-charge">In Charge</a></li>
+                <li><a href="#children">Children</a></li>
+                <li><a href="#jobs">Jobs</a></li>
+                <li><a href="#internet">Internet</a></li>
+                <li><a href="#away">Away</a></li>
+                <li><a href="privacy.html">Privacy Policy</a></li>
+                <li><a href="terms.html">Terms</a></li>
+                <li><a href="support.html">Support</a></li>
+                <li><a href="/">Prava Labs</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero split">
+        <div class="hero-inner">
+            <div>
+                <div class="app-icon-container">
+                    <img src="images/icon.png?v=20261212" alt="Prava Homebody app icon" class="app-icon">
+                </div>
+                <div class="hero-badge">🏠 Lives in Your House · You're in Charge · No Cloud AI</div>
+                <h1>Your family's own AI.<br><span class="highlight">It lives in your house.</span></h1>
+                <p class="subtitle">
+                    Prava Homebody is an AI assistant that runs on one Mac in your home, not on a company's servers. Everyone in the family asks it things from their iPhone, iPad or Apple Watch, and it takes care of household chores, like turning the school's emails into calendar events. You decide what it may do, what it may look up and what each child can use. Nothing anyone says leaves the house unless you allow it, and you can see everything it did.
+                </p>
+                <p class="status-line"><span class="dot"></span>In beta on TestFlight, App Store to follow</p>
+                <div class="platform-tags">
+                    <span class="platform-tag">Hub: Mac mini · Mac Studio</span>
+                    <span class="platform-tag">iPhone · iPhone Duo · iPad</span>
+                    <span class="platform-tag">Apple Watch</span>
+                    <span class="platform-tag">macOS · iOS · watchOS 26+</span>
+                </div>
+            </div>
+            <div>
+                <div class="device" role="img" aria-label="Homebody on iPhone, the Approvals tab. One request is waiting from the School mail to calendar job: Add to the calendar: Field trip, on the Family calendar, Thursday 17 December at 9:00, with the note 15 dollars per child, and Don't Allow and Allow buttons. Below it, the tab bar: Approvals, Jobs, Ask the Hub and Settings.">
+                    <div class="screen hb">
+                        <div class="hb-status"><span>9:41</span><span class="hb-icons"><i></i><i></i><b></b></span></div>
+                        <div class="hb-title">Approvals</div>
+                        <div class="hb-card">
+                            <div class="hb-head">Add to the calendar: Field trip</div>
+                            <div class="hb-req">School mail to calendar asks</div>
+                            <div class="hb-row"><span>Calendar</span><span>Family</span></div>
+                            <div class="hb-row"><span>Start</span><span>Thu 17 Dec, 9:00</span></div>
+                            <div class="hb-row"><span>Note</span><span>$15 per child</span></div>
+                            <div class="hb-btns"><span class="no">Don't Allow</span><span class="yes">Allow</span></div>
+                        </div>
+                        <div class="hb-hint">When a job wants to do something that needs your yes, it waits here.</div>
+                        <div class="hb-tabs">
+                            <span class="on"><i></i>Approvals</span>
+                            <span><i></i>Jobs</span>
+                            <span><i></i>Ask the Hub</span>
+                            <span><i></i>Settings</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="device-note">Approvals on iPhone. Allow asks for Face ID first.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="nothing-like-it">
+        <div class="features-inner">
+            <h2>There Is Nothing Else Like It</h2>
+            <p class="section-subtitle">Every other AI assistant a family can buy runs in a company's cloud. Homebody runs in your house, on your Mac, under your rules.</p>
+            <div class="tbl">
+                <table>
+                    <thead><tr><th scope="col">Question</th><th scope="col">Prava Homebody</th></tr></thead>
+                    <tbody>
+                        <tr><td>Where does the AI run?</td><td>On one Mac in your home: the Hub. There is no setting for a cloud AI, not even a hidden one.</td></tr>
+                        <tr><td>Who can read what we say to it?</td><td>Your Hub and your family's paired devices. <span class="no">Not Prava Labs, not an AI company, not Apple.</span></td></tr>
+                        <tr><td>Who decides what it does?</td><td>You. Only the Hub's owner or someone who can manage it switches a job on, and jobs ask for a yes before anything that costs money, a bill over $100 or a Home scene.</td></tr>
+                        <tr><td>Does it go on the internet?</td><td>Only if you allow it. A new Hub starts with the internet off, and each child can be given a lower setting than yours.</td></tr>
+                        <tr><td>What about the children?</td><td>You set each child's age. Children are tutored instead of handed homework answers, adult topics are off, and Homebody never plays a friend or partner.</td></tr>
+                        <tr><td>Can I see what it did?</td><td>Yes. The Local Only report lists every connection the Hub made and every outside request, word for word.</td></tr>
+                        <tr><td>Does it work without the internet?</td><td>Yes. Once the model is downloaded, the Hub answers with the internet off.</td></tr>
+                        <tr><td>Does anyone else's update change it?</td><td>No. You choose the model, and a new one is used only after your jobs pass their tests on it.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="words">
+        <div class="features-inner">
+            <h2>Six Words You'll See</h2>
+            <p class="section-subtitle">Homebody uses a few plain words for what it does. This is all there is to learn.</p>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🖥️</div>
+                    <h3>The Hub</h3>
+                    <p>The Mac that stays at home, plugged in, and runs Homebody for the whole family. A Mac mini or a Mac Studio.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Ask the Hub</h3>
+                    <p>Where anyone in the family types or says a question, on their own iPhone, iPad, Watch or Mac. The answer comes from the Hub.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧰</div>
+                    <h3>A Job</h3>
+                    <p>A chore Homebody does for the household, on a schedule or when asked, such as putting school events on the calendar. Each one has a plain name and a switch.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✋</div>
+                    <h3>An Approval</h3>
+                    <p>A job's request to do something that needs a person's yes, shown in plain words with Allow and Don't Allow.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Internet</h3>
+                    <p>One setting for the household, Off, Facts only, Ask me first or On, and a lower one for anyone who needs it.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <h3>Local Only Report</h3>
+                    <p>The list of everything the Hub sent outside the house, or refused to send, so you never have to take our word for it.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="in-charge">
+        <div class="features-inner">
+            <h2>You're in Charge. It All Stays Here.</h2>
+            <p class="section-subtitle">Homebody is run from the Mac in your house, by you. There is no account with us, no company dashboard and no server of ours in between: the controls are on your Mac, and so is everything they control.</p>
+            <div class="mb-wrap" role="img" aria-label="Homebody in the Mac menu bar on the Hub. The panel is titled Homebody Hub. It says Running on this Mac, the model Prava Core Large 1.0, 6 jobs, 1 waiting, 5 devices, and Log Intact, with the caption: The Hub keeps running with this window closed, so your family's devices can reach it. Below are three buttons: Open Homebody, Stop the Hub on This Mac, and Quit Homebody.">
+                <div class="mb-bar"><span>Wed 9:41</span><span class="glyph"></span></div>
+                <div class="mb-panel">
+                    <div class="mb-title">Homebody Hub</div>
+                    <div class="mb-row"><span class="on"></span>Running on this Mac</div>
+                    <div class="mb-row dim">Prava Core Large 1.0</div>
+                    <div class="mb-row dim">6 jobs · 1 waiting · 5 devices</div>
+                    <div class="mb-row dim">Log Intact</div>
+                    <div class="mb-cap">The Hub keeps running with this window closed, so your family's devices can reach it.</div>
+                    <span class="mb-btn">Open Homebody</span>
+                    <div class="mb-sep"></div>
+                    <span class="mb-btn">Stop the Hub on This Mac</span>
+                    <span class="mb-btn">Quit Homebody</span>
+                </div>
+                <p class="device-note">The Hub's menu bar panel. This Hub, in the main window, holds the controls below.</p>
+            </div>
+            <div class="feature-grid four">
+                <div class="feature-card">
+                    <div class="feature-icon">🖥️</div>
+                    <h3>The Hub in Your Menu Bar</h3>
+                    <p>On the Mac at home, Homebody sits in the menu bar: whether the Hub is running, which model it uses, how many jobs, requests and devices, and whether its log is intact. Open Homebody to manage the rest.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>You Add Every Person</h3>
+                    <p>In This Hub › People, Add a Person for each family member. The first person added is the Hub's owner. Each phone or iPad is paired with a code that works once, for ten minutes, on your home Wi-Fi.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📵</div>
+                    <h3>A Lost Phone, Shut Out</h3>
+                    <p>Remove a device in This Hub › People and it can never reach the Hub again. Remove a person and all their devices go with them.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🗓️</div>
+                    <h3>You Choose What It May Touch</h3>
+                    <p>In This Hub › Household, pick which calendars and reminder lists Homebody may use. Mail is read-only: it cannot send, move, mark or delete anything.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧰</div>
+                    <h3>You Switch Jobs On</h3>
+                    <p>A new Hub has no job on. Only the owner, or someone who can manage the Hub, switches one on, and only after it passes its tests on your Mac.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✋</div>
+                    <h3>It Asks Before It Acts</h3>
+                    <p>Events that cost money, bills over $100 and Home scenes wait for an Allow, confirmed with Face ID or the passcode. Unanswered counts as no.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>You Set the Internet</h3>
+                    <p>The owner picks the household's level and can give each person a lower one in their settings. The owner also sets how many lookups a day are allowed, in This Hub › Internet.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📒</div>
+                    <h3>You Can Read Everything</h3>
+                    <p>This Hub › Log lists when, what, who and the action for everything the Hub did. The Local Only report lists every request that left the house, word for word.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features requested" id="most-requested">
+        <div class="features-inner">
+            <p class="kicker">Most requested</p>
+            <h2>What People Ask of an AI at Home</h2>
+            <p class="section-subtitle">People who already run a model on a Mac mini ask for the same four things: keep it in the house, make it ask first, tell the family apart, and stop updates breaking what works.</p>
+            <div class="feature-grid four">
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>No Cloud AI, Ever</h3>
+                    <p>There is no setting for a cloud model, not even a hidden one. Every answer about your household comes from the model on your Hub.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✋</div>
+                    <h3>It Asks First</h3>
+                    <p>A job that wants to change something waits for a person's Allow, in plain words, on the iPhone, iPad or Watch.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍👩‍👧</div>
+                    <h3>A Key for Each Person</h3>
+                    <p>Each person and each job has its own key, so the Hub knows who asked. A lost phone is removed on the Hub and cannot connect again.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧪</div>
+                    <h3>Jobs That Keep Working</h3>
+                    <p>Before a new model is used, every job's tests run on it. A job that fails stays off, and the old model can be put back.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="features">
+        <div class="features-inner">
+            <h2>One Mac Runs It. The Whole Family Uses It.</h2>
+            <p class="section-subtitle">A model on one computer helps one person at one desk. Homebody puts it on a Mac that stays home and gives every paired family device a safe way in.</p>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🖥️</div>
+                    <h3>The Hub</h3>
+                    <p>A Mac mini or Mac Studio at home runs the model and the jobs, and starts them at login. Homebody stays in the menu bar while the Hub runs, and This Hub shows the people, devices, models, jobs and connections.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Ask the Hub</h3>
+                    <p>Ask from any paired device by typing or talking, or add the text of a photo or a scanned page. Each answer says what it looked up. Conversations are kept on the device that asked.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>It Remembers What You Tell It</h3>
+                    <p>Allergies, routines, birthdays: Homebody keeps what people tell it on the Hub, for one person or the household. See, add and forget in Settings › Memory.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧒</div>
+                    <h3>A Mode for Children</h3>
+                    <p>Set an age band per person in Settings › Family. Children and teens are guided through schoolwork instead of handed answers, and Homebody never plays a friend or partner.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔁</div>
+                    <h3>Models That Fit Your Mac</h3>
+                    <p>This Hub › Models offers Prava Core Small, Medium and Large and recommends the one your Mac runs best. A model is used only after the jobs that are on pass their tests on it.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📋</div>
+                    <h3>The Local Only Report</h3>
+                    <p>Every connection the Hub's model, jobs and services made, and every outside request word for word, sent or refused.</p>
+                </div>
+            </div>
+            <div class="highlight-box example"><p><strong>Example: the school week.</strong> On Sunday evening the School mail to calendar job reads the week's school mail and adds the winter concert to the family calendar. The field trip costs $15, so it asks first: a parent's Watch shows "Add to the calendar: Field trip. Allow?" One tap, and it is on the calendar. A newsletter with no dates adds nothing.</p></div>
+        </div>
+    </section>
+
+    <section class="features" id="answers">
+        <div class="features-inner">
+            <h2>Answers You Can Check</h2>
+            <p class="section-subtitle">Homebody shows its work: what it looked up, what didn't work, and where an answer came from.</p>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">✋</div>
+                    <h3>Stop Any Time</h3>
+                    <p>While an answer is coming, Send becomes Stop (Command-period on a Mac). What had arrived stays on screen, marked Stopped.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Checked, Not Guessed</h3>
+                    <p>A question about a named place, person or holiday is looked up before it is answered, when your internet setting allows. If it can't check, it says so instead of guessing.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧾</div>
+                    <h3>Every Lookup Listed</h3>
+                    <p>Under each answer, the Looked up line lists what the Hub asked for. A lookup that failed is marked "did not work", so you know what the answer is missing.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🖼️</div>
+                    <h3>Pictures and Maps</h3>
+                    <p>Ask to see something and the answer can show a picture from Wikipedia. Ask where a town or landmark is and it is shown on a map.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Tables Kept Whole</h3>
+                    <p>When a page holds a table, such as a timetable or a town's climate, the answer keeps its rows and columns instead of a summary.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧭</div>
+                    <h3>Links Stay in the App</h3>
+                    <p>On iPhone and iPad, a link in an answer opens in Safari inside Homebody, and you come straight back to the conversation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="children">
+        <div class="features-inner">
+            <h2>Made With Children in Mind</h2>
+            <p class="section-subtitle">In Settings › Family › Ages, set each person as Adult, Teen (13 to 17) or Under 13. For a teen or a child, Homebody follows rules that are built into the Hub, not left to the model's judgement.</p>
+            <div class="tbl">
+                <table>
+                    <thead><tr><th scope="col">For a Teen or Under 13</th><th scope="col">What Homebody Does</th></tr></thead>
+                    <tbody>
+                        <tr><td>Homework</td><td>Tutors with questions and hints instead of handing over the answer</td></tr>
+                        <tr><td>Friendship</td><td>Never plays a friend, a boyfriend or a girlfriend, and always says it is an AI</td></tr>
+                        <tr><td>Adult topics</td><td><span class="no">Off</span> — sex, drugs, alcohol, gambling, weapons and dieting</td></tr>
+                        <tr><td>Personal details</td><td>Never asks for their name, address, school or photos</td></tr>
+                        <tr><td>Under 13</td><td>Short, simple answers as well</td></tr>
+                        <tr><td>The internet</td><td>Whatever level you set for them, never higher than the household's. Set it to Off and they look nothing up</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="highlight-box example"><p><strong>If a child writes about hurting themselves.</strong> At any age, Homebody answers with the same fixed words, written by people, not the model: it gives the 988 crisis line and 911, and asks them to talk to someone they trust. For a teen or a child, the Hub also shows an alert in Settings › Family: "‹name› wrote about hurting themselves. Please talk with ‹name› now." Homebody never shows you what they wrote, only that it happened.</p></div>
+            <p class="tbl-note">These rules help; they are not a parent. A child at Ask me first approves their own lookups, so choose Off or Facts only if you would rather they did not search the web.</p>
+        </div>
+    </section>
+
+    <section class="how-it-works" id="a-question">
+        <div class="how-it-works-inner">
+            <h2>What Happens When Your Child Asks a Question</h2>
+            <p class="section-subtitle">Say your daughter asks, on the family iPad, how volcanoes work for her science homework. This is everything that happens.</p>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>It Goes to Your Hub</h3>
+                    <p>The question travels over your home Wi-Fi straight to the Mac at home, sealed so only the Hub can read it. It does not go to any company.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>The Hub Knows Who Asked</h3>
+                    <p>Each person's device has its own key, so the Hub knows it was her, and uses her settings: her age band and her internet setting.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>It Answers Like a Tutor</h3>
+                    <p>Because she is a child, the model on the Hub walks her through it with questions and hints instead of writing her homework for her.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>The Internet Only if Allowed</h3>
+                    <p>If it needs to look something up, the Hub checks the internet setting you gave her. With Off, nothing goes out; with Ask me first, she sees the exact search before it is sent.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <h3>Everything Is on the Record</h3>
+                    <p>The answer says what it looked up, and anything that left the house is in the Local Only report on the Hub, word for word.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="jobs">
+        <div class="features-inner">
+            <h2>Ready-Made Jobs, Switched On With a Tap</h2>
+            <p class="section-subtitle">A new Hub starts with no job on. Each job in the Jobs tab has a plain name and a switch, and it switches on only if its tests pass on your Hub's model.</p>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🏫</div>
+                    <h3>School Mail to Calendar</h3>
+                    <p>Reads the school's mail and puts the week's events on the family calendar. Asks first when an event costs money.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📥</div>
+                    <h3>Family Inbox</h3>
+                    <p>Events go on the calendar, bills and fees become reminders with the amount, forms to return become reminders by their date. Skips duplicates, cancellations, receipts and adverts.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧾</div>
+                    <h3>Bills to Reminders</h3>
+                    <p>Finds bills in the family's mail and adds a reminder to pay each one on its due date. Asks first for any bill over $100.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛒</div>
+                    <h3>Meal Plan to Shopping List</h3>
+                    <p>Reads the week's meal plan and adds a reminder for each ingredient you still need, leaving out what you have and what is already listed.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">☀️</div>
+                    <h3>Morning Brief</h3>
+                    <p>Each morning, what is on the calendar today and which reminders are due, in a few short lines. Changes nothing.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🗓️</div>
+                    <h3>Weekly Digest</h3>
+                    <p>Each Sunday evening, the week ahead by day: what is on the calendar and which reminders are due. Changes nothing.</p>
+                </div>
+            </div>
+            <div class="tbl" style="margin-top: 8px;">
+                <table>
+                    <thead><tr><th scope="col">When</th><th scope="col">What Runs, If You Switch It On</th></tr></thead>
+                    <tbody>
+                        <tr><td>Every day at 7:00</td><td>Morning brief</td></tr>
+                        <tr><td>Every day at 18:00</td><td>Family inbox</td></tr>
+                        <tr><td>Every day at 19:00</td><td>Bills to reminders</td></tr>
+                        <tr><td>Sundays at 18:00</td><td>School mail to calendar, Meal plan to shopping list, Weekly digest</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="tbl-note" style="margin-bottom: 48px;">A run missed while the Hub was off happens once when it is back. For anything else, Build a Job From a Sentence is under Advanced: describe the job in plain words, and the Hub writes it and its tests on your own model and runs the tests before anyone can switch it on.</p>
+            <div class="tbl">
+                <table>
+                    <thead><tr><th scope="col">Tool</th><th scope="col">What a Job Can Do</th></tr></thead>
+                    <tbody>
+                        <tr><td>Calendar</td><td>Search events, find free time and clashes, add an event, only on the calendars the owner chose</td></tr>
+                        <tr><td>Reminders</td><td>List, add and complete reminders</td></tr>
+                        <tr><td>Mail</td><td>Search and read mail, from a folder on the Hub or the family's own mail account (iCloud, Gmail, Yahoo, Fastmail or another), read-only. It cannot send</td></tr>
+                        <tr><td>Files</td><td>Find and read documents (text, PDF, Word, RTF) in the folders the owner shares</td></tr>
+                        <tr><td>Contacts</td><td>Look up a person</td></tr>
+                        <tr><td>Home</td><td>Run the Home scenes the owner lists, through Shortcuts on the Hub</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="tbl-note">A job gets only the tools its file lists. Every job has turn and time limits, and the Hub ends one that repeats itself. Only the owner or an admin can switch a job on.</p>
+        </div>
+    </section>
+
+    <section class="features" id="internet">
+        <div class="features-inner">
+            <h2>The Internet Is the Household's Choice</h2>
+            <p class="section-subtitle">The model never reaches the internet. It can only ask, and the Hub checks each request against what the household allowed, makes it itself, and lists it. A new Hub starts with Internet Off.</p>
+            <div class="tbl">
+                <table>
+                    <thead><tr><th scope="col">Internet</th><th scope="col">What May Leave the House</th></tr></thead>
+                    <tbody>
+                        <tr><td>Off</td><td>Nothing anyone says. Only model downloads and the App Store check</td></tr>
+                        <tr><td>Facts only</td><td>Fixed requests the Hub writes itself, such as the weather for your town or public holidays. Never words anyone wrote</td></tr>
+                        <tr><td>Ask me first</td><td>Lookups, each shown to the person exactly as it will be sent: "Search the web for: dentists open Saturday. Allow?"</td></tr>
+                        <tr><td>On</td><td>Lookups without asking, within the number a day the owner sets and a list of blocked sites</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="tbl-note">The owner sets the household's level in Settings › Internet; each person can be given a lower one, which is also the parental control. Before anything leaves, the Hub checks it for the household's names, addresses, phone numbers and account numbers. A job that has read your mail or calendar can send nothing out.</p>
+            <div class="feature-grid" style="margin-top: 48px;">
+                <div class="feature-card">
+                    <div class="feature-icon">🌤️</div>
+                    <h3>Weather</h3>
+                    <p>From Apple Weather, for a town or for home rounded to about 10 km, with a ten-day forecast card under the answer.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🗺️</div>
+                    <h3>Places and Directions</h3>
+                    <p>Places nearby and travel time by car or on foot, through Apple Maps, with a small map under the answer. Nothing is kept.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>The Hub's Library</h3>
+                    <p>The household's own copy of Wikipedia and an index of its trusted sites, searched on the Hub. The search words never leave the house, even with Internet Off.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔎</div>
+                    <h3>Prava Search, Our Private Search</h3>
+                    <p>Prava Labs' own private search index of chosen sites and news headlines, now in testing as a web search for the Hub. It gets back a short passage and its link, and nobody keeps the question. <a href="/search/">About Prava Search</a></p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💱</div>
+                    <h3>Holidays and Rates</h3>
+                    <p>Public holidays by country and exchange rates at the European Central Bank's rate, from fixed requests with nothing personal in them.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎚️</div>
+                    <h3>A Switch per Tool</h3>
+                    <p>Each tool can be on or off, and set to Ask Me Every Time, under the household's level. A tool not in the list is off whatever the level.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works" id="how-it-works">
+        <div class="how-it-works-inner">
+            <h2>Set Up at Home</h2>
+            <p class="section-subtitle">No account with us, no server of ours, and no port opened on your router. Pairing happens on the home Wi-Fi, once per device.</p>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Set Up the Hub</h3>
+                    <p>Install Homebody on the Mac that stays home and turn on FileVault. In This Hub › Models, download the recommended model; it then runs offline.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Add the Family</h3>
+                    <p>In This Hub › People, Add a Person for each member of the household. The Hub shows a pairing code for them that works once, for ten minutes.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Pair Each Device</h3>
+                    <p>On the iPhone, iPad or Mac, open Homebody and tap Scan the Hub's Code, or Paste the Code, on the home Wi-Fi. The Watch comes with its iPhone.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Switch On Jobs</h3>
+                    <p>Pick jobs in the Jobs tab and ask the Hub anything. Requests that need a yes arrive as notifications with Allow and Don't Allow.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="away">
+        <div class="features-inner">
+            <h2>Away From Home</h2>
+            <p class="section-subtitle">At the shops, a question to the Hub travels over the household's own Tailscale network, encrypted between your devices.</p>
+            <div class="tbl">
+                <table>
+                    <thead><tr><th scope="col">Where You Are</th><th scope="col">What Works</th></tr></thead>
+                    <tbody>
+                        <tr><td>At home</td><td>Everything, straight to the Hub over the home Wi-Fi</td></tr>
+                        <tr><td>Away, Over Tailscale</td><td>Everything, if the household uses Tailscale. The owner switches it on in This Hub › Overview › Away From Home, and devices find the address themselves</td></tr>
+                        <tr><td>Away, Without Tailscale</td><td>The Hub can't be reached until the device is back on the home Wi-Fi. Ask can still answer on the device, as below</td></tr>
+                        <tr><td>The Hub is off</td><td>Requests wait; scheduled jobs catch up when it is back. An approval that runs out of time counts as Don't Allow</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="tbl-note">If the Hub cannot be reached at all, Ask can answer with Apple's on-device model, labelled "Answered on this iPhone, not your Hub". It knows nothing about your household and never uses Private Cloud Compute.</p>
+        </div>
+    </section>
+
+    <section class="features" id="devices">
+        <div class="features-inner">
+            <h2>On Every Device in the House</h2>
+            <p class="section-subtitle">One app for iPhone, iPhone Duo, iPad and Mac, and a Watch app. The Mac that stays home is the Hub; every other device uses it.</p>
+            <div class="duo-poses">
+                <div class="duo-pose">
+                    <div class="k">iPhone</div>
+                    <h3>Four Tabs</h3>
+                    <p>Approvals, Jobs, Ask the Hub and Settings, with Allow and Don't Allow right in the notification.</p>
+                </div>
+                <div class="duo-pose">
+                    <div class="k">iPhone Duo</div>
+                    <h3>Closed and Open</h3>
+                    <p>Closed, the iPhone layout with its tab bar. Open, the tab bar moves to the side, beside one roomy column.</p>
+                </div>
+                <div class="duo-pose">
+                    <div class="k">iPad</div>
+                    <h3>Made for a Shared iPad</h3>
+                    <p>The same four tabs as a sidebar. Every decision asks for Face ID or the passcode first and is recorded against the person who gave it.</p>
+                </div>
+                <div class="duo-pose">
+                    <div class="k">Apple Watch</div>
+                    <h3>Allow From Your Wrist</h3>
+                    <p>Answer waiting approvals, and ask by dictation or Scribble, through the iPhone. A complication opens Homebody.</p>
+                </div>
+                <div class="duo-pose">
+                    <div class="k">Mac</div>
+                    <h3>The Hub, or a Device</h3>
+                    <p>On the Mac that stays home, Homebody is the Hub, with This Hub and a menu bar item. On any other Mac, it pairs like a phone.</p>
+                </div>
+                <div class="duo-pose">
+                    <div class="k">Siri and Shortcuts</div>
+                    <h3>Ask by Voice</h3>
+                    <p>"Ask Homebody", "Run a Homebody job" and "What is Homebody waiting for", from Siri or a shortcut.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="privacy-section" id="privacy">
+        <div class="privacy-inner">
+            <h2>Only Your House Can Read It</h2>
+            <p class="section-subtitle">Your data is processed only on your Hub. Only the Hub and the family devices paired with it can read it. No AI provider, no Prava Labs server and no relay can. A web search sends only a few search words, and only if you allow lookups.</p>
+            <div class="tbl">
+                <table>
+                    <thead><tr><th scope="col">Who</th><th scope="col">What They Can See</th></tr></thead>
+                    <tbody>
+                        <tr><td>A cloud AI provider</td><td><span class="no">Nothing</span> — the product has no way to reach one</td></tr>
+                        <tr><td>Prava Labs</td><td><span class="no">Nothing</span> — no server of ours is between your devices and the Hub, and there is no telemetry. If the owner picks Prava Search, it receives the search words, like any search service, and keeps no record of them</td></tr>
+                        <tr><td>Tailscale, if you turn it on</td><td>Your device list and when they connected. Not the content</td></tr>
+                        <tr><td>A website or service the Hub looks something up on</td><td>Only the request your household allowed, listed in the Local Only report</td></tr>
+                        <tr><td>Someone on your Wi-Fi who is not paired</td><td>That a Hub exists. Nothing it says</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="privacy-badges">
+                <span class="privacy-badge"><span class="check">✓</span> No Cloud AI</span>
+                <span class="privacy-badge"><span class="check">✓</span> No Account With Us</span>
+                <span class="privacy-badge"><span class="check">✓</span> No Telemetry</span>
+                <span class="privacy-badge"><span class="check">✓</span> Pairing at Home Only</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="tech-section" id="needs">
+        <div class="tech-inner">
+            <h2>What You Need</h2>
+            <p class="section-subtitle">One Mac that can stay home, on and plugged in, and the family's Apple devices.</p>
+            <div class="tbl">
+                <table>
+                    <thead><tr><th scope="col">Item</th><th scope="col">Requirement</th></tr></thead>
+                    <tbody>
+                        <tr><td>The Hub</td><td>A Mac mini or Mac Studio with Apple silicon (M1 or later), on macOS 26 or later. We're still testing how much memory a Hub needs; more memory runs a larger model</td></tr>
+                        <tr><td>On the Hub</td><td>FileVault turned on. The Hub's user account logs in by itself after a restart</td></tr>
+                        <tr><td>iPhone, iPhone Duo, iPad</td><td>iOS 26 or iPadOS 26 or later</td></tr>
+                        <tr><td>Apple Watch</td><td>watchOS 26 or later, paired with an iPhone that has Homebody</td></tr>
+                        <tr><td>Other Macs</td><td>macOS 26 or later</td></tr>
+                        <tr><td>Away from home</td><td>Tailscale, if the household uses it</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="tbl-note">This Hub › Models recommends a model for your Mac; you can choose any that fits.</p>
+        </div>
+    </section>
+
+    <section class="tech-section">
+        <div class="tech-inner">
+            <h2>Built With</h2>
+            <div class="tech-grid">
+                <span class="tech-tag">SwiftUI</span>
+                <span class="tech-tag">MLX</span>
+                <span class="tech-tag">EventKit</span>
+                <span class="tech-tag">CryptoKit</span>
+                <span class="tech-tag">CloudKit</span>
+                <span class="tech-tag">WeatherKit</span>
+                <span class="tech-tag">MapKit</span>
+                <span class="tech-tag">Vision</span>
+                <span class="tech-tag">Speech</span>
+                <span class="tech-tag">Natural Language</span>
+                <span class="tech-tag">App Intents</span>
+                <span class="tech-tag">WatchKit</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="safety" id="honest">
+        <h2>What Homebody Is Not</h2>
+        <p>It is not a cloud assistant, and it will not call one for the hard parts, not even as an option or with your own key. The model is the one your Mac can run: a small Hub does less, and a household that wants more buys a bigger Mac. Answers can be wrong, sums and dates included.</p>
+        <p>The Hub is a Mac mini or Mac Studio that stays home. It cannot be a MacBook, which sleeps and leaves the house, and there is no Hub for Linux or Windows. Phones and Watches never run the household's model. There is no public address and no port forwarding, and no CarPlay or Vision Pro app.</p>
+        <p>Approvals show what a job asked to do; a person can still allow something unwise, and the log records who did. The mode for children helps, but it is not a parent. Family data that syncs through iCloud, such as calendars and mail, is only as private as iCloud. Anyone with physical access to the Hub Mac has access to the Hub, which is why FileVault is required.</p>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">
+                        <img src="images/favicon.png?v=20261212" alt="">
+                        <span>Prava Homebody</span>
+                    </div>
+                    <p class="footer-description">A private AI for the house: one Mac at home runs the model and the family's jobs, and nothing is sent to a cloud AI. By Prava Labs.</p>
+                </div>
+                <div>
+                    <h4>Help</h4>
+                    <ul class="footer-links">
+                        <li><a href="support.html">Support</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Use</a></li>
+                        <li><a href="mailto:support@pravalabs.app">support@pravalabs.app</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Prava Labs</h4>
+                    <ul class="footer-links">
+                        <li><a href="/">All Products</a></li>
+                        <li><a href="/tradesocial/">TradeSocial</a></li>
+                        <li><a href="/toolport/">Toolport</a></li>
+                        <li><a href="/boatnavi/">BoatNavi</a></li>
+                        <li><a href="/pravida/">Pravida</a></li>
+                        <li><a href="/echobridge/">EchoBridge</a></li>
+                        <li><a href="/mavee/">Mavee</a></li>
+                        <li><a href="/printrelay/">PrintRelay</a></li>
+                        <li><a href="/screenshare/">ScreenShare</a></li>
+                        <li><a href="/capsulestudio/">Capsule Studio</a></li>
+                        <li><a href="/search/">Prava Search</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Prava Labs, LLC &nbsp;&middot;&nbsp; Made in California
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

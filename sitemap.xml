@@ -49,10 +49,15 @@
   <url><loc>https://pravalabs.app/capsulestudio/terms.html</loc><lastmod>2026-12-11</lastmod><priority>0.3</priority></url>
   <url><loc>https://pravalabs.app/capsulestudio/source/</loc><lastmod>2026-12-11</lastmod><priority>0.3</priority></url>
 
-  <url><loc>https://pravalabs.app/search/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://pravalabs.app/search/support.html</loc><lastmod>2026-12-16</lastmod><priority>0.5</priority></url>
-  <url><loc>https://pravalabs.app/search/privacy.html</loc><lastmod>2026-12-16</lastmod><priority>0.3</priority></url>
-  <url><loc>https://pravalabs.app/search/terms.html</loc><lastmod>2026-12-16</lastmod><priority>0.3</priority></url>
+  <url><loc>https://pravalabs.app/search/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://pravalabs.app/search/support.html</loc><lastmod>2026-12-18</lastmod><priority>0.5</priority></url>
+  <url><loc>https://pravalabs.app/search/privacy.html</loc><lastmod>2026-12-18</lastmod><priority>0.3</priority></url>
+  <url><loc>https://pravalabs.app/search/terms.html</loc><lastmod>2026-12-18</lastmod><priority>0.3</priority></url>
+
+  <url><loc>https://pravalabs.app/homebody/</loc><lastmod>2026-12-18</lastmod><priority>0.8</priority></url>
+  <url><loc>https://pravalabs.app/homebody/support.html</loc><lastmod>2026-12-18</lastmod><priority>0.5</priority></url>
+  <url><loc>https://pravalabs.app/homebody/privacy.html</loc><lastmod>2026-12-18</lastmod><priority>0.3</priority></url>
+  <url><loc>https://pravalabs.app/homebody/terms.html</loc><lastmod>2026-12-18</lastmod><priority>0.3</priority></url>
 
   <url><loc>https://pravalabs.app/search-bot/</loc><lastmod>2026-12-16</lastmod><priority>0.3</priority></url>
 </urlset>

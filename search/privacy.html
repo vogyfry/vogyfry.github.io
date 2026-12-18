@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Privacy Policy — Prava Search</title>
-    <meta name="description" content="Prava Search Privacy Policy. Query text is never logged; usage is one count per token per day.">
+    <meta name="description" content="Prava Search Privacy Policy. Query text is never logged; usage is counted, never the queries.">
     <link rel="icon" type="image/png" sizes="256x256" href="images/favicon.png?v=20261216">
     <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png?v=20261216">
     <link rel="canonical" href="https://pravalabs.app/search/privacy.html">
@@ -16,15 +16,15 @@
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Prava Search">
     <meta property="og:title" content="Privacy Policy — Prava Search">
-    <meta property="og:description" content="Prava Search Privacy Policy. Query text is never logged; usage is one count per token per day.">
+    <meta property="og:description" content="Prava Search Privacy Policy. Query text is never logged; usage is counted, never the queries.">
     <meta property="og:url" content="https://pravalabs.app/search/privacy.html">
     <meta property="og:image" content="https://pravalabs.app/search/images/icon.png?v=20261216">
     <meta property="og:locale" content="en_US">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Privacy Policy — Prava Search">
-    <meta name="twitter:description" content="Prava Search Privacy Policy. Query text is never logged; usage is one count per token per day.">
+    <meta name="twitter:description" content="Prava Search Privacy Policy. Query text is never logged; usage is counted, never the queries.">
     <meta name="twitter:image" content="https://pravalabs.app/search/images/icon.png?v=20261216">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "@id": "https://pravalabs.app/search/privacy.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Prava Labs", "item": "https://pravalabs.app/"}, {"@type": "ListItem", "position": 2, "name": "Prava Search", "item": "https://pravalabs.app/search/"}, {"@type": "ListItem", "position": 3, "name": "Privacy Policy", "item": "https://pravalabs.app/search/privacy.html"}]}, {"@type": "WebPage", "@id": "https://pravalabs.app/search/privacy.html", "url": "https://pravalabs.app/search/privacy.html", "name": "Privacy Policy — Prava Search", "description": "Prava Search Privacy Policy. Query text is never logged; usage is one count per token per day.", "isPartOf": {"@type": "WebSite", "name": "Prava Labs", "url": "https://pravalabs.app/"}}]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "@id": "https://pravalabs.app/search/privacy.html#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Prava Labs", "item": "https://pravalabs.app/"}, {"@type": "ListItem", "position": 2, "name": "Prava Search", "item": "https://pravalabs.app/search/"}, {"@type": "ListItem", "position": 3, "name": "Privacy Policy", "item": "https://pravalabs.app/search/privacy.html"}]}, {"@type": "WebPage", "@id": "https://pravalabs.app/search/privacy.html", "url": "https://pravalabs.app/search/privacy.html", "name": "Privacy Policy — Prava Search", "description": "Prava Search Privacy Policy. Query text is never logged; usage is counted, never the queries.", "isPartOf": {"@type": "WebSite", "name": "Prava Labs", "url": "https://pravalabs.app/"}}]}</script>
 </head>
 <body>
 
@@ -45,10 +45,10 @@
 
     <div class="legal-page">
         <h1>Privacy Policy</h1>
-        <p class="last-updated">Last updated: December 16, 2026</p>
+        <p class="last-updated">Last updated: December 18, 2026</p>
 
         <div class="highlight-box">
-            <p>Prava Search is a search index that AI agents and apps query over HTTPS. <strong>We do not log what is searched for</strong>: the server reads a query to answer it and does not write it down, and the only record of use is one count per token per day.</p>
+            <p>Prava Search is a search index that AI agents and apps query over HTTPS. <strong>We do not log what is searched for</strong>: the server reads a query to answer it and does not write it down, and what it keeps about use is counts: per token per day, and daily totals that hold no query and no token.</p>
         </div>
 
         <h2>1. What We Don't Collect</h2>
@@ -62,8 +62,9 @@
 
         <h2>2. What the Server Keeps</h2>
         <ul>
-            <li><strong>Tokens.</strong> For each token: a name, its limits and a SHA-256 hash of its secret. The secret itself is shown once, when the token is made, and is never stored.</li>
+            <li><strong>Tokens.</strong> For each token: a name, its limits, its scopes, an end date if it has one, and a SHA-256 hash of its secret. The secret itself is shown once, when the token is made, and is never stored.</li>
             <li><strong>Usage.</strong> One count of searches per token per day, used for the daily limit. A caller can see only its own counts. Deleting a token deletes its counts.</li>
+            <li><strong>Daily totals.</strong> For each day: how many searches there were and how many found nothing, and which sites appeared in results, counted separately for the API and MCP. These hold no query and no token, and are kept for 180 days.</li>
             <li><strong>Operational records.</strong> For each request: an id, the route, the status, the time it took and the token's id. Never the query, never the token's secret.</li>
             <li><strong>No access log.</strong> The web server in front writes none.</li>
         </ul>
@@ -75,7 +76,7 @@
         <p>The index is built by our crawler, PravaSearchBot, from public web pages on sites chosen by a person at Prava Labs. It obeys robots.txt and the signals sites set. From most sites it keeps the page's text for search and shows at most 320 characters of it in an answer; from news sites, only the headline, the date and the link. It does not log in, fill in forms or go behind paywalls. Site owners can block it or ask for their pages to be removed: see <a href="/search-bot/">PravaSearchBot</a>.</p>
 
         <h2>5. Prava Homebody and Other Prava Labs Apps</h2>
-        <p>Prava Homebody, our first app to use Prava Search, sends a few search words from the family's own Mac with that Mac's token, and only when the family's internet setting allows it. The words are written from the current question alone and checked for the family's names, addresses and numbers before they leave. Homebody's own privacy policy covers what it sends.</p>
+        <p>Prava Homebody, our first app to use Prava Search, sends a few search words from the family's own Mac with that Mac's token, and only when the family's internet setting allows it. The words are written from the current question alone and checked for the family's names, addresses and numbers before they leave. Homebody's own <a href="/homebody/privacy.html">Privacy Policy</a> covers what it sends.</p>
 
         <h2>6. Third-Party Services</h2>
         <p>The server and its storage run on Microsoft Azure. No analytics, advertising or tracking services are used, and no other search engine is asked, not even as a fallback.</p>
@@ -84,7 +85,7 @@
         <p>Access is not open to other developers yet. When it opens, tokens will be issued automatically online, and payment will be handled at checkout by a payment processor. We will update this policy before then to say what the purchase records hold.</p>
 
         <h2>8. Retention and Backups</h2>
-        <p>The token database is backed up daily to private storage. A backup holds names, limits and hashes, never a token's secret or any query. Usage counts are deleted with their token.</p>
+        <p>The token database is backed up daily to private storage. A backup is a copy of that database: token names, limits, scopes, end dates and hashes, usage counts and daily totals, never a token's secret or any query. Usage counts are deleted with their token; daily totals are kept for 180 days.</p>
 
         <h2>9. Support Communications</h2>
         <p>If you email us, we use your message and address only to reply. Please do not send a token's secret.</p>
@@ -132,6 +133,7 @@
                         <li><a href="/printrelay/">PrintRelay</a></li>
                         <li><a href="/screenshare/">ScreenShare</a></li>
                         <li><a href="/capsulestudio/">Capsule Studio</a></li>
+                        <li><a href="/homebody/">Homebody</a></li>
                     </ul>
                 </div>
             </div>

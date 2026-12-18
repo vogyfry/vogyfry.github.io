@@ -1,6 +1,6 @@
 # Prava Labs
 
-> Prava Labs, LLC is an independent software studio building local-first, private-by-design apps and on-device AI tools. Products are grouped by device: iPhone, iPad, Mac and Apple Watch (TradeSocial, BoatNavi, Pravida, Mavee, ScreenShare), iPhone, iPad and iPhone Duo (EchoBridge), Mac and PC (Toolport, PrintRelay), Mac only (Capsule Studio), and for AI agents (Prava Search).
+> Prava Labs, LLC is an independent software studio building local-first, private-by-design apps and on-device AI tools. Products are grouped by device: iPhone, iPad, Mac and Apple Watch (TradeSocial, BoatNavi, Pravida, Mavee, ScreenShare), iPhone, iPad and iPhone Duo (EchoBridge), Mac and PC (Toolport, PrintRelay), Mac only (Capsule Studio), for AI agents (Prava Search), and a Mac at home with iPhone, iPad and Apple Watch (Homebody).
 
 ## Products
 
@@ -25,6 +25,8 @@
   - [Support](https://pravalabs.app/capsulestudio/support.html) · [Privacy Policy](https://pravalabs.app/capsulestudio/privacy.html) · [Terms of Use](https://pravalabs.app/capsulestudio/terms.html) · [Open-Source Code](https://pravalabs.app/capsulestudio/source/)
 - [Prava Search](https://pravalabs.app/search/) — in testing: Private search for AI agents, from an index Prava Labs builds and runs; built for software, not people. An agent sends a query with a token over HTTPS, or over MCP (Streamable HTTP) from any MCP client with two read-only tools, search_web and get_index_status, and gets back evidence: passages of at most 320 characters or news headlines, each with the page's canonical address, fetched and published dates and rank, plus what was searched and when. Covers the reference web and news headlines from sites chosen by people at Prava Labs and crawled by PravaSearchBot on search-engine norms. No commercial search API, no ads, no tracking, and query text is never logged. The search behind Prava Homebody; access for other developers is not open yet and will be issued automatically online when it is. No prices yet.
   - [Support](https://pravalabs.app/search/support.html) · [Privacy Policy](https://pravalabs.app/search/privacy.html) · [Terms of Service](https://pravalabs.app/search/terms.html)
+- [Prava Homebody](https://pravalabs.app/homebody/) — in TestFlight: Your family's own AI, living in your house. One Mac mini or Mac Studio at home (the Hub) runs a local AI model and the family's jobs; iPhone, iPhone Duo, iPad, Apple Watch and other Macs ask it questions and approve what its jobs want to do. Nothing is sent to a cloud AI and there is no account with Prava Labs or telemetry; the internet is a household setting (Off by default), and every lookup is listed, including any that did not work. Ready-made jobs (school mail to calendar, family inbox, bills to reminders, meal plan to shopping list, morning brief, weekly digest) switch on only when their tests pass on the Hub's model. Household memory, a mode for children, and away-from-home access over Tailscale.
+  - [Support](https://pravalabs.app/homebody/support.html) · [Privacy Policy](https://pravalabs.app/homebody/privacy.html) · [Terms of Use](https://pravalabs.app/homebody/terms.html)
 
 ## Company
 
