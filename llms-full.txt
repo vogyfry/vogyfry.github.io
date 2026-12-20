@@ -331,7 +331,7 @@ Support questions:
 ## Prava Homebody — in TestFlight
 URL: https://pravalabs.app/homebody/
 
-Prava Homebody is your family's own AI, living in your house. One Mac that stays at home, the Hub (a Mac mini or Mac Studio with Apple silicon, M1 or later, on macOS 26 or later; how much memory a Hub needs is still being tested, and more memory runs a larger model), runs an AI model and the family's jobs. iPhone, iPhone Duo, iPad (iOS and iPadOS 26), Apple Watch (watchOS 26) and other Macs use it: they ask it questions and approve what its jobs want to do. Phones and Watches never run the household's model. Nothing is ever sent to a cloud AI: there is no setting for one. Not a cloud assistant; the Hub cannot be a MacBook, and there is no Hub for Linux or Windows. In beta on TestFlight; App Store to follow.
+Prava Homebody is your family's own AI, living in your house. One Mac that stays at home, the Hub (a Mac mini or Mac Studio with a Pro, Max or Ultra chip and at least 48 GB of memory, on macOS 26 or later; a Max chip with 64 GB or more is recommended), runs an AI model and the family's jobs. iPhone, iPhone Duo, iPad (iOS and iPadOS 26), Apple Watch (watchOS 26) and other Macs use it: they ask it questions and approve what its jobs want to do. Phones and Watches never run the household's model. Nothing is ever sent to a cloud AI: there is no setting for one. Not a cloud assistant; the Hub cannot be a MacBook, and there is no Hub for Linux or Windows. In beta on TestFlight; App Store to follow.
 
 What it does:
 - One private model for the house, with a key for each person and each job, so the Hub knows who asked; a lost device is removed on the Hub and cannot connect again.
@@ -347,7 +347,7 @@ What it does:
 - Devices: iPhone (Approvals, Jobs, Ask the Hub, Settings); iPhone Duo; iPad; Apple Watch (approvals and Ask through the iPhone, a complication); Mac (the Hub with This Hub and a menu bar item, or a paired device); Siri and Shortcuts.
 
 Support questions:
-- Q: Which Mac can be the Hub? A: A Mac mini or Mac Studio with Apple silicon (M1 or later), on macOS 26 or later; memory needs are still being tested.
+- Q: Which Mac can be the Hub? A: A Mac mini or Mac Studio with a Pro, Max or Ultra chip and at least 48 GB of memory, on macOS 26 or later, with 512 GB of storage or more; a Max chip with 64 GB or more is recommended. A Pro or Max chip with 32 or 36 GB works with limits (long questions cut down, slower answers). A base-chip Mac, or one with less than 32 GB, is too slow to be a Hub.
 - Q: How do I pair a family member's iPhone? A: On the Hub, This Hub > People, Add a Person; on the iPhone, open Homebody and Scan the Hub's Code on the home Wi-Fi, or paste the code.
 - Q: Does anything go to the cloud? A: No AI provider or Prava Labs server sees your data; lookups happen only at the household's Internet level and are listed.
 - Q: Can a job send email? A: No; the mail tool is read-only, and a run that has read family data can send nothing out.
