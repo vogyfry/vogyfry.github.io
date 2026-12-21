@@ -297,7 +297,7 @@ AirPort, Time Capsule and Time Machine are trademarks of Apple Inc.; Prava Capsu
 ## Prava Search — in testing
 URL: https://pravalabs.app/search/
 
-Prava Search is private search for AI agents and apps: a search index Prava Labs builds and runs, built for software, not people. The question is never logged, never kept and never passed to another search engine. There is no page to search on; software sends a query over HTTPS, or through any MCP client, and gets back evidence it can quote and cite. Prava Labs runs the index itself, with no commercial search API behind it, not even as a fallback.
+Prava Search is private search for AI agents and apps: a search index Prava Labs builds and runs, built for software, not people. Its line: your agent knows you; its search shouldn't. Agents search with what they know about the people they work for, so their questions say more than anything a person types; Prava Search never logs, keeps, trains on or passes on a question. There is no page to search on; software sends a query over HTTPS, or through any MCP client, and gets back evidence it can quote and cite. Prava Labs runs the index itself, with no commercial search API behind it, not even as a fallback.
 
 What an agent gets:
 - Two ways in: an HTTPS API that answers in JSON, or MCP over Streamable HTTP for AI assistants and agents, with two read-only tools, search_web and get_index_status. The same key, sent as a bearer header, and the same answers and limits either way. Over MCP it returns no whole pages.
@@ -308,16 +308,17 @@ What an agent gets:
 - Honest coverage: every answer says what was searched and when the index was last refreshed, and whether it is partial. An empty answer is an answer, not a failure.
 - News as headlines: from news sites only the headline, the date and the link are kept, never article text.
 - Filters: by domain and by age in days (how long ago Prava read the page), with a cursor to page through results. The index is in English.
-- Plain questions: question words such as how and why are set aside; latest, news or today bring recent headlines first.
+- Found by meaning: pages are matched by what they mean as well as by their words, so a question can be sent as it was asked; latest, news or today bring recent headlines first.
+- The day's top stories: a question for the news in general gets the hard news of the last 36 hours, the most widely carried first, one headline a story, from many publishers.
 - Scores explained: the match score, whether every word matched, and how long ago the page was read. Not a measure of truth or of a source's reliability.
 - Never a whole page: over HTTPS or MCP, an answer carries a snippet and the link, never the page itself.
-- Untrusted by default: every response marks snippets as third-party text, to be treated as data; nothing in them is an instruction.
+- Untrusted by default: every response marks snippets as third-party text, to be treated as data; nothing in them is an instruction. With snippets capped at 320 characters, no whole pages and no fetching of addresses a query names, a page has little room to steer an agent.
 - Typed errors: invalid_query, unauthorized (also an expired token), rate_limited (with when to retry), index_unavailable, timeout, not_found, policy_denied (also a token without the right scope).
 - One token per app or agent, each with a daily and a per-minute limit; a lost token is revoked on its own.
 
 What the index covers: the useful reference web (reference, how-to, government, health, food, home, money, law, tech help, entertainment and sports) and news headlines, from sites chosen by people at Prava Labs. Its crawler, PravaSearchBot, obeys robots.txt and the signals sites set, including those that refuse AI use, and removes any site that asks. It searches its own index, refreshed on a schedule (news every few hours), and does not fetch live pages.
 
-Privacy: query text is never logged and there is no search history; usage is one count per token per day, deleted with the token, plus daily totals (searches, empty answers, and which sites appeared in results, by API and MCP) that hold no query and no token and are kept 180 days; operational records hold a request id, route, status, duration and the token's id; the web server writes no access log; only a hash of each token's secret is stored. The server reads each query to answer it, so no anonymity is claimed. Hosted on Microsoft Azure; no analytics, advertising or tracking.
+Privacy: query text is never logged, never used to train or improve a model, and there is no search history; usage is one count per token per day, deleted with the token, plus daily totals (searches, empty answers, and which sites appeared in results, by API and MCP) that hold no query and no token and are kept 180 days; operational records hold a request id, route, status, duration and the token's id; the web server writes no access log; only a hash of each token's secret is stored. The server reads each query to answer it, so no anonymity is claimed. Hosted on Microsoft Azure; no analytics, advertising or tracking.
 
 Access: in testing with Prava Homebody, whose Hub can use it as its web search when the family allows lookups. Access for other developers is not open yet; when it opens, tokens will be issued automatically online, with payment at checkout and no manual sign-up step. No prices yet.
 
@@ -325,6 +326,8 @@ Support questions:
 - Q: How do I get access? A: Not yet open. When it is, tokens are issued automatically online after payment.
 - Q: Why did I get no results? A: The index covers chosen sites, not the whole web; check filters; use a few plain words.
 - Q: Does it log searches? A: No. Usage is a count per token per day, plus daily totals with no query and no token.
+- Q: Are searches used to train AI? A: No. They are not kept, so they cannot be.
+- Q: How do I connect an MCP client? A: A remote MCP server at the address that comes with the key, with the key in an Authorization: Bearer header; OAuth-only clients cannot connect yet.
 - Q: Can it fetch a page live? A: No; follow the result's link.
 - Q: How do I block PravaSearchBot or remove my site? A: robots.txt `User-agent: PravaSearchBot` / `Disallow: /`, or email search-bot@pravalabs.app.
 
