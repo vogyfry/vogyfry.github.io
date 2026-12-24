@@ -351,7 +351,7 @@ What it does:
 
 Support questions:
 - Q: Which Mac can be the Hub? A: A Mac mini or Mac Studio with a Pro, Max or Ultra chip and at least 48 GB of memory, on macOS 26 or later, with 512 GB of storage or more; a Max chip with 64 GB or more is recommended. A Pro or Max chip with 32 or 36 GB works with limits (long questions cut down, slower answers). A base-chip Mac, or one with less than 32 GB, is too slow to be a Hub.
-- Q: How do I pair a family member's iPhone? A: On the Hub, This Hub > People, Add a Person; on the iPhone, open Homebody and Scan the Hub's Code on the home Wi-Fi, or paste the code.
+- Q: How do I pair a family member's iPhone? A: On the Hub, This Hub > People, Add a Person; on the iPhone, open Homebody and Scan the Hub's Code, or paste it, on the home Wi-Fi or, if the owner has Over Tailscale on, over a secure VPN (Tailscale).
 - Q: Does anything go to the cloud? A: No AI provider or Prava Labs server sees your data; lookups happen only at the household's Internet level and are listed.
 - Q: Can a job send email? A: No; the mail tool is read-only, and a run that has read household data can send nothing out.
 - Q: What happens when the Hub is off? A: Requests wait; a missed scheduled job runs once when the Hub returns; an approval that runs out of time counts as Don't Allow.
