@@ -78,7 +78,10 @@
         <p>Removing a device on the Hub deletes its key, and it cannot connect again. Forget This Hub on a device deletes the Hub's keys from that device.</p>
 
         <h2>4. Away From Home</h2>
-        <p>If the owner switches on Over Tailscale, devices can reach the Hub away from home through the household's Tailscale network. Tailscale can see your device list and when they connect, but not the content, which travels encrypted between your devices; Tailscale's own privacy policy applies to it. Without Tailscale, a device reaches the Hub only on the home Wi-Fi. If we add another way to reach the Hub from away, we will update this policy first.</p>
+        <p>There are two ways to reach the Hub from outside the home. Both are off until the owner switches them on in This Hub &gt; Overview &gt; Away From Home. With both off, a device reaches the Hub only on the home Wi-Fi.</p>
+        <p><strong>Over Tailscale.</strong> Devices can reach the Hub through the household's Tailscale network. Tailscale can see your device list and when they connect, but not the content, which travels encrypted between your devices; Tailscale's own privacy policy applies to it.</p>
+        <p><strong>Through iCloud.</strong> Messages between a device and the Hub are left in iCloud for the other to pick up. Each one is sealed on the device or the Hub before it is sent, with keys only the two of them hold, so nobody in between can read it. The sealed messages are kept in the iCloud database that Apple runs for the Homebody app, not in your own iCloud storage. They carry random names and codes, never a person's name or any readable text. Apple can see the size and time of each message and which Apple Accounts take part, and its privacy policy applies. Prava Labs manages that database and could see the same sealed messages, but cannot read them. Each side deletes the messages it wrote: a device after about a day, the Hub after about a week, or the next time it runs after that. When something is waiting, Apple can show a notification with fixed words ("something is waiting for you") that says nothing about what it is. The owner can keep any person's devices off iCloud in This Hub &gt; People. A device can never be paired through iCloud.</p>
+        <p>If we add another way to reach the Hub from away, we will update this policy first.</p>
 
         <h2>5. Permissions</h2>
         <ul>
@@ -101,6 +104,7 @@
         <ul>
             <li><strong>Model downloads</strong>, only when you choose a model: from Hugging Face, the exact build Homebody names for that model, pinned to an exact version and checked file by file against the published hashes. After that the model runs offline.</li>
             <li><strong>Tailscale</strong>, only if the owner switches on Over Tailscale.</li>
+            <li><strong>Apple's iCloud</strong>, only if the owner switches on Through iCloud: sealed messages to and from the household's devices, as described in section 4.</li>
             <li><strong>The App Store</strong>, from the Homebody app, to check purchases.</li>
             <li><strong>Your household's mail account</strong>, only if the owner adds one: the Hub reads it, read-only, every 15 minutes, with an app password kept in a file only the Hub's account can read. It never sends mail.</li>
             <li><strong>The home town</strong>, once, when the owner types it: the town's name goes to Open-Meteo's place finder, and the Hub keeps the rounded point.</li>
