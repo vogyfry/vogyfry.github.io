@@ -342,7 +342,7 @@ Prava Homebody is your household's own AI, living in your house. Its case: a use
 What it does:
 - One private model for the house, with a key for each person and each job, so the Hub knows who asked; a lost device is removed on the Hub and cannot connect again.
 - The owner is in charge from the Hub's menu bar and This Hub: who is paired, which jobs are on, what each job may reach, how much of the internet is allowed, who may approve.
-- Models that fit the Mac: This Hub > Models offers Prava Core Small, Medium and Large and recommends one; a model is used only after the jobs that are on pass their tests on it.
+- One model on every new Hub, Prava Core Large: a new Hub downloads it by itself once (about 20 GB), checks every file and then runs offline; when a new version replaces it, the Hub tests the household's jobs on it and goes back if one fails.
 - Ready-made jobs: Catch Me Up, Sort the Family Mail (Events, Bills, Forms), Plan the Week, Shopping List From the Meal Plan, Explain This Letter, Get Ready For…, Plan an Event, Paperwork. Each is on only if its tests pass on the Hub's model and shows its plan before it runs; what it wants to add waits in one list under Needs You for a person's review; a schedule is offered only after one run by hand worked.
 - Approvals: a job that wants to change something asks first, in plain words, on iPhone, iPad or Apple Watch; Allow asks for Face ID, Touch ID or the passcode, and the log records who allowed it.
 - Job tools stay in the house: calendar, reminders, contacts, chosen folders, Home scenes, and mail read-only. Jobs never send mail.
