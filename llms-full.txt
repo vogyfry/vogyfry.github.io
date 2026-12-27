@@ -309,18 +309,19 @@ What an agent gets:
 - News as headlines: from news sites only the headline, the date and the link are kept, never article text.
 - Filters: by domain and by age in days (how long ago Prava read the page), with a cursor to page through results. The index is in English.
 - Found by meaning: pages are matched by what they mean as well as by their words, so a question can be sent as it was asked; latest, news or today bring recent headlines first.
-- The day's top stories: a question for the news in general gets the hard news of the last 36 hours, the most widely carried first, one headline a story, from many publishers.
+- The day's top stories: a question for the news in general gets the latest hard news, the most widely carried first, one headline a story, from many publishers.
+- Running stories, sports and lists: a question about a story in the news is treated as news without a news word in it; a question about standings, fixtures or results looks first for the league's current page; a question that asks for a list looks for a page that holds one.
 - Scores explained: the match score, whether every word matched, and how long ago the page was read. Not a measure of truth or of a source's reliability.
 - Never a whole page: over HTTPS or MCP, an answer carries a snippet and the link, never the page itself.
 - Untrusted by default: every response marks snippets as third-party text, to be treated as data; nothing in them is an instruction. With snippets capped at 320 characters, no whole pages and no fetching of addresses a query names, a page has little room to steer an agent.
-- Typed errors: invalid_query, unauthorized (also an expired token), rate_limited (with when to retry), index_unavailable, timeout, not_found, policy_denied (also a token without the right scope).
+- Typed errors: invalid_query, unauthorized (also an expired token), rate_limited (a token's limit, or too many requests from one internet address; with when to retry), index_unavailable, timeout, not_found, policy_denied (also a token without the right scope).
 - One token per app or agent, each with a daily and a per-minute limit; a lost token is revoked on its own.
 
 What the index covers: the useful reference web (reference, how-to, government, health, food, home, money, law, tech help, entertainment and sports) and news headlines, from sites chosen by people at Prava Labs. Its crawler, PravaSearchBot, obeys robots.txt and the signals sites set, including those that refuse AI use, and removes any site that asks. It searches its own index, refreshed on a schedule (news every few hours), and does not fetch live pages.
 
-Privacy: query text is never logged, never used to train or improve a model, and there is no search history; usage is one count per token per day, deleted with the token, plus daily totals (searches, empty answers, and which sites appeared in results, by API and MCP) that hold no query and no token and are kept 180 days; operational records hold a request id, route, status, duration and the token's id; the web server writes no access log; only a hash of each token's secret is stored. The server reads each query to answer it, so no anonymity is claimed. Hosted on Microsoft Azure; no analytics, advertising or tracking.
+Privacy: query text is never logged, never used to train or improve a model, and there is no search history; usage is one count per token per day, deleted with the token, plus daily totals (searches, empty answers, and which sites appeared in results, by API and MCP) that hold no query and no token and are kept 180 days; operational records hold a request id, route, status, duration and the token's id; the web server writes no access log; requests are counted by internet address briefly in memory to stop floods, never tied to a query and not saved; only a hash of each token's secret is stored. The server reads each query to answer it, so no anonymity is claimed. Hosted on Microsoft Azure; no analytics, advertising or tracking.
 
-Access: in testing with Prava Homebody, whose Hub can use it as its web search when the family allows lookups. Access for other developers is not open yet; when it opens, tokens will be issued automatically online, with payment at checkout and no manual sign-up step. No prices yet.
+Access: in testing with Prava Homebody, whose Hub can use it as its web search when the household allows lookups. Access for other developers is not open yet; when it opens, tokens will be issued automatically online, with payment at checkout and no manual sign-up step. No prices yet.
 
 Support questions:
 - Q: How do I get access? A: Not yet open. When it is, tokens are issued automatically online after payment.

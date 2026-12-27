@@ -48,7 +48,7 @@
 
     <div class="legal-page">
         <h1>Privacy Policy</h1>
-        <p class="last-updated">Last updated: December 20, 2026</p>
+        <p class="last-updated">Last updated: December 27, 2026</p>
 
         <div class="highlight-box">
             <p>Prava Search is a search index that AI agents and apps query over HTTPS. <strong>We do not log what is searched for</strong>: the server reads a query to answer it and does not write it down, and what it keeps about use is counts: per token per day, and daily totals that hold no query and no token.</p>
@@ -71,6 +71,7 @@
             <li><strong>Daily totals.</strong> For each day: how many searches there were and how many found nothing, and which sites appeared in results, counted separately for the API and MCP. These hold no query and no token, and are kept for 180 days.</li>
             <li><strong>Operational records.</strong> For each request: an id, the route, the status, the time it took and the token's id. Never the query, never the token's secret.</li>
             <li><strong>No access log.</strong> The web server in front writes none.</li>
+            <li><strong>Addresses, briefly, in memory.</strong> To stop floods of requests and guessing at tokens, the server counts requests by the internet address they come from. The count is held in memory only for a short time, is never tied to a query, and is not saved. If a limit is reached, our log notes that it happened, not which address it was.</li>
         </ul>
 
         <h2>3. Queries in Transit</h2>
@@ -80,7 +81,7 @@
         <p>The index is built by our crawler, PravaSearchBot, from public web pages on sites chosen by a person at Prava Labs. It obeys robots.txt and the signals sites set. From most sites it keeps the page's text for search and shows at most 320 characters of it in an answer; from news sites, only the headline, the date and the link. It does not log in, fill in forms or go behind paywalls. Site owners can block it or ask for their pages to be removed: see <a href="/search-bot/">PravaSearchBot</a>.</p>
 
         <h2>5. Prava Homebody and Other Prava Labs Apps</h2>
-        <p>Prava Homebody, our first app to use Prava Search, sends a few search words from the family's own Mac with that Mac's token, and only when the family's internet setting allows it. The words are written from the current question alone and checked for the family's names, addresses and numbers before they leave. Homebody's own <a href="/homebody/privacy.html">Privacy Policy</a> covers what it sends.</p>
+        <p>Prava Homebody, our first app to use Prava Search, sends a few search words from the household's own Mac with that Mac's token, and only when the household's internet setting allows it. The words are written from the current question alone and checked for the household's names, addresses and numbers before they leave. Homebody's own <a href="/homebody/privacy.html">Privacy Policy</a> covers what it sends.</p>
 
         <h2>6. Third-Party Services</h2>
         <p>The server and its storage run on Microsoft Azure. No analytics, advertising or tracking services are used, and no other search engine is asked, not even as a fallback.</p>
@@ -89,7 +90,8 @@
         <p>Access is not open to other developers yet. When it opens, tokens will be issued automatically online, and payment will be handled at checkout by a payment processor. We will update this policy before then to say what the purchase records hold.</p>
 
         <h2>8. Retention and Backups</h2>
-        <p>The token database is backed up daily to private storage. A backup is a copy of that database: token names, limits, scopes, end dates and hashes, usage counts and daily totals, never a token's secret or any query. Usage counts are deleted with their token; daily totals are kept for 180 days.</p>
+        <p>The token database is backed up daily to private storage. A backup is a copy of that database: token names, limits, scopes, end dates and hashes, usage counts and daily totals, never a token's secret or any query. Usage counts are deleted from the server with their token; daily totals are kept for 180 days.</p>
+        <p>Older backups are replaced by newer ones, and a replaced or deleted backup can be recovered for a short time, in case of a mistake or an attack. So a deleted token's name, hash and counts can remain in backups for a while after they leave the server. No backup has ever held a query.</p>
 
         <h2>9. Support Communications</h2>
         <p>If you email us, we use your message and address only to reply. Please do not send a token's secret.</p>
