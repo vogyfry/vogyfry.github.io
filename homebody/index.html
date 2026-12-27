@@ -78,13 +78,14 @@
         .safety h2 { font-size: clamp(1.5rem, 4vw, 2rem); letter-spacing: -0.03em; margin-bottom: 12px; }
         .safety p { color: var(--text-secondary); line-height: 1.7; margin: 0 auto 14px; max-width: 62ch; }
 
-        /* The iPhone sketch: Homebody's Approvals screen, in the app's light appearance. */
+        /* The iPhone sketch: Homebody's Jobs screen with one request under Needs You, in the app's light appearance. */
         .screen.hb { background: #f2f2f7; color: #000; padding: 0 16px; }
         .hb-status { display: flex; justify-content: space-between; align-items: center; padding: 16px 14px 0; font-size: 15px; font-weight: 600; }
         .hb-icons { display: flex; gap: 5px; align-items: center; }
         .hb-icons i { width: 16px; height: 10px; border-radius: 2px; background: #000; }
         .hb-icons b { width: 24px; height: 11px; border-radius: 3px; border: 1.5px solid #000; }
-                .hb-title { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; margin: 34px 0 14px; }
+                .hb-title { font-size: 32px; font-weight: 700; letter-spacing: -0.02em; margin: 34px 0 10px; }
+        .hb-sec { font-size: 17px; font-weight: 600; margin: 0 2px 8px; }
         .hb-card { background: #fff; border-radius: 14px; padding: 14px 14px 12px; }
         .hb-head { font-size: 16px; font-weight: 600; line-height: 1.25; }
         .hb-req { font-size: 14px; color: #6e6e73; margin: 3px 0 8px; }
@@ -92,10 +93,10 @@
         .hb-row span:last-child { color: #6e6e73; white-space: nowrap; }
         .hb-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
         .hb-btns span { text-align: center; padding: 9px 0; border-radius: 99px; font-size: 15px; font-weight: 600; }
-        .hb-btns .no { background: rgba(255, 59, 48, 0.12); color: #e0352b; }
+        .hb-btns .no { background: rgba(118, 118, 128, 0.14); color: #1c1c1e; }
         .hb-btns .yes { background: #0a8f7a; color: #fff; }
         .hb-hint { font-size: 13px; color: #8e8e93; line-height: 1.4; margin: 14px 4px 0; }
-        .hb-tabs { margin: auto -16px 0; padding: 8px 6px 22px; display: grid; grid-template-columns: repeat(4, 1fr); background: rgba(249,249,249,0.94); border-top: 0.5px solid #d8d8dc; }
+        .hb-tabs { margin: auto -16px 0; padding: 8px 6px 22px; display: grid; grid-template-columns: repeat(3, 1fr); background: rgba(249,249,249,0.94); border-top: 0.5px solid #d8d8dc; }
         .hb-tabs span { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; font-weight: 500; color: #8e8e93; }
         .hb-tabs i { width: 22px; height: 22px; border-radius: 7px; background: #c7c7cc; }
         .hb-tabs .on { color: #0a8f7a; }
@@ -233,10 +234,11 @@
                 </div>
             </div>
             <div>
-                <div class="device" role="img" aria-label="Homebody on iPhone, the Approvals tab. One request is waiting from the School mail to calendar job: Add to the calendar: Field trip, on the Family calendar, Thursday 17 December at 9:00, with the note 15 dollars per child, and Don't Allow and Allow buttons. Below it, the tab bar: Approvals, Jobs, Ask the Hub and Settings.">
+                <div class="device" role="img" aria-label="Homebody on iPhone, the Jobs tab. Under Needs You, one request is waiting from the School mail to calendar job: Add to the calendar: Field trip, on the Family calendar, Thursday 17 December at 9:00, with the note 15 dollars per child, and Don't Allow and Allow buttons. Below it, the tab bar: Ask, Jobs and Settings.">
                     <div class="screen hb">
                         <div class="hb-status"><span>9:41</span><span class="hb-icons"><i></i><i></i><b></b></span></div>
-                        <div class="hb-title">Approvals</div>
+                        <div class="hb-title">Jobs</div>
+                        <div class="hb-sec">Needs You</div>
                         <div class="hb-card">
                             <div class="hb-head">Add to the calendar: Field trip</div>
                             <div class="hb-req">School mail to calendar asks</div>
@@ -245,16 +247,15 @@
                             <div class="hb-row"><span>Note</span><span>$15 per child</span></div>
                             <div class="hb-btns"><span class="no">Don't Allow</span><span class="yes">Allow</span></div>
                         </div>
-                        <div class="hb-hint">When a job wants to do something that needs your yes, it waits here.</div>
+                        <div class="hb-hint">These ask one at a time and wait a few minutes.</div>
                         <div class="hb-tabs">
-                            <span class="on"><i></i>Approvals</span>
-                            <span><i></i>Jobs</span>
-                            <span><i></i>Ask the Hub</span>
+                            <span><i></i>Ask</span>
+                            <span class="on"><i></i>Jobs</span>
                             <span><i></i>Settings</span>
                         </div>
                     </div>
                 </div>
-                <p class="device-note">Approvals on iPhone. Allow asks for Face ID first.</p>
+                <p class="device-note">Needs You, at the top of Jobs on iPhone. Allow asks for Face ID first.</p>
             </div>
         </div>
     </section>
@@ -844,8 +845,8 @@
             <div class="duo-poses">
                 <div class="duo-pose">
                     <div class="k">iPhone</div>
-                    <h3>Four Tabs</h3>
-                    <p>Approvals, Jobs, Ask the Hub and Settings, with Allow and Don't Allow right in the notification.</p>
+                    <h3>Three Tabs</h3>
+                    <p>Ask, Jobs and Settings. What needs your yes waits at the top of Jobs, under Needs You, with Allow and Don't Allow right in the notification.</p>
                 </div>
                 <div class="duo-pose">
                     <div class="k">iPhone Duo</div>
@@ -855,7 +856,7 @@
                 <div class="duo-pose">
                     <div class="k">iPad</div>
                     <h3>Made for a Shared iPad</h3>
-                    <p>The same four tabs as a sidebar. Every decision asks for Face ID or the passcode first and is recorded against the person who gave it.</p>
+                    <p>The same three tabs as a sidebar or a top bar. Every decision asks for Face ID or the passcode first and is recorded against the person who gave it.</p>
                 </div>
                 <div class="duo-pose">
                     <div class="k">Apple Watch</div>
