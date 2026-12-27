@@ -5,7 +5,7 @@
 ## TradeSocial — live on the App Store
 URL: https://pravalabs.app/tradesocial/
 
-TradeSocial teaches investing by doing it, with nothing at risk. Start with $5,000 in virtual money and trade stocks, ETFs and crypto at real market prices, on your own for free. Form a group of up to eight friends, family or coworkers: everyone gets their own budget, the group grows it with milestone bonuses up to $15,000 per member, members propose trades and vote on them in the chat, and you compare standings. 100% paper trading. iPhone, iPhone Duo and iPad, iOS 26 or iPadOS 26 or later.
+TradeSocial teaches investing by doing it, with nothing at risk. Start with $5,000 in virtual money and trade stocks, ETFs and crypto at real market prices, on your own for free. Form a group of up to eight friends, family or coworkers: everyone gets their own budget, the group grows it with milestone bonuses up to $15,000 per member, members propose trades and vote on them in the chat, and you compare standings. 100% paper trading. iPhone, iPhone Duo and iPad, iOS 26 or iPadOS 26 or later; also runs on Apple Vision Pro.
 
 Pricing: Solo 0 USD; Premium monthly 7.99 USD; Premium annual 79.99 USD. Auto-renewing, no free trial, no Family Sharing.
 
@@ -25,10 +25,12 @@ What it does:
 - Milestone bonuses of $2,500, $2,500 and $5,000 as a group grows
 - Widgets (portfolio, group standings, watchlist, Lock Screen portfolio), Control Center controls (Quote, New Trade, Votes), a Live Activity for a group vote, notification actions (vote, reply, accept an invite), Siri and Shortcuts, Spotlight
 - iPhone Duo and iPad: lists beside details, the chat beside the group, the chart beside the order; every text size, Dark Mode and VoiceOver
+- Apple Vision Pro (from version 2.0.1): the iPad app in a window, with the same side-by-side layout, account, portfolio and Premium; no Live Activities there
 
 Support questions:
 - Q: Is TradeSocial real trading? A: No. It is a paper-trading simulation for learning: $5,000 in virtual money at real market prices; no real money is involved and no trade is placed on an exchange.
-- Q: Which devices does it need? A: iOS 26 or iPadOS 26 or later, on iPhone, iPhone Duo or iPad.
+- Q: Which devices does it need? A: iOS 26 or iPadOS 26 or later, on iPhone, iPhone Duo or iPad. It also runs on Apple Vision Pro.
+- Q: Does TradeSocial work on Apple Vision Pro? A: Yes, from version 2.0.1. It is the iPad app, running in a window. Sign in with the same account to see your portfolio and groups. Live Activities aren't available on Apple Vision Pro; votes waiting for you are in Activity and in the group's chat.
 - Q: How do group votes work? A: A member proposes a trade with a reason; members vote Yes or No in the chat; when the vote passes (Majority, Two thirds or Everyone, set by the owner) the trade is placed in the proposer's portfolio at the market price. Votes close at the next market close.
 - Q: How do I set a price alert? A: Open a stock, tap Alert, and choose Above, Below or Day Move. Three alerts are free; Premium is unlimited.
 - Q: How do groups work? A: Groups need Premium ($7.99 a month or $79.99 a year) for each member. Up to 6 groups of up to 8 members; each member has their own $5,000, and milestone bonuses grow it to $15,000.
