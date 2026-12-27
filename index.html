@@ -303,6 +303,9 @@
                     display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
         .app-name .live-now { margin-left: 0; white-space: nowrap; }
         .app-platform { font-size: 0.78rem; color: var(--muted); font-weight: 500; margin-top: 2px; }
+        /* A device the app does not run on yet, and the version that brings it. */
+        .app-coming { display: inline-block; margin-top: 7px; padding: 3px 10px; border-radius: 99px; font-size: 0.72rem; font-weight: 600; line-height: 1.35; color: #00d4aa; background: rgba(0,212,170,0.12); border: 1px solid rgba(0,212,170,0.35); }
+        @media (max-width: 480px) { .app-coming { font-size: 0.66rem; padding: 3px 8px; } }
         .app-desc { font-size: 0.95rem; color: var(--muted); line-height: 1.6; }
 
         .app-tags { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -551,7 +554,8 @@
                 <img class="app-icon" src="tradesocial-icon.png" alt="TradeSocial icon">
                 <div>
                     <div class="app-name">TradeSocial <span class="live-now"><span class="live-dot"></span>Live Now</span></div>
-                    <div class="app-platform">iPhone · iPhone Duo · iPad · Apple Vision Pro · iOS 26+</div>
+                    <div class="app-platform">iPhone · iPhone Duo · iPad · iOS 26+</div>
+                    <div class="app-coming">Apple Vision Pro: Coming in 2.0.1</div>
                 </div>
             </div>
             <span class="card-new"><b>NEW</b>Version 2.0: group votes, price alerts, challenges</span>
