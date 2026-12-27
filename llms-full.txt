@@ -350,7 +350,7 @@ What it does:
 - Devices: iPhone (Approvals, Jobs, Ask the Hub, Settings); iPhone Duo; iPad; Apple Watch (approvals and Ask through the iPhone, a complication); Mac (the Hub with This Hub and a menu bar item, or a paired device); Siri and Shortcuts.
 
 Support questions:
-- Q: Which Mac can be the Hub? A: A Mac mini or Mac Studio with a Pro, Max or Ultra chip and at least 48 GB of memory, on macOS 26 or later, with 512 GB of storage or more; a Max chip with 64 GB or more is recommended. A Pro or Max chip with 32 or 36 GB works with limits (long questions cut down, slower answers). A base-chip Mac, or one with less than 32 GB, is too slow to be a Hub.
+- Q: Which Mac can be the Hub? A: A Mac mini or Mac Studio with a Pro, Max or Ultra chip and at least 48 GB of memory, on macOS 26 or later, with 512 GB of storage or more; a Max chip with 64 GB or more is recommended. A Mac with a base chip (no Pro, Max or Ultra), or with less than 48 GB, cannot be a Hub: Homebody does not offer to run one there. That Mac can still use Homebody with a Hub on another Mac.
 - Q: How do I pair a family member's iPhone? A: On the Hub, This Hub > People, Add a Person; on the iPhone, open Homebody and Scan the Hub's Code, or paste it, on the home Wi-Fi or, if the owner has Over Tailscale on, over a secure VPN (Tailscale).
 - Q: Does anything go to the cloud? A: No AI provider or Prava Labs server sees your data; lookups happen only at the household's Internet level and are listed.
 - Q: Can a job send email? A: No; the mail tool is read-only, and a run that has read household data can send nothing out.
